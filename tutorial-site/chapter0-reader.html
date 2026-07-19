@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 0 中文精读与注解 · AI4Math 学习站</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="reader-page">
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">总览</a></li>
+          <li><a href="tutorial.html">完整教程</a></li>
+          <li><a href="basic-10h.html">10 小时基础班</a></li>
+          <li><a href="advanced-5h.html">提高班速览</a></li>
+          <li><a class="active" href="chapter0-reader.html">Chapter 0 精读</a></li>
+          <li><a href="lean-lab.html">Lean 实验室</a></li>
+          <li><a href="resources.html">资源索引</a></li>
+          <li><a href="study-log.html">学习日志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="reader-hero">
+      <div class="reader-hero-inner">
+        <p class="eyebrow">Initial Algebra · Chapter 0 · 中文定制版</p>
+        <h1>Functional Programming in Lean</h1>
+        <p class="reader-subtitle">函数式编程不是预备知识清单，而是后续 parser、type checker 和 metaprogramming 共用的执行模型。</p>
+        <div class="reader-meta" aria-label="阅读信息">
+          <span>9 个核心单元</span>
+          <span>预计 4-6 小时</span>
+          <span>逐节笔记自动保存</span>
+          <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/" target="_blank" rel="noopener">打开官方原文</a>
+        </div>
+        <div class="reader-progress">
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+          <p data-progress-label>0/9 个检查点</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="reader-shell">
+      <nav class="reader-toc" aria-label="Chapter 0 目录">
+        <p class="eyebrow">本章目录</p>
+        <ol>
+          <li><a href="#reading-guide"><span>00</span>阅读方法</a></li>
+          <li><a href="#guessing-game"><span>01</span>猜数游戏</a></li>
+          <li><a href="#monad-ops"><span>02</span>Monad 三操作</a></li>
+          <li><a href="#do-notation"><span>03</span>do-notation</a></li>
+          <li><a href="#lists-fold"><span>04</span>列表与 foldl</a></li>
+          <li><a href="#comprehension"><span>05</span>Monad 推导式</a></li>
+          <li><a href="#lawful-monad"><span>06</span>接口与定律</a></li>
+          <li><a href="#props-types"><span>07</span>命题即类型</a></li>
+          <li><a href="#list-theorems"><span>08</span>列表定理</a></li>
+          <li><a href="#more-monads"><span>09</span>State 与 Identity</a></li>
+          <li><a href="#next-reading"><span>10</span>继续阅读</a></li>
+        </ol>
+      </nav>
+
+      <div class="reader-content">
+        <section class="reading-guide" id="reading-guide" data-note-section="guide" data-note-title="00 · 阅读方法">
+          <p class="eyebrow">How to read</p>
+          <h2>这不是逐句机翻，而是一份可工作的精读层。</h2>
+          <p>官方原文负责给出完整论述与已检查的 Lean 代码；本页负责把论证结构翻成中文，并补出与你当前目标有关的解释。每节都保留原文章节链接，因此遇到术语或代码细节时可以立即回到上下文。</p>
+          <div class="reading-legend">
+            <div><strong>中文译读</strong><span>忠实复述原文的论证，不追求句法对齐。</span></div>
+            <div><strong>定制注解</strong><span>连接类型论、Lean 元编程和 formal retrieval。</span></div>
+            <div><strong>停下来想</strong><span>确认你能预测类型或执行路径，而不是只看懂文字。</span></div>
+          </div>
+          <button class="note-jump" type="button" data-open-notes="guide">记下阅读目标</button>
+        </section>
+
+        <article class="reader-unit" id="guessing-game" data-note-section="guessing-game" data-note-title="01 · 猜数游戏：把失败和副作用写进类型">
+          <header class="unit-header">
+            <span class="unit-number">01</span>
+            <div>
+              <p class="eyebrow">Failure as a value · IO · termination</p>
+              <h2>猜数游戏：把失败和副作用写进类型</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#the-number-guessing-game" target="_blank" rel="noopener">原文 · The number guessing game</a><a class="lab-link" href="lean-lab.html?example=number-guessing">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>游戏只有三个动作：把输入字符串解析为自然数、比较猜测与秘密数字、在有限次数内循环。原文用这个小程序展示 Lean 的第一条设计原则：可能失败的地方，不要藏在异常或约定里，而要让返回类型把失败公开出来。</p>
+            <p><code>String.toNat?</code> 返回 <code>Option Nat</code>。调用者看到类型就知道结果可能是 <code>none</code>，模式匹配又迫使他处理成功与失败。进一步，自定义 <code>GuessError</code> 和 <code>Result GuessError Unit</code> 不只表达“失败了”，还保留失败原因；成功时没有额外信息，所以使用只有一个值 <code>()</code> 的 <code>Unit</code>。</p>
+            <p>纯函数 <code>checkLine</code> 只解析和判断，输入输出被限制在 <code>IO</code> 层。循环还接收一个不断减小的 fuel，终止性不再是程序员口头承诺，而是 Lean 可以检查的结构。</p>
+          </section>
+
+          <div class="concept-strip" aria-label="类型承担的职责">
+            <div><code>Option Nat</code><span>解析可能失败</span></div>
+            <div><code>Result E Unit</code><span>失败携带原因</span></div>
+            <div><code>IO Unit</code><span>允许接触外部世界</span></div>
+            <div><code>fuel : Nat</code><span>递归有可见边界</span></div>
+          </div>
+
+          <pre><code>inductive GuessError where
+  | notANumber | tooSmall | tooLarge
+
+def judge (secret guess : Nat) : Result GuessError Unit :=
+  match compare guess secret with
+  | .lt => .error .tooSmall
+  | .eq => .ok ()
+  | .gt => .error .tooLarge</code></pre>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>这和 retrieval pipeline 的 typed failure 很像：把“无候选”“解析失败”“候选不通过 verifier”压成一个空列表，会丢掉 error analysis 所需的结构。先让错误进入类型，再决定哪些错误可以在上层合并。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>为什么 <code>judge</code> 不应返回 <code>IO (Result GuessError Unit)</code>？如果删掉 fuel，Lean 需要你提供哪一种终止依据？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-1" data-progress type="checkbox"><span>我能沿类型解释解析失败、判断失败、IO 和终止性。</span></label>
+            <button class="note-jump" type="button" data-open-notes="guessing-game">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="monad-ops" data-note-section="monad-ops" data-note-title="02 · Monad：pure、map、join 与 bind">
+          <header class="unit-header">
+            <span class="unit-number">02</span>
+            <div>
+              <p class="eyebrow">Type constructors · higher-order functions</p>
+              <h2>Monad：pure、map、join 与 bind</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#monads-pure-map-join" target="_blank" rel="noopener">原文 · Monads: pure, map, join</a><a class="lab-link" href="lean-lab.html?example=monads-do">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p><code>Option</code> 表示可失败计算，<code>Result E</code> 表示带错误原因的计算，<code>IO</code> 表示与外界交互的计算。它们不同，但都需要两个动作：把普通值放进计算上下文，以及把依赖前一步结果的后续计算接上去。</p>
+            <p>原文先用 <code>(pure, map, join)</code> 描述 monad。这里的 <code>m : Type → Type</code> 不是一个普通类型，而是类型构造器。<code>pure</code> 引入一层 <code>m</code>，<code>map</code> 把普通函数提升到这一层内，<code>join</code> 把两层 <code>m</code> 压成一层。</p>
+            <p>日常编程更常用 <code>bind</code>：它把 <code>m a</code> 的结果交给 <code>a → m b</code>。<code>bind</code> 可以由 <code>map + join</code> 得到；反过来，<code>map</code> 与 <code>join</code> 也能由 <code>pure + bind</code> 得到。区别在接口选择，不在数学结构。</p>
+          </section>
+
+          <div class="equation-stack" aria-label="Monad 操作关系">
+            <code>bind x k := join (map k x)</code>
+            <code>map f x := bind x (pure ∘ f)</code>
+            <code>join x := bind x id</code>
+          </div>
+
+          <details class="reader-detail">
+            <summary>语法注解：三个容易误读的结合规则</summary>
+            <ul>
+              <li>箭头右结合：<code>a → b → c</code> 读作 <code>a → (b → c)</code>。</li>
+              <li>函数应用左结合：<code>Result err a</code> 读作 <code>(Result err) a</code>。</li>
+              <li>应用比箭头绑定更紧：<code>m a → m b</code> 读作 <code>(m a) → (m b)</code>。</li>
+            </ul>
+          </details>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>先把 monad 当成“计算接口”，不要急着套容器比喻。提高班里的 <code>MetaM</code>、<code>ElabM</code>、<code>TacticM</code> 都是在告诉类型系统：这一步计算依赖某种上下文并可能携带额外效果。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>给定 <code>k : a → Option b</code> 与 <code>x : Option a</code>，写出 <code>bind x k</code> 的两个模式匹配分支。</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-2" data-progress type="checkbox"><span>我能从类型解释四个操作，并在两套接口之间转换。</span></label>
+            <button class="note-jump" type="button" data-open-notes="monad-ops">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="do-notation" data-note-section="do-notation" data-note-title="03 · do-notation：扁平语法，仍然是 bind">
+          <header class="unit-header">
+            <span class="unit-number">03</span>
+            <div>
+              <p class="eyebrow">Desugaring · definitional equality</p>
+              <h2>do-notation：扁平语法，仍然是 bind</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#do-notation" target="_blank" rel="noopener">原文 · Do-notation</a><a class="lab-link" href="lean-lab.html?example=monads-do">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>原文把“解析两个字符串，再做可能失败的除法”写成三种形式：显式调用 <code>Option.bind</code>、使用中缀 <code>&gt;&gt;=</code>、使用 <code>do</code>。三者没有三套语义；<code>do</code> 只是把嵌套的 continuation 展平成顺序书写。</p>
+            <p><code>let x ← action</code> 的右侧先产生 <code>m a</code>，名字 <code>x</code> 只在成功路径的后续计算中可用。任一步失败时，具体 monad 的 <code>bind</code> 决定怎样短路。把五次列表索引串起来时，显式 bind 会形成不断加深的楼梯，而 do-block 仍保持一层。</p>
+            <p>原文还用 <code>rfl</code> 证明三种写法定义相等：展开语法并约简后，它们得到同一个 normal form。这种“由计算判定的相等”就是 definitional equality，Chapter 2 会把它提升为类型检查器的核心问题。</p>
+          </section>
+
+          <div class="code-compare">
+            <div>
+              <p>显式 bind</p>
+              <pre><code>parseNat? s >>= fun x =>
+parseNat? t >>= fun y =>
+safeDiv x y</code></pre>
+            </div>
+            <div>
+              <p>do-notation</p>
+              <pre><code>do
+  let x ← parseNat? s
+  let y ← parseNat? t
+  safeDiv x y</code></pre>
+            </div>
+          </div>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>读 Lean 元编程代码时，看到 <code>do</code> 先问“当前是哪一个 monad”，再问每行产生什么类型。相同语法放在 <code>Option</code>、<code>IO</code> 和 <code>MetaM</code> 中，失败传播、状态与可访问上下文完全不同。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>把上面的 do-block 手工展开为两层 <code>Option.bind</code>。如果第二次解析失败，<code>safeDiv</code> 是否会被调用？由谁决定？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-3" data-progress type="checkbox"><span>我能展开 do-notation，并说明 <code>rfl</code> 在这里检查了什么。</span></label>
+            <button class="note-jump" type="button" data-open-notes="do-notation">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="lists-fold" data-note-section="lists-fold" data-note-title="04 · 列表与左折叠：两种递归形状">
+          <header class="unit-header">
+            <span class="unit-number">04</span>
+            <div>
+              <p class="eyebrow">Structural recursion · accumulator</p>
+              <h2>列表与左折叠：两种递归形状</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#lists-and-the-left-fold" target="_blank" rel="noopener">原文 · Lists and the left fold</a><a class="lab-link" href="lean-lab.html?example=lists-fold">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p><code>List a</code> 是由 <code>[]</code> 与 <code>x :: xs</code> 构造的归纳类型。对列表写函数，自然会得到两条分支：空列表的基例，以及在较短列表递归结果上继续构造的 cons 分支。</p>
+            <p>原文借 factorial 区分两种过程形状。普通递归把乘法留到递归返回以后，形成逐渐增长的待办操作；带 accumulator 的版本在递归前更新完整状态，因此每一层调用已经概括了当前进度。<code>foldl</code> 把后一种形状包装成可复用接口。</p>
+            <p>但 fold 不是越多越好。长度和反转很适合左折叠；拼接和保持顺序的过滤往往需要额外 reverse。原文真正想训练的是判断递归形状，而不是把所有 match 机械改写成 fold。</p>
+          </section>
+
+          <pre><code>def reverseWithFold (xs : List a) : List a :=
+  xs.foldl (fun acc x => x :: acc) []
+
+#guard reverseWithFold [1, 2, 3] == [3, 2, 1]</code></pre>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>做 proof-search trace 或候选聚合时，accumulator 的类型就是算法状态的设计。若 accumulator 只保留最终分数，你会失去诊断信息；若它携带候选、来源和拒绝原因，后续 verifier 才能解释每一步。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>为什么 <code>foldl (fun acc x => x :: acc) []</code> 会反转列表？若想保持原顺序，额外 reverse 的成本是什么？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-4" data-progress type="checkbox"><span>我能画出结构递归和 accumulator 递归的求值形状。</span></label>
+            <button class="note-jump" type="button" data-open-notes="lists-fold">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="comprehension" data-note-section="comprehension" data-note-title="05 · Monad 推导式：从数学记号到宏展开">
+          <header class="unit-header">
+            <span class="unit-number">05</span>
+            <div>
+              <p class="eyebrow">Comprehension · syntax · macro</p>
+              <h2>Monad 推导式：从数学记号到宏展开</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#comprehending-monads-literally" target="_blank" rel="noopener">原文 · Comprehending monads, literally</a><a class="lab-link" href="lean-lab.html?example=comprehension">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>集合构造式、Python 的 list comprehension 与 monadic computation 共享一种形状：从一个选择空间取值，再让后续步骤依赖该值。原文在 Lean 中自定义一套 comprehension 语法，并把生成器展开为 <code>bind</code>，把最终表达式展开为 <code>pure</code>。</p>
+            <p>这种展开对任意 monad 都成立。只有 guard 是列表特有的：条件不满足时返回空列表，相当于把该分支从搜索空间删掉。原文随后用它枚举命题真值表，以及比较平面对角线的“过滤定义”和“直接生成定义”。</p>
+            <p>重点不是记住这套自定义语法，而是看到 notation 的边界：表面语法可以很接近数学，内核最终只需要理解展开后的基础 term。Chapter 3 会正式解释 syntax category 与 macro。</p>
+          </section>
+
+          <div class="desugar-flow" aria-label="推导式展开">
+            <span>从 <code>xs</code> 选 <code>x</code></span>
+            <b>bind</b>
+            <span>从 <code>ys</code> 选 <code>y</code></span>
+            <b>bind</b>
+            <span><code>pure (x, y)</code></span>
+          </div>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>这正是候选生成器的抽象：每个 generator 扩展搜索分支，guard 做约束过滤，最后的 <code>pure</code> 产出候选。把 retrieval、reranking、verification 写成这种结构，有助于区分“扩展空间”和“消灭分支”。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>把二重列表推导式口头展开成两次 <code>List.bind</code>。guard 为什么需要一个类似“空结果”的操作？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-5" data-progress type="checkbox"><span>我能把生成器语法还原为 bind，并区分通用展开与列表 guard。</span></label>
+            <button class="note-jump" type="button" data-open-notes="comprehension">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="lawful-monad" data-note-section="lawful-monad" data-note-title="06 · LawfulMonad：编程接口与数学定律分层">
+          <header class="unit-header">
+            <span class="unit-number">06</span>
+            <div>
+              <p class="eyebrow">Operations · laws · observational equality</p>
+              <h2>LawfulMonad：编程接口与数学定律分层</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#lawful-monads" target="_blank" rel="noopener">原文 · Lawful monads</a><a class="lab-link" href="lean-lab.html?example=lawful-monad">检查配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>仅仅提供 <code>pure</code> 与 <code>bind</code>，还不能保证它们构成数学上合法的 monad。单位律和结合律必须另外陈述。Lean 的做法是把操作放在 <code>Monad</code>，把证明义务放在 <code>LawfulMonad</code>：程序先依赖可执行接口，需要推理时再要求定律实例。</p>
+            <p>这种分层也揭示一个现实问题：有些实现只在“运行结果不可区分”的意义下守律，而不是语法树逐项相等。若 monad 用归纳树表示程序，<code>pure x >>= k</code> 与 <code>k x</code> 可能是不同的树，却被 interpreter 解释为相同结果。</p>
+          </section>
+
+          <div class="law-grid">
+            <div><strong>左单位律</strong><code>pure x >>= k = k x</code></div>
+            <div><strong>右单位律</strong><code>x >>= pure = x</code></div>
+            <div><strong>结合律</strong><code>(x >>= f) >>= g = x >>= fun a => f a >>= g</code></div>
+          </div>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>把 encoder 或 retriever 的 Python API 写出来，只是“有操作”；声称某种 view transformation 保持语义，则是“有定律”。工程接口与研究假设应分开记录，后者必须通过定理、测试或实验明确承担证据。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>为什么不能从“类型是 Monad”直接推出三条定律？语法相等、定义相等和 observational equivalence 在这里分别可能意味着什么？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-6" data-progress type="checkbox"><span>我能区分可执行操作、定律证明与解释后的行为等价。</span></label>
+            <button class="note-jump" type="button" data-open-notes="lawful-monad">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="props-types" data-note-section="props-types" data-note-title="07 · Propositions as Types：程序与证明是同一项活动">
+          <header class="unit-header">
+            <span class="unit-number">07</span>
+            <div>
+              <p class="eyebrow">Curry-Howard · terms · tactics</p>
+              <h2>Propositions as Types：程序与证明是同一项活动</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#propositions-as-types" target="_blank" rel="noopener">原文 · Propositions as types</a><a class="lab-link" href="lean-lab.html?example=proofs-vec">检查配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>在依赖类型语言中，命题是类型，证明是该类型的项，证明一个命题就是构造一个值。原文故意用 <code>def</code> 和纯递归项证明自然数加法交换律，再反过来用 tactic 构造一个普通的 pair-swapping 程序，以显示两侧共享同一个 elaboration 过程。</p>
+            <p><code>intro</code> 接收输入，<code>constructor</code> 按目标类型的构造器拆分工作，<code>exact</code> 提供所需项。这些动作并不天然属于“逻辑世界”；它们只是引导 Lean 构造一个满足目标类型的 term。</p>
+            <p><code>theorem</code> 与 <code>def</code> 主要表达意图，但 theorem 必须产生 <code>Prop</code>，且证明在运行时通常可擦除。程序项则可能参与计算。</p>
+          </section>
+
+          <pre><code>def swapPair : Int × Int → Int × Int := by
+  intro p
+  constructor
+  · exact p.2
+  · exact p.1</code></pre>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>你已经熟悉 formal/informal 的双视图；这里更强：证明不是自然语言的标签，而是能被 kernel 检查、能按类型组合的结构化对象。做检索时，目标类型、局部上下文和 proof term 应被视为不同但相互约束的 view。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>上面四行 tactic 最终构造了什么 term？试着不用 <code>by</code>，直接写 lambda 和 pair。</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-7" data-progress type="checkbox"><span>我能把常用 tactic 解释为 term construction，而不是证明口令。</span></label>
+            <button class="note-jump" type="button" data-open-notes="props-types">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="list-theorems" data-note-section="list-theorems" data-note-title="08 · 列表定理与 Vec：从事后证明到类型携带不变量">
+          <header class="unit-header">
+            <span class="unit-number">08</span>
+            <div>
+              <p class="eyebrow">Induction · indexed families · definitional equality</p>
+              <h2>列表定理与 Vec：从事后证明到类型携带不变量</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#list-theorems" target="_blank" rel="noopener">原文 · List theorems</a><a class="lab-link" href="lean-lab.html?example=proofs-vec">检查配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>对 <code>concat</code> 证明长度相加和结合律，本质上是对列表做结构递归：空列表分支通常由 <code>rfl</code> 结束，cons 分支使用较短列表上的递归调用，也就是归纳假设。</p>
+            <p>更进一步，<code>Vec a n</code> 把长度放进类型索引。此时 append 的结果类型直接声明长度和，不必在每次调用后再证明。代价是定义必须与自然数的约简方向配合：若加法按右参数递归，结果写成 <code>n + m</code> 会比外观更自然的 <code>m + n</code> 更容易通过 definitional equality。</p>
+            <p>这就是 intrinsically typed syntax 的微型版本。Chapter 6 中，对象语言的 term 会像 Vec 携带长度那样，在类型中携带自身的对象语言类型。</p>
+          </section>
+
+          <pre><code>inductive Vec (a : Type) : Nat → Type where
+  | nil  : Vec a 0
+  | cons : a → Vec a n → Vec a (n + 1)
+
+-- append 的返回类型把长度不变量提前到接口中。</code></pre>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>把不变量放在输出后的 verifier 中，类似先生成任意候选再过滤；把不变量放进类型，类似让表示空间只容纳合法对象。前者灵活，后者提供更强的局部保证，但构造与重写成本更高。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>在 <code>concat_assoc</code> 的 cons 分支中，递归调用对应哪一个归纳假设？为什么 <code>congrArg (x :: ·)</code> 可以把它提升到当前目标？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-8" data-progress type="checkbox"><span>我能找到递归证明中的归纳假设，并解释索引顺序与约简方向。</span></label>
+            <button class="note-jump" type="button" data-open-notes="list-theorems">写本节笔记</button>
+          </footer>
+        </article>
+
+        <article class="reader-unit" id="more-monads" data-note-section="more-monads" data-note-title="09 · State 与 Identity：语法树、解释器和效果边界">
+          <header class="unit-header">
+            <span class="unit-number">09</span>
+            <div>
+              <p class="eyebrow">Free syntax · interpreter · effect removal</p>
+              <h2>State 与 Identity：语法树、解释器和效果边界</h2>
+              <div class="unit-links"><a class="source-link" href="https://initial-algebra.net/zju-26-07/0-functional-programming/#more-monads" target="_blank" rel="noopener">原文 · More monads</a><a class="lab-link" href="lean-lab.html?example=state-identity">运行配套代码</a></div>
+            </div>
+          </header>
+
+          <section class="translation-block">
+            <h3>中文译读</h3>
+            <p>原文故意把 State 写成归纳类型：<code>get</code>、<code>put</code>、<code>pure</code>、<code>bind</code> 是一门微型语言的构造器。一个 stateful program 首先只是一棵描述计算的语法树，本身并没有修改任何状态。</p>
+            <p><code>runState</code> 才是解释器。它接收初始状态，按树结构执行命令，返回结果与最终状态。bind 分支把前一棵子树产生的状态传给 continuation，这正是 do-notation 一直隐藏的 state threading。</p>
+            <p>Lean 常用的 <code>StateM</code> 直接把计算表示成状态函数，不保留语法树。Identity/Id 则是另一个极端：它不增加任何效果，bind 退化成函数应用。transformer stack 常以 Id 为底，把不同效果逐层叠上去。</p>
+          </section>
+
+          <div class="state-trace" aria-label="fresh 状态流">
+            <div><span>初始状态</span><strong>0</strong></div>
+            <b>fresh</b>
+            <div><span>返回 / 状态</span><strong>0 / 1</strong></div>
+            <b>fresh</b>
+            <div><span>返回 / 状态</span><strong>1 / 2</strong></div>
+          </div>
+
+          <aside class="annotation-box">
+            <p class="annotation-label">针对你的注解</p>
+            <p>后续 parser、elaborator、tactic 都可以按“语法/描述 + interpreter/执行”来读。对研究代码也是如此：先区分 declarative experiment specification 与真正执行、缓存、采样、写日志的 runner，才能准确定位不可复现状态来自哪里。</p>
+          </aside>
+
+          <div class="pause-box">
+            <strong>停下来想</strong>
+            <p>如果 State 是语法树，为什么 monad 左单位律可能不是构造器层面的相等，却在 <code>runState</code> 后成立？</p>
+          </div>
+          <footer class="unit-footer">
+            <label class="checkline"><input id="reader-c0-9" data-progress type="checkbox"><span>我能区分 State 程序的描述与解释，并说明 Id 去掉了什么。</span></label>
+            <button class="note-jump" type="button" data-open-notes="more-monads">写本节笔记</button>
+          </footer>
+        </article>
+
+        <section class="next-reading" id="next-reading" data-note-section="next-reading" data-note-title="10 · 继续阅读">
+          <p class="eyebrow">Functional pearls · Further reading</p>
+          <h2>读完后，不要继续堆概念。</h2>
+          <p>先回到你的笔记，把待答疑项整理成三类：类型读不懂、执行顺序不清楚、与后续元编程的联系不确定。随后按需求进入下一章。</p>
+          <div class="next-links">
+            <a href="https://initial-algebra.net/zju-26-07/1-parser-combinators/" target="_blank" rel="noopener"><strong>Chapter 1</strong><span>想看 inductive syntax 与 parser</span></a>
+            <a href="https://initial-algebra.net/zju-26-07/2-normalization-by-evaluation/" target="_blank" rel="noopener"><strong>Chapter 2</strong><span>想追 definitional equality 与 type checker</span></a>
+            <a href="https://initial-algebra.net/zju-26-07/3-metaprogramming-syntax/" target="_blank" rel="noopener"><strong>Chapter 3</strong><span>想进入 Lean syntax 与 macro</span></a>
+          </div>
+          <button class="note-jump" type="button" data-open-notes="next-reading">记录下一步</button>
+        </section>
+      </div>
+
+      <aside class="reader-notes" data-notes-panel aria-label="Chapter 0 笔记工作区">
+        <div class="notes-heading">
+          <div>
+            <p class="eyebrow">My notes</p>
+            <h2>本章笔记</h2>
+          </div>
+          <span class="notes-state" data-notes-state>正在载入</span>
+        </div>
+        <label class="notes-field">
+          <span>当前小节</span>
+          <select data-note-select>
+            <option value="guide">00 · 阅读方法</option>
+            <option value="guessing-game">01 · 猜数游戏</option>
+            <option value="monad-ops">02 · Monad 三操作</option>
+            <option value="do-notation">03 · do-notation</option>
+            <option value="lists-fold">04 · 列表与 foldl</option>
+            <option value="comprehension">05 · Monad 推导式</option>
+            <option value="lawful-monad">06 · 接口与定律</option>
+            <option value="props-types">07 · 命题即类型</option>
+            <option value="list-theorems">08 · 列表定理</option>
+            <option value="more-monads">09 · State 与 Identity</option>
+            <option value="next-reading">10 · 继续阅读</option>
+          </select>
+        </label>
+        <label class="notes-field notes-textarea">
+          <span>理解、例子与卡点</span>
+          <textarea rows="14" data-note-text placeholder="用自己的话重述本节；记下一个具体例子，以及仍不确定的地方。"></textarea>
+        </label>
+        <label class="question-toggle">
+          <input type="checkbox" data-note-question>
+          <span><strong>标记为待答疑</strong><small>导出时会集中显示，方便后续直接发给 Codex。</small></span>
+        </label>
+        <div class="notes-actions">
+          <button type="button" data-notes-copy>复制全部笔记</button>
+          <button type="button" data-notes-download>导出 Markdown</button>
+        </div>
+        <p class="notes-help">浏览器会即时保存。使用本地服务打开时，还会同步到 <code>notes/chapter0-functional-programming.md</code>。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Chapter 0 中文精读与定制注解</span>
+      <span><a href="advanced-5h.html">返回 5 小时速览</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/reader.js"></script>
+</body>
+</html>

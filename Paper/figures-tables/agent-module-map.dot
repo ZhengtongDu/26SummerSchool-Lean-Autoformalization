@@ -1,0 +1,37 @@
+digraph AgentModules {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.38", ranksep="0.62", fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#8a969d", penwidth=1.1, margin="0.16,0.10"];
+  edge [fontname="Helvetica", fontsize=9, color="#61727b", arrowsize=0.75];
+
+  task [label="TaskRecord\nNL + environment + budget", fillcolor="#eef2f3"];
+  generator [label="Generator\nModelClient", fillcolor="#d8edf0", color="#2b7a86"];
+  lean [label="LeanRunner\nparser · elaborator · kernel", fillcolor="#dff0df", color="#3e8052"];
+  diagnostics [label="DiagnosticParser\nraw error + category + location", fillcolor="#f7e5cf", color="#b26b23"];
+  policy [label="RepairPolicy\nrepair · retrieve · stop", fillcolor="#f5ddda", color="#a54c43"];
+  output [label="Final candidate\n+ stop reason", fillcolor="#eef2f3"];
+
+  task -> generator;
+  generator -> lean [label="candidate"];
+  lean -> output [label="valid"];
+  lean -> diagnostics [label="fail"];
+  diagnostics -> policy;
+  policy -> generator [label="feedback", constraint=true];
+
+  retrieval [label="Retrieval\ndefinition · theorem · repair", fillcolor="#fff0bf", color="#aa7a13"];
+  reviewer [label="SemanticReviewer\nfaithfulness risk", fillcolor="#e8e2f1", color="#72558f"];
+  memory [label="TrajectoryStore\ncandidates · observations", fillcolor="#dcebf7", color="#3f6f99"];
+  budget [label="BudgetManager\ncalls · tokens · time", fillcolor="#f1e5dc", color="#956647"];
+  evaluator [label="Evaluator\nV/F cells · cost · failures", fillcolor="#dcefe8", color="#35775f"];
+
+  policy -> retrieval [label="optional", dir=both];
+  output -> reviewer [label="audit"];
+  reviewer -> policy [label="risk", style=dashed];
+  generator -> memory [style=dashed];
+  lean -> memory [style=dashed];
+  memory -> generator [label="replay", style=dashed];
+  budget -> generator [style=dashed];
+  budget -> policy [style=dashed];
+  output -> evaluator;
+  reviewer -> evaluator;
+  memory -> evaluator [style=dashed];
+}

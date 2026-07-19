@@ -1,0 +1,18 @@
+{
+  "paper_id": "P0029",
+  "title": "Construction-Verification: A Benchmark for Applied Mathematics in Lean 4",
+  "authors": "Bowen Yang et al.",
+  "version": "arXiv:2602.01291v1",
+  "date": "2026-02-01",
+  "status": "preprint; metadata_negative_result_triage",
+  "url": "https://arxiv.org/abs/2602.01291",
+  "task": "applied-mathematics construction and verification benchmark",
+  "relevance": ["P04", "P10"],
+  "triage_decision": "metadata plus negative-result hold; upgrade only if P04 enters pilot",
+  "read_status": "metadata_only",
+  "lean_version": "Lean 4 (exact revision not verified)",
+  "mathlib_version": "unknown",
+  "data_status": "AMBER benchmark advertised; access and split not fully audited",
+  "code_status": "not audited",
+  "notes": "Use only as an OOD benchmark lead; do not quote performance numbers as verified evidence."
+}

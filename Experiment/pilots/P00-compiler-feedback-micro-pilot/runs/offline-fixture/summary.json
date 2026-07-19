@@ -1,0 +1,46 @@
+{
+  "notice": [
+    "NO_REAL_MODEL_CALLS",
+    "NO_EMPIRICAL_CLAIMS"
+  ],
+  "conditions": {
+    "compiler_feedback": {
+      "items": 12,
+      "valid": 12,
+      "cells": {
+        "V+F": 9,
+        "V-F": 3
+      },
+      "primary_errors": {
+        "success": 12
+      },
+      "generation_calls": 19,
+      "compile_calls": 19
+    },
+    "one_shot": {
+      "items": 12,
+      "valid": 5,
+      "cells": {
+        "V+F": 2,
+        "V-F": 3,
+        "notV+F": 5,
+        "notV-F": 2
+      },
+      "primary_errors": {
+        "parser_error": 1,
+        "success": 5,
+        "tactic_failure": 1,
+        "type_mismatch": 1,
+        "typeclass_inference": 1,
+        "unknown_identifier_or_import": 2,
+        "unsolved_metavariable": 1
+      },
+      "generation_calls": 12,
+      "compile_calls": 12
+    }
+  },
+  "environment": {
+    "lean": "Lean (version 4.28.0-rc1, arm64-apple-darwin24.6.0, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+    "network": "unused"
+  }
+}

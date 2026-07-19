@@ -1,0 +1,5 @@
+# Draft Next Plan
+
+状态：WAITING_FOR_USER_REVIEW。
+
+下一份待审计划为 `0717_REAL_COMPILER_FEEDBACK_MICROPILOT_PLAN.md`。批准前不调用模型 API。

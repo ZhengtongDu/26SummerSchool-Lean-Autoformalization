@@ -1,0 +1,70 @@
+{
+  "paper_id": "P0016",
+  "title": "SorryDB: Can AI Provers Complete Real-World Lean Theorems?",
+  "authors": [
+    "Austin Letson",
+    "Leopoldo Sarra",
+    "Auguste Poiroux",
+    "Oliver Dressler",
+    "Paul Lezeau",
+    "Dhyan Aranha",
+    "Frederick Pu",
+    "Aaron Hill",
+    "Miguel Corredera Hidalgo",
+    "Julian Berman",
+    "George Tsoukalas",
+    "Lenny Taelman"
+  ],
+  "arxiv_id": "2603.02668",
+  "arxiv_version": "v2",
+  "first_version_date": "2026-03-03",
+  "latest_version_date": "2026-06-15",
+  "publication_status": "accepted",
+  "venue": "ICML 2026, PMLR 306",
+  "primary_url": "https://arxiv.org/abs/2603.02668",
+  "pdf_url": "https://arxiv.org/pdf/2603.02668",
+  "pdf_sha256": "d18745bf10c55a5c260cceea3027c749eb576793e97ed343b87d32db91811500",
+  "pdf_pages": 24,
+  "accessed_at": "2026-07-16",
+  "task": "fill one real-world Lean sorry in its original repository environment",
+  "formalization_granularity": "single proof obligation, including intermediate proof holes",
+  "input_representation": "repository snapshot, file context, target location, Lean goal, optional compiler feedback and retrieval",
+  "output_representation": "Lean code replacing exactly one target sorry",
+  "lean_version": "per-task project version; distribution concentrated around Lean 4.22, 4.24, 4.26, and 4.27.0-rc1",
+  "mathlib_version": "per-repository and snapshot-specific",
+  "datasets": ["SorryDB-2601 full snapshot (5663 tasks)", "1000-task evaluation split"],
+  "evaluation_split": "1000 recent tasks sampled cyclically across repositories by blame date",
+  "contamination_control": "time cutoff, goal-state hashes, repository allowlist proposed; no model-specific exclusion audit reported",
+  "agent_architecture": ["one-shot pass@k", "self-correction", "Gemini Flash proposer with LeanSearch", "deterministic tactics"],
+  "retrieval": ["LeanSearch in the agentic Gemini configuration", "exact? in the tactic suite"],
+  "verifier_feedback": ["project build", "LeanInteract goal states", "compiler errors", "exact one-sorry removal checks"],
+  "primary_metrics": ["pass@1", "pass@32", "16-iteration solve rate", "union solve rate", "Elo", "token cost"],
+  "main_results": {
+    "Gemini_Flash_3_agentic_16_iterations": 0.303,
+    "Gemini_Flash_3_self_correction_16_iterations": 0.279,
+    "Claude_Opus_4_5_self_correction_16_iterations": 0.271,
+    "best_parallel_pass_at_32": 0.205,
+    "deterministic_tactics": 0.084,
+    "all_methods_union": 0.357
+  },
+  "code": {
+    "url": "https://github.com/SorryDB/SorryDB",
+    "accessed_at": "2026-07-16",
+    "verified": true,
+    "head_revision": "83bd1976b2c0891dfd6dc997cd61956df7005a7f",
+    "paper_revision": "unknown",
+    "license": "Apache-2.0"
+  },
+  "data": {
+    "paper_snapshot_released": true,
+    "paper_split_released": true,
+    "exact_repository_revisions_per_task": true
+  },
+  "supplement": {
+    "status": "appendices embedded in PDF and repository documentation",
+    "separate_artifact": "repository contains snapshot, split, runners, and tests"
+  },
+  "reproduction_difficulty": "high",
+  "relevant_projects": ["P05", "P06", "P07", "P10"],
+  "visual_audit_pages": [1, 2, 4, 5, 6, 7, 8, 13, 20, 22, 23, 24]
+}

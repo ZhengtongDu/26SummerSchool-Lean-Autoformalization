@@ -1,0 +1,52 @@
+{
+  "paper_id": "P0010",
+  "title": "FormalAlign: Automated Alignment Evaluation for Autoformalization",
+  "authors": [
+    "Jianqiao Lu",
+    "Yingjia Wan",
+    "Yinya Huang",
+    "Jing Xiong",
+    "Zhengying Liu",
+    "Zhijiang Guo"
+  ],
+  "arxiv_id": "2410.10135",
+  "version": "v1",
+  "version_date": "2024-10-14",
+  "publication_status": "work in progress; arXiv preprint",
+  "paper_url": "https://arxiv.org/abs/2410.10135",
+  "pdf_url": "https://arxiv.org/pdf/2410.10135",
+  "priority": "must_read",
+  "batch": "batch_04_statement_semantics",
+  "topics": ["autoformalization", "semantic alignment", "contrastive learning", "evaluation"],
+  "formal_system": "Lean 4",
+  "lean_version": null,
+  "mathlib_commit": null,
+  "datasets": ["FormL4-Basic", "FormL4-Random", "miniF2F-valid", "miniF2F-test", "MMA"],
+  "train_split": "FormL4 and MMA positives augmented with synthetic negatives; exact counts and split identities not reported",
+  "dev_split": null,
+  "test_split": "four augmented evaluation sets; exact instance counts are in Appendix C.2 but provenance-level deduplication is not reported",
+  "contamination_controls": "loss-based filtering and synthetic perturbation generation; no source-level train/test deduplication audit reported",
+  "base_model": "Mistral-7B",
+  "training_compute": "8 x NVIDIA A100 40GB; one epoch; contradictory hyperparameters between Appendix C.1 prose and Table 7",
+  "primary_metrics": ["Alignment-Selection score", "precision", "recall"],
+  "code_repository": "https://github.com/rookie-joe/FormalAlign",
+  "repository_revision_audited": "8de2b4385cc46480d26e7af66e00cafa2d406746",
+  "code_available_at_audit": false,
+  "data_available_at_audit": true,
+  "license": null,
+  "audit_date": "2026-07-16",
+  "reproduction_difficulty": "high",
+  "evidence_quality": "medium-low",
+  "key_source_locations": [
+    "Section 3, Equations (1)-(5)",
+    "Section 4.1, Table 2",
+    "Section 4.2, Tables 3-6",
+    "Appendix C.1, Table 7",
+    "Appendix C.2, Table 11"
+  ],
+  "known_internal_inconsistencies": [
+    "Appendix C.1 prose reports batch size 512 and learning rate 2e-6, while Table 7 reports global batch size 128 and learning rate 5e-6",
+    "the main text describes 21 negatives per positive while the appendix describes 20",
+    "human-evaluation prose and Table 11 disagree on the number of annotators"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "paper_id": "P0017",
+  "title": "A Minimal Agent for Automated Theorem Proving",
+  "authors": [
+    "Borja Requena",
+    "Austin Letson",
+    "Krystian Nowakowski",
+    "Izan Beltran-Ferreiro",
+    "Leopoldo Sarra"
+  ],
+  "arxiv_id": "2602.24273",
+  "arxiv_version": "v3",
+  "first_version_date": "2026-02-27",
+  "latest_version_date": "2026-05-14",
+  "publication_status": "accepted",
+  "venue": "ICML 2026",
+  "primary_url": "https://arxiv.org/abs/2602.24273",
+  "pdf_url": "https://arxiv.org/pdf/2602.24273",
+  "pdf_sha256": "ef73030c7513cc930fc80a0fa58c7912204656b10e132e848974236d2008bce3",
+  "pdf_pages": 45,
+  "accessed_at": "2026-07-16",
+  "task": "Lean theorem proving",
+  "formalization_granularity": "theorem-level whole-proof iterative refinement",
+  "input_representation": "Lean theorem and file context plus feedback and memory",
+  "output_representation": "complete Lean proof code",
+  "lean_version": "4.24 (paper prompt)",
+  "mathlib_version": "unknown",
+  "datasets": ["PutnamBench", "FATE-M", "FATE-H", "FATE-X", "LeanCat"],
+  "ablation_split": "100 randomly selected PutnamBench problems listed in Appendix D",
+  "contamination_control": "none reported",
+  "agent_architecture": ["proposer", "compiler", "LLM reviewer", "memory", "optional retrieval"],
+  "retrieval": ["custom LeanSearch", "Tavily web search"],
+  "verifier_feedback": ["Lean build errors", "LeanInteract goal states", "deterministic anti-cheat checks", "LLM reviewer"],
+  "memory": ["none", "recent n attempts", "self-managed context"],
+  "primary_metrics": ["pass rate", "pass@k", "tokens", "estimated cost"],
+  "main_results": {
+    "PutnamBench_pass_at_1": 0.547,
+    "FATE_M_pass_at_1": 0.98,
+    "FATE_H_pass_at_1": 0.66,
+    "FATE_X_pass_at_1": 0.24,
+    "LeanCat_pass_at_1": 0.59
+  },
+  "code": {
+    "url": "https://github.com/Axiomatic-AI/ax-prover-base",
+    "accessed_at": "2026-07-16",
+    "verified": true,
+    "head_revision": "822d598c8fb2c99e694bc88de0eb89391e7f1a88",
+    "paper_revision": "unknown",
+    "license": "AGPL-3.0"
+  },
+  "data": {
+    "paper_specific_release": false,
+    "exact_revisions": "unknown"
+  },
+  "supplement": {
+    "status": "appendices embedded in PDF",
+    "separate_artifact": "unknown"
+  },
+  "reproduction_difficulty": "medium-high",
+  "relevant_projects": ["P05", "P06", "P07", "P10"],
+  "visual_audit_pages": [1, 5, 6, 7, 22, 42, 44, 45]
+}

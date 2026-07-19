@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean 模块 · 完整教程</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="tutorial-page">
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav><ul class="nav-links">
+        <li><a href="index.html">总览</a></li>
+        <li><a class="active" href="tutorial.html">完整教程</a></li>
+        <li><a href="basic-10h.html">基础班</a></li>
+        <li><a href="advanced-5h.html">提高班</a></li>
+        <li><a href="chapter0-reader.html">Chapter 0</a></li>
+        <li><a href="lean-lab.html">Lean 实验室</a></li>
+        <li><a href="resources.html">资源索引</a></li>
+        <li><a href="study-log.html">学习日志</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main data-module-page>
+    <section class="tutorial-hero">
+      <div class="tutorial-hero-inner">
+        <div class="tutorial-hero-copy">
+          <p class="eyebrow" data-module-category>模块</p>
+          <h1 data-module-page-title>正在载入模块</h1>
+          <p class="lead" data-module-meta>正在载入学习时间、来源和代码入口。</p>
+        </div>
+        <div class="tutorial-overview">
+          <a href="tutorial.html">返回模块地图</a>
+          <button class="module-complete-button" type="button" data-module-complete aria-pressed="false">完成本模块</button>
+        </div>
+      </div>
+    </section>
+    <div class="module-page-shell">
+      <aside class="module-page-aside">
+        <section><p class="eyebrow">直接开始</p><p data-module-refresh>正在载入本模块的最短前置复习。</p></section>
+        <section><p class="eyebrow">建议前置</p><ul data-module-prerequisites><li>正在载入</li></ul></section>
+        <section><p class="eyebrow">推荐后续</p><ul data-module-next><li>正在载入</li></ul></section>
+        <section><p class="eyebrow">工具</p><div class="module-source-links"><a href="lean-lab.html">打开 Lean 实验室</a><a href="resources.html">查资源</a></div></section>
+      </aside>
+      <div class="module-page-content">
+        <article class="module-article" data-module-content="lean-loop">
+          <header><p class="eyebrow">01 · 基础</p><h2>Lean 工作循环</h2><p>先建立一个可重复的循环：写最小文件，询问类型，运行可计算表达式，观察诊断，再只改动一个地方。</p></header>
+          <section><h3>从文件到反馈</h3><p><code>lake env lean Main.lean</code> 会读取 import、解析命令、展开必要的语法、进行 elaboration，并把声明交给 kernel 检查。编辑器中的 Infoview 只是把其中一部分中间状态实时显示出来，不是另一套证明系统。</p><div class="pipeline"><div><strong>源码</strong><span>字符和缩进</span></div><div><strong>Syntax</strong><span>带位置信息的语法树</span></div><div><strong>Expr</strong><span>核心表达式和隐式参数</span></div><div><strong>Kernel</strong><span>检查类型与声明一致性</span></div></div></section>
+          <section><h3>三个最小动作</h3><pre><code>import Mathlib
+
+#check Nat
+#check fun x : Nat =&gt; x + 1
+#eval 2 + 3
+
+example (P : Prop) : P → P := by
+  intro h
+  exact h</code></pre><p><code>#check</code> 不执行程序，只要求 elaborator 给出类型；<code>#eval</code> 需要表达式可编译为可执行代码；<code>example</code> 创建一个匿名声明，证明完成后不会污染公共 API。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=lean-loop">Lean 工作循环示例</a>，先猜每个 <code>#check</code> 的结果，再故意删掉类型注释，比较错误位置。</p><label class="checkline"><input type="checkbox" data-module-check="loop-1"><span>我能区分解析失败、类型检查失败和运行时输出。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="terms-types" hidden>
+          <header><p class="eyebrow">02 · 基础</p><h2>项、类型与函数</h2><p>Lean 的函数、证明、构造子和类型本身都是项。读类型时先找箭头、隐式参数和方括号参数，再判断哪些信息由 elaborator 推断。</p></header>
+          <section><h3>显式、隐式与实例参数</h3><pre><code>def double (n : Nat) : Nat := n + n
+
+def same {α : Type} (x : α) : α := x
+
+#check same 3
+#check @same
+#check @List.length
+
+def addSelf {α : Type} [Add α] (x : α) : α := x + x
+
+#check @addSelf</code></pre><p><code>{α : Type}</code> 通常由后面的实参推断；<code>[Add α]</code> 是 typeclass 参数，Lean 会在环境中搜索实例；<code>@</code> 让隐藏参数显式显示出来。遇到“看起来少了参数”的 API，先用 <code>#check @name</code>。</p></section>
+          <section><h3>expected type 的作用</h3><p>同一个字面量可能有不同类型：<code>1</code> 可以是 <code>Nat</code>、<code>Int</code> 或带 <code>OfNat</code> 实例的结构。上下文中的 expected type 会约束 elaborator 选择哪一种解释。</p><div class="error-entry"><code>failed to synthesize OfNat α 1</code><p>原因不是数字不能写，而是当前上下文没有足够信息确定 <code>α</code> 或没有对应实例。给出类型、增加结构假设，或用 <code>#check (1 : Nat)</code> 做最小复现。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>运行 <a href="lean-lab.html?example=terms-types">项与类型示例</a>，用 <code>@</code> 展开一个你正在阅读的 mathlib 定理。</p><label class="checkline"><input type="checkbox" data-module-check="terms-1"><span>我能解释普通应用和带隐式参数应用的差别。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="propositions" hidden>
+          <header><p class="eyebrow">03 · 证明</p><h2>Prop 与证明构造</h2><p>证明不是写给 kernel 的注释，而是一个具有命题类型的项。tactic 只是在逐步构造这个项。</p></header>
+          <section><h3>目标形状决定第一步</h3><pre><code>example (P Q : Prop) : P ∧ Q → Q ∧ P := by
+  intro h
+  constructor
+  · exact h.right
+  · exact h.left
+
+example (P Q : Prop) : P ∨ Q → Q ∨ P := by
+  intro h
+  cases h with
+  | inl hp =&gt; exact Or.inr hp
+  | inr hq =&gt; exact Or.inl hq</code></pre><ul><li>目标是 <code>∀</code> 或 <code>→</code>：<code>intro</code>。</li><li>目标是 conjunction 或结构：<code>constructor</code>。</li><li>上下文有可用项：<code>exact</code> 或 <code>apply</code>。</li><li>目标或假设是归纳对象：<code>cases</code> 或 <code>induction</code>。</li></ul></section>
+          <section><h3>不要先猜 tactic 名</h3><p>面对目标 <code>Q</code>，先问“我需要构造一个什么类型的值”。如果上下文有 <code>h : P → Q</code>，<code>apply h</code> 会把目标改成 <code>P</code>；这不是搜索，而是函数应用留下的输入目标。</p><div class="error-entry"><code>tactic 'exact' failed, term has type P but is expected to have type Q</code><p>检查目标是否真的为 <code>P</code>，以及是否忘记了 <code>apply</code>、<code>rw</code> 或 <code>cases</code>。先读 Infoview 的 goal 和 local context。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>在 <a href="lean-lab.html?example=propositions">证明构造示例</a>中，把一个自动化证明改写成显式的 <code>intro</code>、<code>constructor</code> 和 <code>exact</code>。</p><label class="checkline"><input type="checkbox" data-module-check="prop-1"><span>我能从目标的顶层构造子选择第一步。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="equality-rewriting" hidden>
+          <header><p class="eyebrow">04 · 证明</p><h2>等式、改写与化简</h2><p><code>rfl</code>、<code>rw</code> 和 <code>simp</code> 都能结束一些等式目标，但它们依赖的信息不同。</p></header>
+          <section><h3>三个层次</h3><pre><code>example (a : Nat) : a + 0 = a := by
+  rfl
+
+example (a b c : Nat) (h : a = b) : a + c = b + c := by
+  rw [h]
+
+def square (n : Nat) := n * n
+example : square 3 = 9 := by
+  simp [square]</code></pre><p><code>rfl</code> 只检查归约后是否同一；<code>rw</code> 使用指定等式改变目标；<code>simp</code> 使用标记为 simp 的定理和你提供的定义做标准化。</p></section>
+          <section><h3>方向和可见化</h3><p>改写方向由等式的左到右决定，反向写成 <code>rw [← h]</code>。复杂目标先用 <code>calc</code> 分成几步，或临时打开 <code>set_option pp.all true</code> 查看隐藏参数。</p><div class="error-entry"><code>rewrite tactic failed, did not find instance of the pattern</code><p>目标中没有与等式左侧定义相同的子项，或者目标方向相反。检查命名空间、隐式参数和是否需要先展开一个定义。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>完成 <a href="lean-lab.html?example=equality-rewriting">等式示例</a>，把一段 <code>simp</code> 改写成至少两步 <code>calc</code>。</p><label class="checkline"><input type="checkbox" data-module-check="eq-1"><span>我能判断一个目标是归约问题、改写问题还是 simp 规范化问题。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="inductive-data" hidden>
+          <header><p class="eyebrow">05 · 数据</p><h2>归纳类型与递归</h2><p>读一个 <code>inductive</code> 时只抓四件事：类型参数、构造子、递归出现的位置、索引是否变化。</p></header>
+          <section><h3>构造子决定所有后续形状</h3><pre><code>inductive Expr where
+  | lit : Nat → Expr
+  | add : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+deriving Repr, DecidableEq
+
+def size : Expr → Nat
+  | .lit _ =&gt; 1
+  | .add x y =&gt; size x + size y + 1
+  | .mul x y =&gt; size x + size y + 1</code></pre><p><code>Expr.add</code> 和 <code>Expr.mul</code> 各带两个递归子项，所以递归函数和归纳证明都会有两个分支。构造子不是标签字符串，而是带类型的函数。</p></section>
+          <section><h3>索引类型改变可表达的错误</h3><pre><code>inductive Vec (α : Type) : Nat → Type where
+  | nil : Vec α 0
+  | cons : α → Vec α n → Vec α (n + 1)
+
+def head : Vec α (n + 1) → α
+  | .cons x _ =&gt; x</code></pre><p>这里空向量无法传给 <code>head</code>，不是靠运行时检查，而是在构造项时就不满足类型。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>运行 <a href="lean-lab.html?example=inductive-data">归纳数据示例</a>，为表达式树补一个 <code>eval</code>，再写一个按构造子分支的性质。</p><label class="checkline"><input type="checkbox" data-module-check="ind-1"><span>我能从构造子列表预测 pattern matching 和 induction 的分支数。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="classes-instances" hidden>
+          <header><p class="eyebrow">06 · 数据</p><h2>结构、类型类与实例搜索</h2><p>结构体存数据，类型类描述一组可由类型提供的操作和定律，实例搜索负责把方括号参数补出来。</p></header>
+          <section><h3>接口和实现分开</h3><pre><code>class HasNorm (α : Type) where
+  norm : α → Nat
+
+def normOf {α : Type} [HasNorm α] (x : α) : Nat := HasNorm.norm x
+
+instance : HasNorm Nat where
+  norm n := n
+
+#synth HasNorm Nat
+#check @normOf</code></pre><p>读到 <code>[HasNorm α]</code> 时，先确认环境是否存在实例，再看实例的字段实现。<code>#synth</code> 是排查 typeclass 的第一步。</p></section>
+          <section><h3>失败时先拆开隐式参数</h3><div class="error-entry"><code>failed to synthesize Add α</code><p>当前表达式使用了 <code>+</code>，但类型变量 <code>α</code> 没有加法实例。增加 <code>[Add α]</code>、提供具体类型，或确认导入了正确模块。</p></div><div class="error-entry"><code>invalid field notation</code><p>字段表示法需要第一个参数能确定结构或命名空间。用完整名称替换点号，并用 <code>#check</code> 比较两种写法。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=classes-instances">实例搜索示例</a>，删除实例后观察错误，再用 <code>#synth</code> 找到缺失接口。</p><label class="checkline"><input type="checkbox" data-module-check="class-1"><span>我能区分“结构字段不存在”和“实例搜索失败”。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="typed-invariants" hidden>
+          <header><p class="eyebrow">07 · 数据</p><h2>数据结构与类型携带的不变量</h2><p>普通列表把长度、排序或非空等事实放在外部定理中；索引类型可以把其中一部分事实放进数据的类型。</p></header>
+          <section><h3>从 List 到 Vec</h3><pre><code>def append : Vec α m → Vec α n → Vec α (n + m)
+  | .nil, ys =&gt; ys
+  | .cons x xs, ys =&gt; .cons x (append xs ys)
+
+example :
+    append (.cons 1 .nil) (.cons 2 (.cons 3 .nil))
+      = .cons 1 (.cons 2 (.cons 3 .nil)) := rfl</code></pre><p>返回类型中的长度表达式迫使实现和调用者共同维护不变量。对 AI4Math 来说，这类类型是 verifier 可以直接消费的结构化约束。</p></section>
+          <section><h3>何时不要过度索引</h3><p>索引类型会让构造和重写更复杂。先判断不变量是否是研究问题的一部分；若只是局部优化，普通数据结构加一个证明定理通常更易维护。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>运行 <a href="lean-lab.html?example=typed-invariants">Vec 示例</a>，尝试把一个接受空列表的函数改成只接受非空向量。</p><label class="checkline"><input type="checkbox" data-module-check="vec-1"><span>我能说明不变量是在类型中表达还是在定理中表达。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="functional-effects" hidden>
+          <header><p class="eyebrow">08 · 编程</p><h2>函数式编程与 Monad</h2><p>提高班 Chapter 0 的核心不是记住 monad 定律，而是看清“带上下文的计算”如何通过普通函数组合起来。</p></header>
+          <section><h3>同一段逻辑的两种写法</h3><pre><code>def ratioBind (s t : String) : Option Nat :=
+  s.toNat?.bind fun m =&gt;
+    t.toNat?.bind fun n =&gt;
+      if n == 0 then none else some (m / n)
+
+def ratioDo (s t : String) : Option Nat := do
+  let m ← s.toNat?
+  let n ← t.toNat?
+  if n == 0 then none else some (m / n)</code></pre><p><code>do</code> 是语法层的压缩，核心仍是 <code>bind</code>。换成 <code>State</code> 时，值之外还会线程化状态；换成 <code>MetaM</code> 时，状态里包含环境、局部上下文和错误处理。</p></section>
+          <section><h3>连接到元编程</h3><div class="pipeline"><div><strong>Option</strong><span>可能失败</span></div><div><strong>State</strong><span>携带可变上下文</span></div><div><strong>MetaM</strong><span>访问 elaboration 服务</span></div><div><strong>TacticM</strong><span>操作证明目标</span></div></div><p>看到 <code>do</code> 时，第一问不是“这是什么语法”，而是“当前 monad 是谁，它的状态和失败语义是什么”。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>在 <a href="lean-lab.html?example=functional-effects">Monad 示例</a>中把 <code>do</code> 展开成 <code>bind</code>，并标出失败会在哪一行短路。</p><label class="checkline"><input type="checkbox" data-module-check="monad-1"><span>我能解释 Option、State 和 MetaM 的共同接口与不同状态。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="mathlib-api" hidden>
+          <header><p class="eyebrow">09 · 实践</p><h2>数学库检索与 API 阅读</h2><p>研究时最常见的浪费不是不会证明，而是没有确认现有定理的真实类型、命名空间和假设。</p></header>
+          <section><h3>一组固定动作</h3><ol><li><code>#check name</code>：看公开接口。</li><li><code>#check @name</code>：摊开隐式和实例参数。</li><li><code>#print name</code>：看定义或定理展开。</li><li>用全文搜索找到同形状结果。</li><li>复制到最小文件，逐个补 import 和假设。</li></ol><pre><code>import Mathlib
+
+#check Nat.add_comm
+#check @add_zero
+#print Nat.rec
+#check Finset.sum</code></pre><div class="note"><p>这一段需要 Mathlib 工程。本站实验室固定在纯 Lean 工程中，链接示例展示同样的 <code>#check</code>/<code>#print</code> 读取方法；实际研究项目应在自己的 Mathlib toolchain 中运行。</p></div></section>
+          <section><h3>把 AI 草稿拆成可验证断言</h3><p>模型给出的长证明先切成定义、局部等式、需要的实例和最终目标。每一段都在最小环境里检查，避免一个错误把后面所有诊断遮住。</p><div class="error-entry"><code>unknown constant</code><p>确认拼写和命名空间，再确认 import；不要立即添加一堆全局 import，因为那会掩盖依赖边界。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=mathlib-api">API 阅读示例</a>，对一个定理同时运行 <code>#check</code>、<code>#check @</code> 和 <code>#print</code>。</p><label class="checkline"><input type="checkbox" data-module-check="api-1"><span>我能把一个长证明草稿拆成可独立检查的最小命题。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="syntax-objects" hidden>
+          <header><p class="eyebrow">10 · 元编程</p><h2>从源码到 Syntax 与 Expr</h2><p>第二天讲义的主线是：Lean 不会直接把字符交给 kernel。源码先成为带位置信息的 <code>Syntax</code>，再经过 elaboration 变成核心的 <code>Expr</code>。</p></header>
+          <section><h3>四个对象不要混为一谈</h3><div class="pipeline"><div><strong>String</strong><span>文件中的字符</span></div><div><strong>Syntax</strong><span>解析后的语法节点、kind、子节点、位置</span></div><div><strong>Expr</strong><span>核心项：常量、应用、lambda、forall、字面量</span></div><div><strong>Environment</strong><span>已声明的常量、类型、值和扩展</span></div></div><p>parser 主要回答“这段字符符合哪种语法”；elaborator 还要回答“省略的参数是什么、notation 解析成哪个常量、整个项的类型是否一致”。</p></section>
+          <section><h3>完整流水线与停止点</h3><ol><li><strong>读取与布局：</strong>文件被读成字符；换行、缩进和注释影响命令边界。</li><li><strong>Parsing：</strong>parser 根据命令、term 和 tactic 的语法类别生成 <code>Syntax</code>，失败时只有 token、语法类别和源码位置。</li><li><strong>Macro expansion：</strong>可纯语法展开的 notation 和 macro 先改写 Syntax；它们不做类型推断。</li><li><strong>Command elaboration：</strong>决定这是定义、定理、归纳类型还是扩展命令，并安排环境更新。</li><li><strong>Term elaboration：</strong>在 expected type 和局部上下文中生成 Expr，补隐式参数、coercion、实例和 metavariable。</li><li><strong>Kernel checking：</strong>检查声明的类型、值、universe 和归约规则，不信任前面的自动化。</li><li><strong>Code generation：</strong>只有需要执行的定义才继续擦除证明、生成代码或交给 evaluator；<code>#check</code> 不要求走到这一步。</li></ol><p>因此“Lean 编译成功”可能只意味着声明通过 kernel；<code>#eval</code>、可执行程序和代码生成还会增加另一层约束。</p></section>
+          <section><h3>观察 Syntax 和 Expr</h3><pre><code>import Lean
+
+open Lean Elab Command
+
+#check Syntax
+#check Expr
+#check mkIdent
+#check mkApp
+
+elab "show_syntax" : command =&gt; do
+  let stx ← `(1 + 2)
+  logInfo m!"{stx}"
+
+show_syntax</code></pre><p>在元编程代码中，<code>Syntax</code> 常通过 quotation 和 antiquotation 构造；<code>Expr</code> 则由 <code>mkConst</code>、<code>mkApp</code>、<code>mkLam</code> 等核心构造子生成。两者都不是字符串替代品。</p></section>
+          <section><h3>位置和诊断</h3><p>Syntax 节点携带源码范围，parser 和 elaborator 的错误因此可以指向行列号。把一段代码复制到临时文件时，错误位置会变成 <code>Main.lean:line:column</code>；这也是实验室“跳到首个错误”的依据。</p><div class="error-entry"><code>unexpected token</code><p>错误发生在 parser，通常还没有 Expr。先检查括号、缩进、命令关键字和 notation，不要从 typeclass 或 kernel 开始排查。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>运行 <a href="lean-lab.html?example=syntax-objects">Syntax/Expr 示例</a>，对同一段 <code>1 + 2</code> 记录字符、Syntax 和 Expr 层分别能看到什么。</p><label class="checkline"><input type="checkbox" data-module-check="syntax-1"><span>我能指出一个错误发生在 parser、Syntax、Expr 还是 environment 层。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="elaboration" hidden>
+          <header><p class="eyebrow">11 · 元编程</p><h2>Command 与 Term Elaboration</h2><p>命令 elaboration 处理会改变环境的声明；term elaboration 在已有上下文中把一个语法项变成带类型的核心表达式。</p></header>
+          <section><h3>以一个 def 为例</h3><pre><code>def double (x : Nat) := x * 2</code></pre><ol><li>parser 产生 declaration command 的 Syntax。</li><li>command elaborator 读取名字、参数、返回类型和 value。</li><li>参数类型和 expected type 进入 term elaborator。</li><li><code>x * 2</code> 中的乘法、数字字面量和隐式实例被解析。</li><li>得到一个类似 <code>fun x : Nat =&gt; Nat.mul x 2</code> 的 Expr。</li><li>声明加入 Environment，kernel 检查 value 的类型等于声明类型。</li></ol></section>
+          <section><h3>为什么 elaboration 比 parsing 难</h3><p>同一 Syntax 可能有多个解释：点号字段、重载符号、隐式参数、coercion、宏和 expected type 都需要环境或局部上下文。elaborator 会创建 metavariable，逐步收集约束，再尝试统一和合成实例。</p><div class="error-entry"><code>application type mismatch</code><p>函数已经找到，但实参 Expr 的类型无法匹配函数输入。用 <code>#check</code> 分别检查函数和实参，必要时打开 <code>set_option pp.all true</code> 看 coercion 和隐式参数。</p></div><div class="error-entry"><code>don't know how to synthesize placeholder</code><p>某个 metavariable 没有足够约束。补 expected type、显式类型参数或实例参数；不要用随机强制转换掩盖不确定性。</p></div></section>
+          <section><h3>约束如何逐步收敛</h3><p>term elaborator 常从不完整信息开始。它为未知类型建立 metavariable，将函数应用产生的输入/输出约束、expected type、实例搜索结果和 coercion 逐步加入约束集合。统一成功后 metavariable 被赋值；仍然开放的 metavariable 会成为诊断。</p><pre><code>-- expected type 把两个占位符都约束为 Nat
+def successor : Nat → Nat := fun x =&gt; x + 1
+
+-- @ 显示 elaborator 最终补进应用的参数
+#check @List.map</code></pre><p>在研究日志中，最好区分“候选 term 语法正确但约束不一致”和“约束不足，metavariable 未解决”。这两类失败需要不同的修复策略。</p></section>
+          <section><h3>Command 与 term 的边界</h3><p><code>def</code>、<code>theorem</code>、<code>inductive</code> 是 command；函数体、类型、证明项是 term。自定义 command 可以更新 environment，自定义 term elaborator返回一个 Expr，但不能绕过 kernel 的最终检查。command elaborator 失败时声明不会进入后续命令可见的环境。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=elaboration">elaboration 示例</a>，把一个错误分别改造成 parser 错误、类型错误和实例错误，比较三种诊断。</p><label class="checkline"><input type="checkbox" data-module-check="elab-1"><span>我能解释 metavariable 是约束的占位符，而不是任意可接受的洞。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="meta-services" hidden>
+          <header><p class="eyebrow">12 · 元编程</p><h2>MetaM、CoreM 与 TacticM</h2><p>这些 monad 名字描述的是可访问的服务和状态边界。理解它们比背 lift 链更重要。</p></header>
+          <section><h3>状态逐层增加</h3><div class="pipeline"><div><strong>CoreM</strong><span>环境、消息、基础核心服务</span></div><div><strong>MetaM</strong><span>局部上下文、实例、类型推断、metavariable</span></div><div><strong>TermElabM</strong><span>expected type、语法位置、term elaboration 状态</span></div><div><strong>TacticM</strong><span>主目标、tactic 顺序、证明状态</span></div></div><p>可以把它们看成“带不同上下文的计算”。显式转换存在，是因为调用者必须承认自己从哪一层读取或修改状态。</p></section>
+          <section><h3>读 monad 类型时看 Context 与 State</h3><pre><code>import Lean
+
+#check Lean.Core.CoreM
+#check Lean.Meta.MetaM
+#check Lean.Elab.Command.CommandElabM
+#check Lean.Elab.Term.TermElabM
+#check Lean.Elab.Tactic.TacticM</code></pre><ul><li><code>CoreM</code> 提供当前 environment、options、消息日志与名称生成等核心服务。</li><li><code>MetaM</code> 增加 local context、metavariable context、类型推断、统一、归约和实例合成。</li><li><code>CommandElabM</code> 管理命令作用域、声明流程和 environment 更新。</li><li><code>TermElabM</code> 管理 term 的 expected type、合成 metavariable、延迟 elaboration 与 recovery。</li><li><code>TacticM</code> 再维护有序 goal 列表；每个 goal 本身是一个 metavariable。</li></ul></section>
+          <section><h3>MetaM 的典型观察动作</h3><pre><code>import Lean
+
+open Lean Meta
+
+example : True := by
+  run_tac
+    let env ← getEnv
+    logInfo m!"environment has {env.constants.toList.length} constants"
+  trivial</code></pre><p>这类代码在编译时运行 meta 程序，生成消息或修改目标；最终提交给 kernel 的仍是普通证明项。研究 instrumentation 时，可以在这里记录环境大小、候选数量、unification 次数或 tactic 轨迹。</p></section>
+          <section><h3>失败和状态不要混在一起</h3><div class="error-entry"><code>invalid run_tac quotation</code><p>meta 代码的语法、import 或 monad 层不匹配。先确认当前块是在 tactic 中执行，检查 <code>import Lean</code> 和 open namespace。</p></div><div class="error-entry"><code>no goals to be solved</code><p>前一个 tactic 已经关闭主目标，后续 tactic 仍试图读取它。把每一步当作状态转换，观察 Infoview 的 goal 数量。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>运行 <a href="lean-lab.html?example=meta-services">Meta 服务示例</a>，记录一条编译期消息，并说明它发生在 kernel 检查之前。</p><label class="checkline"><input type="checkbox" data-module-check="meta-1"><span>我能说明 CoreM、MetaM 和 TacticM 各自能看到什么。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="tactic-state" hidden>
+          <header><p class="eyebrow">13 · 元编程</p><h2>Tactic、Goal 与证明状态</h2><p>一个 tactic 的输入不是“自然语言目标”，而是带局部上下文和目标类型的 metavariable。tactic 的输出是零个、一个或多个新目标。</p></header>
+          <section><h3>把 tactic 当作状态转换</h3><pre><code>example (P Q : Prop) (h : P → Q) (hp : P) : Q := by
+  apply h
+  exact hp</code></pre><p>第一步把目标 <code>Q</code> 换成输入目标 <code>P</code>；第二步提供一个类型为 <code>P</code> 的项。若 tactic 产生两个分支，后续代码必须按顺序处理两个 goal。</p></section>
+          <section><h3>自定义 tactic 的最小边界</h3><p>研究型 tactic 通常由三部分组成：读取目标和局部上下文、生成候选 Expr 或调用搜索、把候选交给 elaborator/kernel 验证。搜索器可以不可信，但最终证明项必须通过 kernel。</p><div class="error-entry"><code>unsolved goals</code><p>tactic 序列结束时仍有 metavariable。先读每个目标的类型和上下文，确认是缺 lemma、方向错，还是实例没合成。</p></div></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=tactic-state">goal state 示例</a>，在每个 tactic 后写下目标的变化。</p><label class="checkline"><input type="checkbox" data-module-check="tactic-1"><span>我能把 tactic trace 读成一串 goal state 转换。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="error-triage" hidden>
+          <header><p class="eyebrow">14 · 实践</p><h2>编译诊断与排错路径</h2><p>报错不是一串需要搜索的英文，而是编译流水线告诉你的“当前阶段、已有信息和缺失约束”。</p></header>
+          <section><h3>先按阶段分流</h3><div class="pipeline"><div><strong>Parser</strong><span>unexpected token、invalid syntax</span></div><div><strong>Elaborator</strong><span>unknown name、type mismatch、instance</span></div><div><strong>Meta/Tactic</strong><span>no goals、metavariable、状态错误</span></div><div><strong>Kernel</strong><span>声明类型不一致、终止性</span></div></div><p>先定位阶段，再选择工具。parser 错误不需要查 mathlib；instance 错误通常不需要重写递归。</p></section>
+          <section><h3>错误速查</h3><div class="error-entry"><code>unexpected token / unexpected identifier</code><p><strong>Parser。</strong>检查括号、缩进、命令位置和 notation；此时通常还没有可检查的 Expr。</p></div><div class="error-entry"><code>unknown identifier / unknown constant</code><p><strong>Name resolution。</strong>检查拼写、命名空间、作用域和 import。用 <code>#check Fully.Qualified.name</code> 验证。</p></div><div class="error-entry"><code>application type mismatch</code><p><strong>Term elaboration。</strong>分别检查函数和实参类型，再查看隐式参数和 coercion；不要只盯着错误高亮的最后一个 token。</p></div><div class="error-entry"><code>type mismatch</code><p><strong>Term elaboration 或 tactic。</strong>把 expected type 和实际项分别抽出，用显式类型注释减少推断范围。</p></div><div class="error-entry"><code>failed to synthesize instance</code><p><strong>Typeclass search。</strong>用 <code>#synth</code>，再检查类型参数是否过于抽象以及需要的 import。</p></div><div class="error-entry"><code>invalid field notation</code><p><strong>Term elaboration。</strong>改用完整名称并运行 <code>#check @name</code>，确认作为接收者的参数是否真在第一个显式位置。</p></div><div class="error-entry"><code>don't know how to synthesize placeholder</code><p><strong>Constraint solving。</strong>补 expected type、显式参数或局部定义，让卡住的 metavariable 获得约束。</p></div><div class="error-entry"><code>unsolved goals</code><p><strong>TacticM。</strong>证明块结束时仍有 goals；逐个记录目标和 local context，不要用更强自动化隐藏状态。</p></div><div class="error-entry"><code>no goals to be solved</code><p><strong>TacticM。</strong>前一步已经关闭目标；删除多余 tactic 或检查分支缩进。</p></div><div class="error-entry"><code>fail to show termination</code><p><strong>Declaration elaboration。</strong>结构递归没有明显变小；显式选择递归参数、提供 termination measure，或重写递归结构。</p></div><div class="error-entry"><code>declaration uses sorry</code><p><strong>占位符审计。</strong>这不是成功证明。研究实验中应单独统计 sorry，并在最终构建中设定禁止策略。</p></div><div class="error-entry"><code>unknown module / object file not found</code><p><strong>Environment。</strong>检查 module 路径、Lake target、toolchain 和 import 大小写，不要把它归类为定理错误。</p></div><div class="error-entry"><code>maximum heartbeats exceeded</code><p><strong>资源限制。</strong>先缩小最小复现，再判断是搜索空间、递归展开还是错误的 simp 规则；不要盲目把心跳上限调大。</p></div></section>
+          <section><h3>最小复现模板</h3><pre><code>import Mathlib
+
+set_option pp.all true
+set_option diagnostics true
+
+example (x : Nat) : x + 0 = x := by
+  simp</code></pre><p>每次只保留一个 import、一个目标和触发错误的最小定义。记录 Lean 版本、命令、完整 stderr 和修复前后的代码，才能让错误样本用于后续模型训练或 verifier 研究。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=error-triage">错误排查示例</a>，制造一个未知标识符、一个实例错误和一个未解决目标，分别归类。</p><label class="checkline"><input type="checkbox" data-module-check="error-1"><span>我能先定位编译阶段，再选择诊断命令。</span></label></div></section>
+        </article>
+        <article class="module-article" data-module-content="research-workflow" hidden>
+          <header><p class="eyebrow">15 · 研究</p><h2>AI4Math 研究工作流</h2><p>把教程中的对象映射到研究问题：输入表示、候选生成、环境约束、验证反馈和可复现实验。</p></header>
+          <section><h3>一条可观测的链路</h3><div class="pipeline"><div><strong>输入</strong><span>自然语言、Lean Syntax 或 Expr</span></div><div><strong>候选</strong><span>检索到的 lemma、生成的 proof term</span></div><div><strong>验证</strong><span>elaboration、tactic、kernel 诊断</span></div><div><strong>记录</strong><span>状态、错误、时间和依赖图</span></div></div><p>不要把“编译通过”作为唯一实验信号。失败阶段、缺失实例、目标变化和候选被拒绝的原因，都是训练检索器、修复器和 agent policy 的数据。</p></section>
+          <section><h3>建议的第一个小实验</h3><ol><li>固定一个 Lean 版本和最小 Lake 工程。</li><li>选择 20 个短证明目标，保留原始文本、elaborated Expr 和最终诊断。</li><li>对每个候选记录 parser、elaborator、tactic、kernel 四类失败。</li><li>比较只用文本检索、加入 declaration 类型、加入 goal state 的差异。</li><li>把每次修复分成“改输入、补前提、换 lemma、改 tactic、环境修复”。</li></ol></section>
+          <section><h3>研究代码的边界</h3><p>把实验声明、生成器、编译 runner、日志和分析脚本分开。任何依赖隐式环境的步骤都要显式记录 import、toolchain、lake manifest 和命令行参数。这样才能区分模型能力、检索能力和环境偶然性。</p></section>
+          <section><h3>检查点</h3><div class="checkpoint-panel"><p>打开 <a href="lean-lab.html?example=research-workflow">研究工作流示例</a>，设计一个最小数据表，至少包含源码、阶段、错误文本、修复动作和最终状态。</p><label class="checkline"><input type="checkbox" data-module-check="research-1"><span>我能把一次 Lean 失败转成可用于研究分析的结构化记录。</span></label></div></section>
+        </article>
+        <nav class="module-nav-links" aria-label="模块导航"><a data-module-prev href="tutorial.html">返回模块地图</a><a data-module-next-link href="tutorial.html">下一模块</a></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><div class="container"><span>AI4Math Lean modular tutorial</span><span>每个模块的检查点保存在本机浏览器。</span></div></footer>
+  <script src="assets/site.js"></script>
+  <script src="assets/tutorial-module.js"></script>
+</body>
+</html>

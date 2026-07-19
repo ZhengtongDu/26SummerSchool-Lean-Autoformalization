@@ -1,0 +1,52 @@
+{
+  "paper_id": "P0015",
+  "title": "MathlibPR: Pull Request Merge-Readiness Benchmark for Formal Mathematical Libraries",
+  "authors": ["Zixuan Xie", "Xinyu Liu", "Shangtong Zhang"],
+  "arxiv_id": "2605.07147",
+  "arxiv_version": "v2",
+  "first_version_date": "2026-05-08",
+  "latest_version_date": "2026-05-13",
+  "publication_status": "preprint",
+  "venue": "arXiv preprint",
+  "primary_url": "https://arxiv.org/abs/2605.07147",
+  "pdf_url": "https://arxiv.org/pdf/2605.07147",
+  "pdf_sha256": "e43e14a5c37b850b5a0daf037e0bd41bb808688368e8e82f6860f3fbe37bd1b9",
+  "pdf_pages": 26,
+  "accessed_at": "2026-07-16",
+  "task": "classify build-passing Mathlib4 PR snapshots as merge-ready or not-merge-ready",
+  "formalization_granularity": "pull-request snapshot and within-PR revision pair",
+  "input_representation": "diff, changed/import files, review guidelines, diagnostics, PR intent, optional read-only repository",
+  "output_representation": "schema-valid JSON verdict, score, confidence, eight review axes, strengths/blockers/changes",
+  "lean_version": "per-snapshot Mathlib4 history; exact toolchain stored/reconstructed by release",
+  "mathlib_version": "per-snapshot commit SHA",
+  "datasets": ["15,895 build-passing snapshots from 12,063 PRs", "3,687 within-PR pairs", "six 500/500 agent-stage subsets"],
+  "split": "test-only benchmark; agent subsets sampled with seed 42 and differ by stage",
+  "contamination_control": "post-hoc PR/social/history signals withheld from model input; no model pretraining audit",
+  "agent_architecture": ["prompt-only model", "read-only repository-scanning Codex", "read-only repository-scanning Claude Code"],
+  "retrieval": ["local rg/find/read inspection for agents", "one-hop import context in packaged input"],
+  "verifier_feedback": ["historical build-pass prefilter", "lint/import/location/doc/API diagnostics", "JSON schema validation"],
+  "primary_metrics": ["AUROC", "merge-ready recall", "not-merge-ready recall", "balanced accuracy", "valid-output rate", "within-PR pairwise accuracy"],
+  "main_results": {
+    "best_prompt_model_stage3_balanced_accuracy": 0.36,
+    "best_prompt_model_stage3_nmr_recall": 0.023,
+    "Codex_stage3_balanced_accuracy": 0.52,
+    "Codex_stage3_nmr_recall": 0.12,
+    "Claude_Code_stage3_balanced_accuracy": 0.25,
+    "best_within_pr_pairwise_accuracy": 0.525
+  },
+  "code_data": {
+    "url": "https://huggingface.co/datasets/MathlibPR/MathlibPR",
+    "accessed_at": "2026-07-16",
+    "verified": true,
+    "revision": "35a6127940e917e701e4113ba05da73502aa86e0",
+    "license": "Apache-2.0",
+    "raw_predictions_released": false
+  },
+  "supplement": {
+    "status": "appendices embedded in PDF; release includes manifests, prompts, schemas, sanitized harnesses, and aggregate artifacts",
+    "construction_pipeline": "internal preprocessing omitted"
+  },
+  "reproduction_difficulty": "medium-high",
+  "relevant_projects": ["P06", "P07", "P09", "P10"],
+  "visual_audit_pages": [1, 4, 5, 6, 7, 8, 9, 13, 20, 21, 22, 23, 24, 25, 26]
+}

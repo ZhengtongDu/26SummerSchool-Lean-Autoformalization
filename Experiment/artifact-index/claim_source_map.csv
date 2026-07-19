@@ -1,0 +1,42 @@
+claim_id,artifact_path,artifact_section,usage
+E001,Context/research/syntheses/batch_04_semantics_and_long_horizon.md,"Problem definitions are nested, not interchangeable",landscape claim
+E002,Context/research/literature/paper-capsules/P0010/analysis.md,11.Method,FormalAlign method fact
+E003,Context/research/literature/paper-capsules/P0010/analysis.md,8-10.Dataset/split/contamination,FormalAlign limitation
+E004,Context/research/literature/paper-capsules/P0035/analysis.md,11.Method,BPF method fact
+E005,Context/research/literature/paper-capsules/P0035/analysis.md,8/25.Dataset and code,DRIFTBench audit
+E006,Context/research/literature/paper-capsules/P0028/analysis.md,8.Dataset construction,Lean-GAP benchmark fact
+E007,Context/research/literature/paper-capsules/P0028/analysis.md,7/9/12.Environment and split,Lean-GAP protocol fact
+E008,Context/research/literature/paper-capsules/P0033/analysis.md,11.Method,M2F collision evidence
+E009,Context/research/literature/paper-capsules/P0033/analysis.md,20/21/22.Results/ablation/cost,M2F scale fact
+E010,Context/research/literature/paper-capsules/P0018/analysis.md,11-15.Method and memory,LeanMarathon architecture fact
+E011,Context/research/literature/paper-capsules/P0018/analysis.md,20/22.Results and cost,LeanMarathon budget caveat
+E012,Context/research/literature/paper-capsules/P0018/analysis.md,23/24.Failure and semantics,semantic gate caveat
+E013,Context/research/literature/paper-capsules/P0041/analysis.md,11/19.Method and metrics,FormalRx collision evidence
+E014,Context/research/literature/paper-capsules/P0041/analysis.md,9/10/24.Split and semantics,FormalRx leakage caveat
+E015,Context/research/literature/paper-capsules/P0041/analysis.md,20/21.Results and ablation,FormalRx downstream fact
+E016,Context/research/syntheses/leanspec_asset_audit.md,Current AAAI thesis,project boundary
+E017,Context/research/syntheses/leanspec_asset_audit.md,Frozen experimental status,AAAI baseline fact
+E018,Context/research/project-selection/novelty_collision.md,NC-001,P01 decision
+E019,Context/research/project-selection/novelty_collision.md,NC-002 and NC-007,P03 decision
+E020,Context/research/syntheses/batch_04_semantics_and_long_horizon.md,Model strength and budgets,P10 contract hypothesis
+E021,Context/research/literature/paper-capsules/P0001/analysis.md,20-21.Results and ablations,P05 local-retrieval baseline
+E022,Context/research/literature/paper-capsules/P0025/analysis.md,20-21.Results and ablations,P05 global-retrieval baseline
+E023,Context/research/literature/paper-capsules/P0037/analysis.md,20-21.Results and ablations,P05 routing heterogeneity
+E024,Context/research/literature/paper-capsules/P0012/analysis.md,20-21.Results and ablations,P05 graph-transfer caveat
+E025,Context/research/literature/paper-capsules/P0022/analysis.md,20-22.Results and cost,P10 architecture comparator
+E026,Context/research/syntheses/batch_02_retrieval_routing.md,1-5.Cross-paper comparison,P05 project hypothesis
+E027,Context/research/literature/paper-capsules/P0031/analysis.md,8-11/20.Dataset method and results,P01 repair baseline
+E028,Context/research/literature/paper-capsules/P0032/analysis.md,11/20-21.Method results and ablations,P01 collision evidence
+E029,Context/research/literature/paper-capsules/P0019/analysis.md,11/20/25.Method results and availability,P01 decomposition baseline
+E030,Context/research/literature/paper-capsules/P0038/analysis.md,11-16/20-21.Architecture results and ablations,P10 direct comparator
+E031,Context/research/syntheses/batch_03_feedback_repair.md,2-5.Cross-paper comparison,P01/P10 causal gap
+E032,Context/research/literature/paper-capsules/P0015/analysis.md,8/20-21.Dataset results and ablations,P07/P09 endpoint evidence
+E033,Context/research/literature/paper-capsules/P0016/analysis.md,8/20-22.Dataset results and cost,P07 dynamic benchmark evidence
+E034,Context/research/literature/paper-capsules/P0017/analysis.md,20-22.Results ablation and cost,P10 closest-work evidence
+E035,Context/research/literature/paper-capsules/P0039/analysis.md,8/20-21.Dataset results and ablation,P05/P07 repository slice
+E036,Context/research/literature/paper-capsules/P0036/analysis.md,3/20-24.Matrix results failures and semantics,P07 evaluation contract
+E037,Context/research/literature/paper-capsules/P0011/analysis.md,8/20-24.Dataset results and semantic audit,P01/P02/P07 surface-sensitivity slice
+E038,Context/research/literature/paper-capsules/P0026/analysis.md,7-11/20-22.Environment method results and cost,P05 symbolic baseline
+E039,Context/research/literature/paper-capsules/P0027/analysis.md,7-11/20-22.Environment method results and ablations,P05 graph baseline caveat
+E040,Context/research/literature/paper-capsules/P0014/analysis.md,8-16.Dataset method retrieval and agent loop,P05/P06/P10 collision evidence
+E041,Context/research/literature/paper-capsules/P0014/analysis.md,20-26.Results cost version and reproduction,version-aware memory caveat

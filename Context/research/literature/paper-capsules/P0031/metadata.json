@@ -1,0 +1,72 @@
+{
+  "paper_id": "P0031",
+  "title": "Learning to Repair Lean Proofs from Compiler Feedback",
+  "arxiv_id": "2602.02990",
+  "arxiv_version": "v2",
+  "submitted_at": "2026-02-03",
+  "revised_at": "2026-03-13",
+  "authors_pdf": ["Yiran Wang", "Simon Chess", "Daniel Lee", "Siyuan Ge", "Ajit Mallavarapu", "Jarod Alper", "Vasily Ilin"],
+  "authors_arxiv_metadata": ["Evan Wang", "Simon Chess", "Daniel Lee", "Siyuan Ge", "Ajit Mallavarapu", "Jarod Alper", "Vasily Ilin"],
+  "author_metadata_conflict": true,
+  "publication_status": {
+    "type": "workshop_paper",
+    "pdf_banner": "VerifAI - ICLR 2025",
+    "arxiv_journal_reference": "ICLR VerifAI Workshop, 2026",
+    "year_conflict": true
+  },
+  "paper_url": "https://arxiv.org/abs/2602.02990v2",
+  "pdf_url": "https://arxiv.org/pdf/2602.02990",
+  "pdf_sha256": "6142024ed31d50ae201acbf613d9fc49bb7bdfab0eb86953f3d4330797a53e9f",
+  "pdf_pages": 18,
+  "accessed_at": "2026-07-16",
+  "task": "single-shot Lean proof repair conditioned on compiler diagnostics",
+  "inputs": ["erroneous proof", "error line", "compiler error message", "local proof state"],
+  "outputs": ["corrected proof", "error explanation", "fix suggestion"],
+  "formalization_granularity": "whole proof output with theorem/tactic/line/multi-line mutation inputs",
+  "lean_version": "4.22.0-rc4",
+  "mathlib_revision": "unknown",
+  "dataset": {
+    "name": "APRIL",
+    "correct_theorems": 39492,
+    "paper_total_examples": 260125,
+    "paper_split": {"train": 249027, "validation": 9263, "test": 1835},
+    "hf_revision": "4e3075279b4aedfb28fe435d08a8caf76272586d",
+    "hf_total_examples": 258103,
+    "hf_split": {"train": 249005, "validation": 9263, "test": 1835},
+    "release_count_conflict": true,
+    "sources": ["Herald", "Lean Workbook", "NuminaMath-Lean"]
+  },
+  "split_unit": "original theorem",
+  "contamination_controls": ["theorem-level grouped split", "source and proof-length stratification", "canonical theorem renaming"],
+  "contamination_unknowns": ["semantic duplicates across source datasets", "base-model pretraining overlap", "mutation-generator signature transfer"],
+  "training_models": ["Qwen3-4B-Instruct-2507", "Kimina-Prover-Distill-8B", "Goedel-Prover-V2-8B"],
+  "training_method": "LoRA supervised fine-tuning",
+  "inference_search": "none",
+  "retrieval": "LeanExplore only during theorem-mutation synthesis",
+  "memory": "none",
+  "primary_metric": "single-shot compile success rate",
+  "main_results": {
+    "qwen3_4b_base": 0.011,
+    "qwen3_4b_finetuned_joint": 0.274,
+    "qwen3_4b_repair_only": 0.312,
+    "goedel_v2_32b_baseline": 0.268,
+    "finetuned_goedel_8b": 0.346,
+    "finetuned_kimina_8b": 0.319
+  },
+  "compute": {"gpu_types": ["NVIDIA L40S", "NVIDIA H200"], "gpu_count": "unknown", "precision": "bfloat16", "max_steps": 15000},
+  "semantic_faithfulness_evaluation": "none beyond fixed-statement compilation",
+  "code_repository": "unknown",
+  "dataset_repository": {
+    "url": "https://huggingface.co/datasets/uw-math-ai/APRIL",
+    "revision": "4e3075279b4aedfb28fe435d08a8caf76272586d",
+    "license": "Apache-2.0",
+    "gated": false
+  },
+  "released_models": [
+    {"id": "uw-math-ai/gAPRIL-w-exp", "revision": "cef473fef29744994a1a0f207d57d0ce5f09fcbd", "base_model": "Goedel-Prover-V2-8B"},
+    {"id": "uw-math-ai/gAPRIL-wo-exp", "revision": "b3efe5230b73d9cae2017c03f1f978c7fbae0ab6", "base_model": "Goedel-Prover-V2-8B"}
+  ],
+  "reproduction_difficulty": "medium-high",
+  "evidence_locations": ["Figure 1", "Figure 2", "Section 4.2", "Table 2", "Table 3", "Appendix A Tables 4-6", "Appendix B Table 7", "Appendix D"]
+}
+

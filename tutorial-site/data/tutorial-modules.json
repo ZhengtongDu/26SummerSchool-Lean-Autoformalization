@@ -1,0 +1,167 @@
+[
+  {
+    "id": "lean-loop",
+    "title": "Lean 工作循环",
+    "category": "基础",
+    "minutes": 35,
+    "source": "基础班 D1",
+    "refresh": "只需知道文本文件、命令行和函数调用；其余概念在本模块内建立。",
+    "prerequisites": [],
+    "examples": ["lean-loop"],
+    "next": ["terms-types", "propositions"]
+  },
+  {
+    "id": "terms-types",
+    "title": "项、类型与函数",
+    "category": "基础",
+    "minutes": 50,
+    "source": "基础班 D1",
+    "refresh": "先确认能运行 #check；不需要预先掌握 universe 或 typeclass。",
+    "prerequisites": ["lean-loop"],
+    "examples": ["terms-types"],
+    "next": ["propositions", "inductive-data"]
+  },
+  {
+    "id": "propositions",
+    "title": "Prop 与证明构造",
+    "category": "证明",
+    "minutes": 55,
+    "source": "基础班 D1",
+    "refresh": "只需会读 P → Q 作为函数类型；tactic 与逻辑联结词从本模块开始。",
+    "prerequisites": ["lean-loop"],
+    "examples": ["propositions"],
+    "next": ["equality-rewriting", "inductive-data"]
+  },
+  {
+    "id": "equality-rewriting",
+    "title": "等式、改写与化简",
+    "category": "证明",
+    "minutes": 45,
+    "source": "基础班 D1",
+    "refresh": "先回忆等号是一个 Prop、证明是该类型的项；不要求熟悉自动化。",
+    "prerequisites": ["propositions"],
+    "examples": ["equality-rewriting"],
+    "next": ["inductive-data", "mathlib-api"]
+  },
+  {
+    "id": "inductive-data",
+    "title": "归纳类型与递归",
+    "category": "数据",
+    "minutes": 65,
+    "source": "基础班 D2",
+    "refresh": "先会读函数类型与 pattern matching；递归和 induction 在本模块一起建立。",
+    "prerequisites": ["terms-types"],
+    "examples": ["inductive-data"],
+    "next": ["classes-instances", "typed-invariants"]
+  },
+  {
+    "id": "classes-instances",
+    "title": "结构、类型类与实例搜索",
+    "category": "数据",
+    "minutes": 65,
+    "source": "基础班 D2",
+    "refresh": "先知道 structure 是带名字字段的积类型；实例搜索从零解释。",
+    "prerequisites": ["inductive-data"],
+    "examples": ["classes-instances"],
+    "next": ["mathlib-api", "syntax-objects"]
+  },
+  {
+    "id": "typed-invariants",
+    "title": "数据结构与类型携带的不变量",
+    "category": "数据",
+    "minutes": 60,
+    "source": "基础班 D2-D3",
+    "refresh": "先快速查看 inductive 的构造子和递归位置；依赖索引在本模块展开。",
+    "prerequisites": ["inductive-data"],
+    "examples": ["typed-invariants"],
+    "next": ["functional-effects", "mathlib-api"]
+  },
+  {
+    "id": "functional-effects",
+    "title": "函数式编程与 Monad",
+    "category": "编程",
+    "minutes": 70,
+    "source": "提高班 Chapter 0",
+    "refresh": "先会写普通函数和 Option pattern matching；do-notation 会展开回 bind。",
+    "prerequisites": ["terms-types", "inductive-data"],
+    "examples": ["functional-effects"],
+    "next": ["syntax-objects", "tactic-state"]
+  },
+  {
+    "id": "mathlib-api",
+    "title": "数学库检索与 API 阅读",
+    "category": "实践",
+    "minutes": 50,
+    "source": "基础班 D3-D4",
+    "refresh": "先会用 #check 并能读方括号实例参数；数学背景不是本模块门槛。",
+    "prerequisites": ["propositions", "classes-instances"],
+    "examples": ["mathlib-api"],
+    "next": ["error-triage", "research-workflow"]
+  },
+  {
+    "id": "syntax-objects",
+    "title": "从源码到 Syntax 与 Expr",
+    "category": "元编程",
+    "minutes": 75,
+    "source": "提高班 D1-D3；第二天讲义",
+    "refresh": "先把 inductive 当作语法树的数据定义，把 monad 当作携带上下文的计算。",
+    "prerequisites": ["inductive-data", "functional-effects"],
+    "examples": ["syntax-objects"],
+    "next": ["elaboration", "error-triage"]
+  },
+  {
+    "id": "elaboration",
+    "title": "Command 与 Term Elaboration",
+    "category": "元编程",
+    "minutes": 90,
+    "source": "第二天讲义",
+    "refresh": "先区分 Syntax 与 Expr，并知道环境保存已经声明的常量。",
+    "prerequisites": ["syntax-objects", "classes-instances"],
+    "examples": ["elaboration"],
+    "next": ["meta-services", "tactic-state"]
+  },
+  {
+    "id": "meta-services",
+    "title": "MetaM、CoreM 与 TacticM",
+    "category": "元编程",
+    "minutes": 80,
+    "source": "提高班 D2-D4；第二天讲义",
+    "refresh": "先知道 do 是 bind 的语法，并能说出 elaboration 为什么需要环境。",
+    "prerequisites": ["elaboration", "functional-effects"],
+    "examples": ["meta-services"],
+    "next": ["tactic-state", "research-workflow"]
+  },
+  {
+    "id": "tactic-state",
+    "title": "Tactic、Goal 与证明状态",
+    "category": "元编程",
+    "minutes": 70,
+    "source": "提高班 D4；第二天讲义",
+    "refresh": "先会读一个 tactic proof；goal 将在本模块中解释为 metavariable。",
+    "prerequisites": ["propositions", "elaboration"],
+    "examples": ["tactic-state"],
+    "next": ["error-triage", "research-workflow"]
+  },
+  {
+    "id": "error-triage",
+    "title": "编译诊断与排错路径",
+    "category": "实践",
+    "minutes": 60,
+    "source": "基础班 D1-D4；第二天讲义",
+    "refresh": "没有硬前置；带一条真实 Lean 报错直接进入即可。",
+    "prerequisites": ["lean-loop"],
+    "examples": ["error-triage"],
+    "next": ["research-workflow"]
+  },
+  {
+    "id": "research-workflow",
+    "title": "AI4Math 研究工作流",
+    "category": "研究",
+    "minutes": 75,
+    "source": "基础班与提高班综合",
+    "refresh": "至少先读编译流水线和错误分流；其余前置可按研究任务现查。",
+    "prerequisites": ["mathlib-api", "meta-services", "error-triage"],
+    "examples": ["research-workflow"],
+    "next": []
+  }
+]

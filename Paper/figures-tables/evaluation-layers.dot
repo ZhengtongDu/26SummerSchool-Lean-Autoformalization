@@ -1,0 +1,13 @@
+digraph EvaluationLayers {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.2", ranksep="0.35", fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#89959b", margin="0.14,0.10"];
+  edge [color="#67757d", arrowsize=0.7];
+  parse [label="1 Parse\nsyntax tree exists", fillcolor="#e8f0f2"];
+  elaborate [label="2 Elaborate\nnames, implicits, instances", fillcolor="#dcebed"];
+  typecheck [label="3 Typecheck\nterm has claimed type", fillcolor="#dff0df"];
+  kernel [label="4 Kernel\ntrusted acceptance", fillcolor="#d4ead8"];
+  faithful [label="5 Faithfulness\nsource meaning preserved", fillcolor="#fff0bf"];
+  provable [label="6 Proofability\nfixed prover can solve", fillcolor="#f7e5cf"];
+  repo [label="7 Repository\nimports, API, CI remain stable", fillcolor="#eadff0"];
+  parse -> elaborate -> typecheck -> kernel -> faithful -> provable -> repo;
+}

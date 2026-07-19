@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-07-16T01:19:55Z",
+  "pdf_path": "/private/var/folders/0h/yhprl7xj6jj2gp_287l4tp5w0000gn/T/read-paper-p0027-textual-structural-premise/paper.pdf",
+  "output_dir": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise",
+  "page_count": 8,
+  "figures": [
+    {
+      "index": 1,
+      "label": "Figure 1",
+      "number": "1",
+      "page": 2,
+      "caption": "Figure 1: A hypothetical Lean 4 theorem illustrating the extraction of the graph components. (a) Thetheorem premise_example becomes a premise node. (b) Signature hypotheses (with edges topremises Or, Not) and (c) the goal (with edges to premises And, Not) define signature dependencyedges. (d) The tactic application creates a proof-dependency edge to premise not_or. The proofstates (e.g., after the by keyword, Figure 2) become graph nodes linked to premises in their localhypotheses and goals.",
+      "placement_hint": "examples",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        92.03,
+        333.081,
+        512.0,
+        412.21
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/figures/figure-1-p002.png",
+      "relative_path": "figures/figure-1-p002.png",
+      "markdown_path": "figures/figure-1-p002.png",
+      "markdown": "![Figure 1: A hypothetical Lean 4 theorem illustrating the extraction of the graph components. (a) Thetheorem premise_e...](figures/figure-1-p002.png)\n\n*Figure 1: A hypothetical Lean 4 theorem illustrating the extraction of the graph components. (a) Thetheorem premise_example becomes a premise node. (b) Signature hypotheses (with edges topremises Or, Not) and (c) the goal (with edges to premises And, Not) define signature dependencyedges. (d) The tactic application creates a proof-dependency edge to premise not_or. The proofstates (e.g., after the by keyword, Figure 2) become graph nodes linked to premises in their localhypotheses and goals.*"
+    },
+    {
+      "index": 2,
+      "label": "Figure 3",
+      "number": "3",
+      "page": 2,
+      "caption": "Figure 3: The updated proof state obtainedafter applying the tactic rw [←not_or].",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        92.03,
+        333.081,
+        512.0,
+        547.801
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/figures/figure-3-p002.png",
+      "relative_path": "figures/figure-3-p002.png",
+      "markdown_path": "figures/figure-3-p002.png",
+      "markdown": "![Figure 3: The updated proof state obtainedafter applying the tactic rw [←not_or].](figures/figure-3-p002.png)\n\n*Figure 3: The updated proof state obtainedafter applying the tactic rw [←not_or].*"
+    },
+    {
+      "index": 3,
+      "label": "Figure 2",
+      "number": "2",
+      "page": 2,
+      "caption": "Figure 2: Initial proof state immediately afterby. State nodes are created for proof states.The initial state after by (in Figure 2) is linkedto its local hypotheses ([Or, Not]) and goalpremises ([And, Not]).",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        92.03,
+        333.081,
+        512.0,
+        547.801
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/figures/figure-2-p002.png",
+      "relative_path": "figures/figure-2-p002.png",
+      "markdown_path": "figures/figure-2-p002.png",
+      "markdown": "![Figure 2: Initial proof state immediately afterby. State nodes are created for proof states.The initial state after b...](figures/figure-2-p002.png)\n\n*Figure 2: Initial proof state immediately afterby. State nodes are created for proof states.The initial state after by (in Figure 2) is linkedto its local hypotheses ([Or, Not]) and goalpremises ([And, Not]).*"
+    }
+  ],
+  "embedded_images": [],
+  "fullpage_renders": [
+    {
+      "page": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p001.png",
+      "relative_path": "fullpages/fullpage-p001.png"
+    },
+    {
+      "page": 2,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p002.png",
+      "relative_path": "fullpages/fullpage-p002.png"
+    },
+    {
+      "page": 3,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p003.png",
+      "relative_path": "fullpages/fullpage-p003.png"
+    },
+    {
+      "page": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p004.png",
+      "relative_path": "fullpages/fullpage-p004.png"
+    },
+    {
+      "page": 5,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p005.png",
+      "relative_path": "fullpages/fullpage-p005.png"
+    },
+    {
+      "page": 7,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p007.png",
+      "relative_path": "fullpages/fullpage-p007.png"
+    },
+    {
+      "page": 8,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/fullpages/fullpage-p008.png",
+      "relative_path": "fullpages/fullpage-p008.png"
+    }
+  ],
+  "markdown_snippets": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0027-textual-structural-premise/markdown_snippets.md",
+  "notes": [
+    "figures 是按 Figure/Fig. caption 裁剪的论文图，优先用于 Markdown 插图。",
+    "embedded_images 是 PDF 内部位图，常包含碎片或低语义小图，必要时再人工筛选。",
+    "confidence=low 时应打开图片或整页渲染复核；复杂表格建议用 --pages 渲染整页。"
+  ]
+}

@@ -1,0 +1,118 @@
+contract_version: "1.0"
+pilot_id: P01
+title: "Typed statement sketch versus raw Lean text at the compile boundary"
+status: deferred_not_started
+owner: research_team
+hypothesis: >-
+  A typed JSON/TSyntax sketch will reduce parser and elaborator failures relative
+  to raw-text generation at equal model, token and compiler budgets without
+  increasing semantic-only (SO) errors.
+research_question: >-
+  Which representation moves items from TO/BF to TS, and does that gain survive
+  an independent semantic audit?
+dataset:
+  name: Lean-GAP
+  source_url: https://www.kaggle.com/formalmath/lean-gap
+  exact_source_revision: "Kaggle dataset formalmath/lean-gap version 7; dateModified 2026-05-07"
+  source_manifest: "Formal/manifest.jsonl and checksums from version 7"
+  reviewed_population: 430
+  pilot_population: 200
+  item_unit: "two-person-reviewed graduate-algebra statement with proof body represented by sorry"
+  license_access: "Kaggle access required; record downloaded archive checksum before run"
+  artifact_path: Experiment/pilots/P01/results/lean_gap_v7_manifest.jsonl
+environment:
+  lean_version: "leanprover/lean4:v4.29.1"
+  mathlib_commit: "5e932f9"
+  compiler_timeout_seconds: 60
+  source_revision_policy: "No mixed Lean/Mathlib environment; reject any item whose checksum or image differs"
+split:
+  construction: "stratified by textbook chapter/category before prompting; no item from one source chapter crosses calibration and test"
+  calibration: 86
+  held_out_test: 344
+  pilot_test: 200
+  train: 0
+  split_manifest: Experiment/pilots/P01/results/split.json
+contamination_audit:
+  prompt_visibility: "natural-language statement only; gold Lean signature and reviewer labels hidden"
+  source_group_control: "chapter/source hash split; no paraphrase descendants across calibration/test"
+  network: disabled
+  retrieval_corpus: none
+  pretraining_check: "hash prompts against locally available benchmark text and record unresolved overlap as unknown"
+  audit_artifact: Experiment/pilots/P01/results/contamination_audit.json
+base_model:
+  id: "gpt-4.1-mini-2025-04-14"
+  provider: api
+  endpoint_snapshot: "model ID is fixed; request/response metadata and provider headers saved before first call"
+  temperature: 0.0
+  top_p: 1.0
+  seed: 17
+  same_model_across_conditions: true
+conditions:
+  - id: RAW
+    description: "direct Lean text generation"
+  - id: GRAMMAR
+    description: "grammar-constrained Lean text"
+  - id: JSON_IR
+    description: "SAF-style typed JSON statement IR followed by deterministic translator"
+  - id: TYPED_HOLE
+    description: "typed sketch with explicit metavariable/hole fields and local filling"
+baselines:
+  non_agent:
+    - "RAW direct generation"
+    - "GRAMMAR grammar-constrained generation"
+    - "deterministic SAF-style translator"
+  agent:
+    - "single-agent iterative hole filling, same model and budgets"
+  strongest_public: "P0036 SAF and P0033 VeriRefine-style localized accept/reject"
+budgets:
+  max_output_tokens_per_item: 8192
+  max_generation_calls_per_item: 4
+  max_compile_calls_per_item: 40
+  max_retrieval_calls_per_item: 0
+  wall_clock_hours: 72
+  retry_policy: "no hidden retries; retry count is logged and capped by generation budget"
+  parallelism: "fixed at 4 workers; report queue and active time separately"
+primary_metric:
+  name: TS_rate
+  definition: "fraction of held-out items that elaborate and are judged source-faithful"
+  paired_analysis: "McNemar and paired bootstrap over identical item IDs"
+secondary_metrics:
+  - elaboration_rate
+  - TO_SO_BF_TS_cell_counts
+  - compiler_calls_to_first_valid
+  - output_tokens
+  - api_cost
+  - edit_locality
+semantic_evaluation:
+  automatic: "canonical AST comparison plus bounded BEq+ probe; failure is unknown, not false"
+  expert_sample: 50
+  expert_protocol: "two blind Lean reviewers label source faithfulness; adjudicate disagreements"
+  acceptance: "TS only when compiler pass and expert/automatic evidence agree; report unknown separately"
+failure_taxonomy:
+  - serialization_or_syntax
+  - unknown_identifier_or_import
+  - typeclass_or_elaboration
+  - semantic_drift_quantifier_domain_polarity
+  - both_fail
+  - proofability_regression
+  - version_mismatch
+  - timeout_or_budget_exhaustion
+analysis_plan:
+  primary_comparison: "TYPED_HOLE versus RAW on TS_rate"
+  required_controls: "same prompts, model, temperature, token cap, compiler cap and split"
+  report: "per-item trajectories, duplicate calls, invalid outputs, stopping failures, success-set overlap"
+go_no_go:
+  go: "+8 percentage points TS_rate or 20 percent fewer compiler calls at equal TS_rate, with expert faithfulness drop <=2 points"
+  no_go: "gain below 3 points, or any statistically reliable increase in SO rate >2 points, or reproducibility failure"
+expected_artifacts:
+  - Experiment/pilots/P01/results/split.json
+  - Experiment/pilots/P01/results/contamination_audit.json
+  - Experiment/pilots/P01/results/trajectories.jsonl
+  - Experiment/pilots/P01/results/item_metrics.jsonl
+  - Experiment/pilots/P01/results/paired_analysis.json
+  - Experiment/pilots/P01/results/failure_taxonomy.csv
+preflight_gate:
+  contract_complete: true
+  dataset_checksum_required: true
+  environment_build_required: true
+  dry_run_items: 5

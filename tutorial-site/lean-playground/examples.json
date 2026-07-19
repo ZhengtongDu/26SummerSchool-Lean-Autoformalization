@@ -1,0 +1,156 @@
+[
+  {
+    "id": "number-guessing",
+    "title": "01 · Number guessing game",
+    "file": "Examples/NumberGuessingMain.lean",
+    "mode": "run",
+    "stdin": "41\n42\n"
+  },
+  {
+    "id": "monads-do",
+    "title": "02-03 · Monad 与 do-notation",
+    "file": "Examples/RatioMain.lean",
+    "mode": "run",
+    "stdin": ""
+  },
+  {
+    "id": "lists-fold",
+    "title": "04 · Lists 与 foldl",
+    "file": "Examples/FoldMain.lean",
+    "mode": "run",
+    "stdin": ""
+  },
+  {
+    "id": "comprehension",
+    "title": "05 · Monad 推导式展开",
+    "file": "Examples/ComprehensionMain.lean",
+    "mode": "run",
+    "stdin": ""
+  },
+  {
+    "id": "lawful-monad",
+    "title": "06 · LawfulMonad",
+    "file": "Examples/LawfulMonad.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "proofs-vec",
+    "title": "07-08 · Proofs 与 Vec",
+    "file": "Examples/ProofsAndVec.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "state-identity",
+    "title": "09 · State 与 Identity",
+    "file": "Examples/StateMain.lean",
+    "mode": "run",
+    "stdin": ""
+  },
+  {
+    "id": "lean-loop",
+    "title": "教程 01 · Lean 工作循环",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "terms-types",
+    "title": "教程 02 · 项、类型与函数",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "propositions",
+    "title": "教程 03 · Prop 与证明",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "equality-rewriting",
+    "title": "教程 04 · 等式与改写",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "inductive-data",
+    "title": "教程 05 · 归纳数据",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "classes-instances",
+    "title": "教程 06 · 类型类与实例",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "typed-invariants",
+    "title": "教程 07 · 类型不变量",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "functional-effects",
+    "title": "教程 08 · Monad 与效果",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "mathlib-api",
+    "title": "教程 09 · API 阅读",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "syntax-objects",
+    "title": "教程 10 · Syntax 与 Expr",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "elaboration",
+    "title": "教程 11 · Elaboration",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "meta-services",
+    "title": "教程 12 · MetaM 与 CoreM",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "tactic-state",
+    "title": "教程 13 · Tactic 与 Goal",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "error-triage",
+    "title": "教程 14 · 错误排查",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  },
+  {
+    "id": "research-workflow",
+    "title": "教程 15 · 研究工作流",
+    "file": "Examples/TutorialModulesMain.lean",
+    "mode": "check",
+    "stdin": ""
+  }
+]

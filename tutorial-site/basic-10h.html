@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 小时基础班 · Lean4 入门</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">总览</a></li>
+          <li><a href="tutorial.html">完整教程</a></li>
+          <li><a class="active" href="basic-10h.html">10 小时基础班</a></li>
+          <li><a href="advanced-5h.html">提高班速览</a></li>
+          <li><a href="chapter0-reader.html">Chapter 0 精读</a></li>
+          <li><a href="lean-lab.html">Lean 实验室</a></li>
+          <li><a href="resources.html">资源索引</a></li>
+          <li><a href="study-log.html">学习日志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Basic Track · Type Theory and Lean4</p>
+          <h1>10 小时把基础班先过一遍</h1>
+          <p class="lead">这不是照着 PPT 念。每一小时只做一件事：读一个 Lean 概念，看一个最小例子，把目标状态写下来，再用一个小练习确认自己没有只是在“看懂中文”。</p>
+        </div>
+        <div class="hero-panel">
+          <div class="card">
+            <p class="eyebrow">Progress</p>
+            <div class="progress-bar" aria-label="progress"><div class="progress-fill" data-progress-fill></div></div>
+            <p style="margin-top:0.7rem;color:var(--muted)" data-progress-label>0/10 个检查点</p>
+            <p style="margin-top:1rem">建议节奏：每小时 40 分钟读和敲，15 分钟修错，5 分钟写下“我刚才卡在哪里”。这最后 5 分钟最值钱。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Materials</p>
+            <h2>对应官方基础班材料</h2>
+          </div>
+          <p>官网 D1-D6 的讲义已经齐全。本页保留按日程的 10 小时练习；要跨基础班和提高班跳转，请进入<a href="tutorial.html">完整模块地图</a>。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>官网日程</th><th>主题</th><th>本教程覆盖</th><th>本地材料</th></tr></thead>
+            <tbody>
+              <tr><td>D1 · 7/15</td><td>从零到逻辑 + AI 工具</td><td>第 1-4 小时</td><td><a href="official-materials/basic/D1/D1_lean_intro.pdf">PDF</a> · <a href="official-materials/basic/D1/D1.lean">Lean</a> · <a href="official-materials/basic/D1/Tactic.lean">Tactic</a></td></tr>
+              <tr><td>D2 · 7/16</td><td>归纳类型与类型类</td><td><a href="tutorial-module.html?id=inductive-data">归纳类型</a> · <a href="tutorial-module.html?id=classes-instances">类型类</a> · <a href="tutorial-module.html?id=syntax-objects">通往 Syntax</a></td><td><a href="official-materials/basic/D2/D2_inductiveType.pdf">PDF</a> · live Lean 外链见资源页</td></tr>
+              <tr><td>D3 · 7/17</td><td>代数结构 + 组合/图</td><td>第 8-9 小时</td><td><a href="official-materials/basic/D3/D3.pdf">PDF</a> · <a href="official-materials/basic/D3/D3_Demo.lean">Lean demo</a></td></tr>
+              <tr><td>D4 · 7/18</td><td>分析结构与拓扑</td><td>第 10 小时</td><td><a href="official-materials/basic/D4/D4_analysis_topology.pdf">PDF</a></td></tr>
+              <tr><td>D5 · 7/19</td><td>函数式编程</td><td>延伸阅读</td><td><a href="official-materials/basic/D5/D5_functional_programming.pdf">PDF</a></td></tr>
+              <tr><td>D6 · 7/20</td><td>算法形式化与验证</td><td>延伸阅读</td><td><a href="official-materials/basic/D6/D6_formalize_verify.pdf">PDF</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="module" id="h1">
+          <aside class="module-aside"><span class="hour">01</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>先会和 Lean 对话 <span class="english">#check / #eval / Infoview</span></h3>
+            <p>你第一小时只需要建立一个肌肉记忆：任何东西先问类型，能算的东西再问值，证明里每写一步都看目标有没有变。</p>
+            <div class="split">
+<pre><code>import Mathlib
+
+#check Nat
+#check 37
+#eval 2 + 3
+
+example (P : Prop) : P → P := by
+  intro h
+  exact h</code></pre>
+              <div class="note"><p>读法：`#check` 是“这个表达式是什么类型”；`#eval` 是“这个表达式能算成什么”；`example ... := by` 进入 tactic proof，Infoview 会显示当前 goal。</p></div>
+            </div>
+            <div class="task"><p>练习：打开 `official-materials/basic/D1/D1.lean`，每遇到一个 `#check` 就先自己猜类型，再让 Lean 告诉你答案。猜错没关系，错得越早越省时间。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H1</summary>
+<pre><code>import Mathlib
+
+-- 先猜，再让 Lean 回答。
+#check Nat        -- Nat : Type
+#check 37         -- 37 : Nat
+#eval 2 + 3       -- 5
+
+-- 当前目标是 P。上下文里有 h : P，所以 exact h 正好关闭目标。
+example (P : Prop) : P → P := by
+  intro h
+  exact h</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h1" data-progress type="checkbox"><span>我能解释 `exact h` 为什么能关闭目标 `P`。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h2">
+          <aside class="module-aside"><span class="hour">02</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>把函数和类型重新接上线 <span class="english">functions / implicit arguments / universes</span></h3>
+            <p>你已经懂函数式编程，所以 Lean 的函数本身不难。真正容易绊倒的是隐式参数、typeclass 参数和 universe 层级：Lean 经常知道一些你没写出来的东西。</p>
+<pre><code>def double (n : Nat) : Nat := n + n
+#check double
+#eval double 21
+
+def same {α : Type} (x : α) : α := x
+#check same 3
+#check @same
+
+example {α : Type} [AddMonoid α] (x : α) :
+    x + 0 = x := by
+  simp</code></pre>
+            <div class="note"><p>`{α : Type}` 通常由 Lean 从后文推断；`[AddMonoid α]` 要 Lean 通过 instance search 找结构。看不懂定理类型时，用 `@name` 把隐藏参数摊开。</p></div>
+            <div class="task"><p>练习：对 `List.length`、`Nat.add_comm`、`add_zero` 分别运行 `#check name` 和 `#check @name`。把多出来的参数按“显式 / 隐式 / typeclass”三类标出来。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H2</summary>
+<pre><code>import Mathlib
+
+-- 普通 #check 会隐藏 Lean 能推断的参数。
+#check List.length
+#check Nat.add_comm
+#check add_zero
+
+-- 加 @ 之后，隐式参数和 typeclass 参数会摊开。
+#check @List.length
+-- 读法：{α : Type u} → List α → Nat
+-- α 是隐式类型参数，由输入的 List α 推断。
+
+#check @Nat.add_comm
+-- 读法：Nat.add_comm (n m : Nat) : n + m = m + n
+-- 这里没有 typeclass 搜索，因为 Nat 版本已经固定。
+
+#check @add_zero
+-- 读法大意：给一个带加法和零元的类型 α，再给 a : α，得到 a + 0 = a。
+-- 方括号里的结构参数由 typeclass search 提供。</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h2" data-progress type="checkbox"><span>我能分清 `(x : α)`、`{α : Type}`、`[C α]` 三种参数位置。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h3">
+          <aside class="module-aside"><span class="hour">03</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>把命题读成要构造的类型 <span class="english">Prop / Curry-Howard / tactics</span></h3>
+            <p>Lean 里的 `P : Prop` 可以读成“P 是一个命题类型”；`h : P` 可以读成“h 是 P 的证明”。tactic 的意义不是施法，而是在构造一个目标类型的项。</p>
+<pre><code>example (P Q : Prop) (hP : P) (hQ : Q) : P ∧ Q := by
+  constructor
+  · exact hP
+  · exact hQ
+
+example (P Q : Prop) : P ∨ Q → Q ∨ P := by
+  intro h
+  cases h with
+  | inl hp => exact Or.inr hp
+  | inr hq => exact Or.inl hq</code></pre>
+            <div class="note"><p>`intro` 处理 implication 和 forall；`constructor` 拆 conjunction 或结构目标；`cases` 对 sum-like 证明或归纳值分情况。写之前先问：目标要我给什么构造？</p></div>
+            <div class="task"><p>练习：把 `P ∧ Q → Q ∧ P`、`P → Q → P`、`False → P` 三个证明写出来。不要急着用自动化，先让目标一步一步变化。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H3</summary>
+<pre><code>import Mathlib
+
+example (P Q : Prop) : P ∧ Q → Q ∧ P := by
+  intro h
+  constructor
+  · exact h.right
+  · exact h.left
+
+example (P Q : Prop) : P → Q → P := by
+  intro hp
+  intro _hq
+  exact hp
+
+example (P : Prop) : False → P := by
+  intro h
+  cases h</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h3" data-progress type="checkbox"><span>我能把 `intro`、`constructor`、`cases` 对应到 Curry-Howard 的构造动作。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h4">
+          <aside class="module-aside"><span class="hour">04</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>等号、改写和化简 <span class="english">rfl / rw / simp</span></h3>
+            <p>`rfl` 检查“定义展开和计算后两边是否一样”；`rw` 用你指定的等式改写；`simp` 做 Lean/Mathlib 维护的一组标准化简。三者不要混着猜。</p>
+<pre><code>example (a : Nat) : a + 0 = a := by
+  rfl
+
+example (a : Nat) : 0 + a = a := by
+  exact Nat.zero_add a
+
+example (a b c : Nat) (h : a = b) : a + c = b + c := by
+  rw [h]
+
+def square (n : Nat) := n * n
+example : square 3 = 9 := by
+  simp [square]</code></pre>
+            <div class="warning"><p>常见误区：`rfl` 不是搜索；`rw` 不会替你找等式；`simp` 很强，但只擅长“标准化”，不负责理解你的数学意图。</p></div>
+            <div class="task"><p>练习：证明 `a + a = b + b`，假设是 `h : a = b`。分别试 `rw [h]` 和 `rw [← h]`，观察目标方向。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H4</summary>
+<pre><code>import Mathlib
+
+example (a b : Nat) (h : a = b) : a + a = b + b := by
+  rw [h]
+
+-- 反方向也可以：把右边的 b 改回 a。
+example (a b : Nat) (h : a = b) : a + a = b + b := by
+  rw [← h]
+
+-- 如果你想看得更慢，可以先改一边。
+example (a b : Nat) (h : a = b) : a + a = b + b := by
+  calc
+    a + a = b + a := by rw [h]
+    _ = b + b := by rw [h]</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h4" data-progress type="checkbox"><span>我能说明什么时候该试 `rfl`、什么时候该给 `rw` 一个等式、什么时候该把信息喂给 `simp`。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h5">
+          <aside class="module-aside"><span class="hour">05</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>读归纳类型，不要背构造子 <span class="english">inductive / constructors / pattern matching</span></h3>
+            <p>读一个 `inductive`，只问四个问题：新类型是什么，构造子有哪些，哪些构造子带数据，哪些构造子递归。答案会决定 pattern matching、recursion 和 induction 的形状。</p>
+<pre><code>inductive Weekday where
+  | mon | tue | wed | thu | fri | sat | sun
+  deriving Repr, BEq, DecidableEq
+
+def isWeekend : Weekday → Bool
+  | Weekday.sat => true
+  | Weekday.sun => true
+  | _ => false
+
+inductive Tree (α : Type) where
+  | leaf : α → Tree α
+  | node : Tree α → Tree α → Tree α</code></pre>
+            <div class="note"><p>`deriving` 会生成常见 instance，比如可打印、可判等。递归构造子里出现本类型，所以 `Tree.node` 的归纳证明会有两个 induction hypotheses。</p></div>
+            <div class="task"><p>练习：自己定义一个表达式树 `Expr`，含 `lit`、`add`、`mul`。写一个 `size : Expr → Nat`，先别证明任何东西。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H5</summary>
+<pre><code>namespace H5
+
+inductive Expr where
+  | lit : Nat → Expr
+  | add : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+  deriving Repr, DecidableEq
+
+def size : Expr → Nat
+  | Expr.lit _ => 1
+  | Expr.add e₁ e₂ => size e₁ + size e₂ + 1
+  | Expr.mul e₁ e₂ => size e₁ + size e₂ + 1
+
+#eval size (Expr.add (Expr.lit 2) (Expr.mul (Expr.lit 3) (Expr.lit 4)))
+
+end H5</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h5" data-progress type="checkbox"><span>我能从构造子直接预测 pattern matching 的分支。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h6">
+          <aside class="module-aside"><span class="hour">06</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>递归和归纳其实是一张图 <span class="english">recursion / induction / Option / List / Fin</span></h3>
+            <p>D5 会讲函数式编程，这一小时先把基础补上：递归函数按构造子拆值；归纳证明按同一批构造子拆目标。你要看的是形状，不是 tactic 名字。</p>
+<pre><code>def myLength {α : Type} : List α → Nat
+  | [] => 0
+  | _ :: xs => myLength xs + 1
+
+theorem append_nil_right {α : Type} (xs : List α) :
+    xs ++ [] = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      simp [ih]
+
+#check Fin 3
+#check (2 : Fin 3)</code></pre>
+            <div class="note"><p>`Option α` 把“可能失败”写进类型；`List α` 保留顺序；`Fin n` 是带边界证明的自然数；`Multiset α` 忘记顺序但保留重数。</p></div>
+            <div class="task"><p>练习：给第 5 小时的 `Expr` 写 `eval : Expr → Nat`，再证明一个很小的性质，例如 `eval (Expr.add e (Expr.lit 0)) = eval e`。如果卡住，先把构造子分支写全。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H6</summary>
+<pre><code>namespace H6
+
+inductive Expr where
+  | lit : Nat → Expr
+  | add : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+  deriving Repr, DecidableEq
+
+def eval : Expr → Nat
+  | Expr.lit n => n
+  | Expr.add e₁ e₂ => eval e₁ + eval e₂
+  | Expr.mul e₁ e₂ => eval e₁ * eval e₂
+
+theorem eval_add_zero_right (e : Expr) :
+    eval (Expr.add e (Expr.lit 0)) = eval e := by
+  simp [eval]
+
+theorem eval_mul_one_right (e : Expr) :
+    eval (Expr.mul e (Expr.lit 1)) = eval e := by
+  simp [eval]
+
+end H6</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h6" data-progress type="checkbox"><span>我能把递归定义和归纳证明画成同一棵 case tree。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h7">
+          <aside class="module-aside"><span class="hour">07</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>结构、类和自动搜索 <span class="english">structure / class / instance / deriving</span></h3>
+            <p>`structure` 打包字段；`class` 是 Lean 会自动搜索 instance 的结构；`instance` 是给某个类型注册一份结构数据。代数符号背后基本都走这条路。</p>
+<pre><code>structure Vector2 where
+  x : Int
+  y : Int
+
+class HasNorm (α : Type) where
+  norm : α → Nat
+
+instance : HasNorm Vector2 where
+  norm v := Int.natAbs v.x + Int.natAbs v.y
+
+def lengthLike {α : Type} [HasNorm α] (x : α) : Nat :=
+  HasNorm.norm x</code></pre>
+            <div class="note"><p>看到 `[C α]`，就读成“请 Lean 找一个 `C α` 的实例”。如果 Lean 找不到，不要怪 tactic，先问这个 instance 是否真的在上下文或库里。</p></div>
+            <div class="task"><p>练习：给你的 `Expr` 派生 `Repr` 和 `DecidableEq`，再给它写一个小的 `HasNorm` 或类似 class instance。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H7</summary>
+<pre><code>namespace H7
+
+inductive Expr where
+  | lit : Nat → Expr
+  | add : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+  deriving Repr, DecidableEq
+
+class HasNorm (α : Type) where
+  norm : α → Nat
+
+def size : Expr → Nat
+  | Expr.lit _ => 1
+  | Expr.add e₁ e₂ => size e₁ + size e₂ + 1
+  | Expr.mul e₁ e₂ => size e₁ + size e₂ + 1
+
+instance : HasNorm Expr where
+  norm := size
+
+def normOf {α : Type} [HasNorm α] (x : α) : Nat :=
+  HasNorm.norm x
+
+#eval normOf (Expr.add (Expr.lit 1) (Expr.lit 2))
+
+end H7</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h7" data-progress type="checkbox"><span>我能解释 `class` 和普通 `structure` 的差别，以及 `instance search` 在做什么。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h8">
+          <aside class="module-aside"><span class="hour">08</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>用 mathlib 的结构说数学 <span class="english">Group / Ring / Field / Module / #synth</span></h3>
+            <p>D3 的主线很适合你：instance 是 Lean 使用数学结构的入口。对象只是 `G : Type*`；写成 `[Group G]` 后，Lean 才知道可以使用乘法、单位元、逆元和群公理。</p>
+<pre><code>variable (G : Type*) [Group G]
+
+#synth Group G
+#check mul_assoc
+#check inv_mul_cancel
+
+example (g : G) : g⁻¹ * g = 1 := by
+  exact inv_mul_cancel g</code></pre>
+            <div class="warning"><p>AI 最常犯的错之一是少写必要假设。例如在 field 里写 `x / x = 1`，必须有 `hx : x ≠ 0`；在 group 里交换 `a * b`，必须知道它是 commutative。</p></div>
+            <div class="task"><p>练习：打开 D3 的 `D3_02_AddGroup_Group.lean` 到 `D3_08_Field_Instance.lean`。每个文件只做两件事：运行 `#synth`，再用 `#check` 读一个定理的最弱结构假设。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H8</summary>
+<pre><code>import Mathlib
+
+-- Group：乘法群接口
+variable (G : Type*) [Group G]
+#synth Group G
+#check mul_assoc
+#check inv_mul_cancel
+
+example (g : G) : g⁻¹ * g = 1 := by
+  exact inv_mul_cancel g
+
+-- AddGroup：同一类数学模式的加法接口
+variable (A : Type*) [AddGroup A]
+#synth AddGroup A
+#check add_assoc
+#check neg_add_cancel
+
+example (a : A) : -a + a = 0 := by
+  exact neg_add_cancel a
+
+-- Field：除法通常需要非零假设。
+variable (K : Type*) [Field K]
+#check div_eq_mul_inv
+#check div_self
+
+example (x : K) (hx : x ≠ 0) : x / x = 1 := by
+  exact div_self hx</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h8" data-progress type="checkbox"><span>我能用 `#synth` 确认结构存在，并用 `#check` 读出定理需要的结构层级。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h9">
+          <aside class="module-aside"><span class="hour">09</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>组合、图和 AI 草稿修复 <span class="english">Finset / SimpleGraph / proof repair</span></h3>
+            <p>这一小时把 D3 后半段和 D6 的验证味道接上：有限对象、计数、图定义、规格和不变量，都要求你先选对 API，再让 tactic 做局部整理。</p>
+<pre><code>open Finset
+
+#check Finset.card_range
+#check Finset.filter
+#check Finset.sum_range_succ
+
+example : (Finset.range 5).card = 5 := by
+  exact Finset.card_range 5
+
+#check SimpleGraph
+#check SimpleGraph.ne_of_adj</code></pre>
+            <div class="note"><p>修 AI 草稿时按这个顺序：先检查 theorem statement 是否真；再检查缺了什么假设；再 `#check` 候选定理；最后才改 tactic。不要从一大段报错里盲猜。</p></div>
+            <div class="task"><p>练习：让 AI 给一个 `Finset.range` 计数证明，但要求它同时给 `#check` 证据。把不存在的 theorem 名删掉，换成 mathlib 里真实存在的声明。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H9</summary>
+<pre><code>import Mathlib
+
+open Finset
+
+-- AI 常会编一个不存在的名字，比如 Finset.card_range_five。
+-- 先要求 #check 证据。
+#check Finset.card_range
+
+example : (Finset.range 5).card = 5 := by
+  exact Finset.card_range 5
+
+-- 更一般的版本才是 mathlib 里真正复用的 API。
+example (n : Nat) : (Finset.range n).card = n := by
+  exact Finset.card_range n
+
+-- 图论也先查声明类型，不先猜 theorem 名。
+#check SimpleGraph
+#check SimpleGraph.Adj
+#check SimpleGraph.ne_of_adj</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h9" data-progress type="checkbox"><span>我能把“AI 候选”拆成 statement、hypotheses、API、tactic 四层来修。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="h10">
+          <aside class="module-aside"><span class="hour">10</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>分析拓扑只先学地图 <span class="english">Tendsto / Continuous / deriv / HasDerivAt</span></h3>
+            <p>D4 不是让你一天内重建分析学，而是让你知道 mathlib 把分析放在什么结构上：order、topology、metric、filter、algebra。以后检索和读 theorem signature 时不迷路。</p>
+<pre><code>import Mathlib
+
+open Filter
+open scoped Topology
+
+#check Real
+#synth Field Real
+#synth TopologicalSpace Real
+#synth MetricSpace Real
+
+#check Filter.Tendsto
+#check atTop
+#check nhds
+#check Continuous.tendsto
+#check deriv
+#check HasDerivAt</code></pre>
+            <div class="note"><p>`Tendsto f l₁ l₂` 统一表达“输入按 `l₁` 逼近时，输出按 `l₂` 逼近”。`deriv f x` 是导数值；`HasDerivAt f f' x` 是命题，更常用于证明规则。</p></div>
+            <div class="task"><p>收尾任务：写一页自己的 Lean 生存手册，必须包含 `#check`、`#synth`、`rw`、`simp`、`induction`、`instance`、`Tendsto`、`HasDerivAt`。每个词只写一句你真的用得上的解释。</p></div>
+            <details class="answer">
+              <summary>答案代码 · H10</summary>
+<pre><code>import Mathlib
+
+-- #check：问一个表达式或定理的类型。
+#check Nat.add_comm
+
+-- #synth：问 Lean 能不能找到某个 typeclass instance。
+#synth AddMonoid Nat
+
+-- rw：按你给的等式改写。
+example (a b c : Nat) (h : a = b) : a + c = b + c := by
+  rw [h]
+
+-- simp：做标准化简，必要时把局部定义和假设喂进去。
+def square (n : Nat) := n * n
+example : square 3 = 9 := by
+  simp [square]
+
+-- induction：按归纳类型的构造子拆目标。
+example (xs : List Nat) : xs ++ [] = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [ih]
+
+-- instance：给 Lean 注册可自动搜索的结构。
+class TinyTag (α : Type) where
+  tag : α → String
+
+instance : TinyTag Nat where
+  tag n := toString n
+
+def showTag {α : Type} [TinyTag α] (x : α) : String :=
+  TinyTag.tag x
+
+#eval showTag 37
+
+-- Tendsto / HasDerivAt：分析里常见的 theorem signature 入口。
+open Filter
+open scoped Topology
+#check Filter.Tendsto
+#check Continuous.tendsto
+#check deriv
+#check HasDerivAt</code></pre>
+            </details>
+            <label class="checkline"><input id="basic-h10" data-progress type="checkbox"><span>我能读懂一个分析定理大概需要哪些结构，即使暂时还证明不出来。</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Capstone</p>
+            <h2>最后 30 分钟：给提高班做准备</h2>
+          </div>
+          <p>从你自己的研究视角出发，把一个自然语言数学对象写成 Lean 侧的结构视图：对象、假设、目标、关键关系、near-miss 改动。不要急着证明，这一步是在训练 formal grounding。</p>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>模板</h3>
+<pre><code>-- Natural language target:
+-- query / positive / near-miss negative
+
+-- Lean-side sketch:
+variable {α : Type*}
+variable [SomeStructure α]
+
+-- objects:
+-- assumptions:
+-- goal:
+-- near-miss edit:</code></pre>
+            <details class="answer">
+              <summary>答案代码 · Capstone 示例</summary>
+<pre><code>import Mathlib
+
+open Finset
+
+/- Natural language target
+query:
+  The finite set {0, ..., n - 1} has n elements.
+
+positive:
+  Finset.range n has cardinality n.
+
+near-miss negative:
+  Finset.range (n + 1) has cardinality n.
+  This is false because the boundary changed.
+-/
+
+-- Lean-side sketch
+-- objects: n : Nat, Finset.range n
+-- assumptions: none
+-- goal: cardinality statement
+-- key relation: range/card
+
+#check Finset.range
+#check Finset.card_range
+
+example (n : Nat) : (Finset.range n).card = n := by
+  exact Finset.card_range n
+
+-- The near-miss is deliberately not true:
+-- example (n : Nat) : (Finset.range (n + 1)).card = n := by
+--   exact Finset.card_range (n + 1)
+
+-- A repaired version states the right target.
+example (n : Nat) : (Finset.range (n + 1)).card = n + 1 := by
+  exact Finset.card_range (n + 1)</code></pre>
+            </details>
+          </div>
+          <div class="card">
+            <h3>验收标准</h3>
+            <p>你不需要把证明写完，但应该能说清楚：哪些信息属于对象，哪些属于假设，目标是什么类型，near-miss 破坏的是结构、量词、边界条件还是定理方向。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>10 小时基础班教程</span>
+      <span><a href="advanced-5h.html">继续预习提高班</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5 小时提高班预习 · Chapter 0 函数式编程</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">总览</a></li>
+          <li><a href="tutorial.html">完整教程</a></li>
+          <li><a href="basic-10h.html">10 小时基础班</a></li>
+          <li><a class="active" href="advanced-5h.html">提高班速览</a></li>
+          <li><a href="chapter0-reader.html">Chapter 0 精读</a></li>
+          <li><a href="lean-lab.html">Lean 实验室</a></li>
+          <li><a href="resources.html">资源索引</a></li>
+          <li><a href="study-log.html">学习日志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Advanced Track · Initial Algebra · Chapter 0</p>
+          <h1>先把 Chapter 0 跑通，再进入元编程。</h1>
+          <p class="lead">提高班官网给出的是 Lean4 元编程的课程日程；Initial Algebra 的 Chapter 0 提供函数式编程主线。本页保留 5 小时速览与练习；跨基础和提高内容的独立模块请进入<a href="tutorial.html">完整教程</a>，逐节原文定位仍在<a href="chapter0-reader.html">Chapter 0 中文精读</a>。</p>
+        </div>
+        <div class="hero-panel">
+          <div class="card">
+            <p class="eyebrow">Progress</p>
+            <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+            <p style="margin-top:0.7rem;color:var(--muted)" data-progress-label>0/5 个检查点</p>
+            <p style="margin-top:1rem">建议先完成基础班，再用这 5 个模块读 Chapter 0。每个模块都留一个能在 Lean 中复现的动作；不要把预留章节当成已完成课件。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="source-status">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Source Status</p>
+            <h2>这页采用的材料边界</h2>
+          </div>
+          <p>官方提高班日程仍是课程安排的事实来源；Initial Algebra 站点是本页的阅读来源。Chapter 0 页面明确说明示例来自已检查的构建，适合作为当前主线；其余章节暂按路线图使用。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>状态</th><th>章节</th><th>本页用法</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill">当前主线</span></td><td><a href="https://initial-algebra.net/zju-26-07/0-functional-programming/" target="_blank" rel="noopener">Chapter 0 · Functional Programming in Lean</a></td><td>覆盖猜数程序、monad、do-notation、fold、命题即类型、列表定理、State / Identity；对应下方 5 小时模块。</td></tr>
+              <tr><td><span class="pill">预留</span></td><td>Chapter 1–2 · Parser Combinators；Normalization by Evaluation</td><td>先保留主题与衔接，不把正文纳入本轮检查点。</td></tr>
+              <tr><td><span class="pill">本地已整理</span></td><td>Chapter 3–4 · Syntax；Elaboration / Expr Backend</td><td>结合第二天讲义整理为<a href="tutorial-module.html?id=syntax-objects">Syntax / Expr</a>与<a href="tutorial-module.html?id=elaboration">Elaboration</a>模块。</td></tr>
+              <tr><td><span class="pill">预留</span></td><td>Chapter 5–7 · Embedded DSL；Progress / Preservation；Abstract Machine</td><td>作为项目与理论验证的远期路线，当前只保留目录和阅读链接。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="official-schedule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Official Advanced Schedule</p>
+            <h2>提高班 D1-D6 主题</h2>
+          </div>
+          <p>下表来自<a href="https://ai4mathematics.github.io/2026zju/summer-school/advanced/" target="_blank" rel="noopener">官方提高班页面</a>，表示 7/15-7/20 的课堂主题，不表示 Initial Algebra 各章已经稳定。Chapter 0 的 5 小时路线是课前桥接，不是对每日课件的替代。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>官方主题</th><th>Chapter 0 的衔接</th></tr></thead>
+            <tbody>
+              <tr><td>D1 · 7/15</td><td>设计哲学 · Expr 入门 + notation</td><td>先掌握数据类型、类型构造器与“程序是值”。</td></tr>
+              <tr><td>D2 · 7/16</td><td>MetaM + Kernel 实操 · LSP / Infoview + 项目规划</td><td>用 monad 接口理解带上下文的计算；kernel 主题留待课堂。</td></tr>
+              <tr><td>D3 · 7/17</td><td>Parser + Elab + Delab 合体</td><td>从 `String.toNat?` 和 comprehension macro 看到 parser / syntax 的入口。</td></tr>
+              <tr><td>D4 · 7/18</td><td>Tactic 基础设施 · Class 系统深入</td><td>用 proofs as programs 和 `LawfulMonad` 区分构造、接口与定律。</td></tr>
+              <tr><td>D5 · 7/19</td><td>AI × Lean · 编译器后端与版本控制</td><td>Chapter 0 不覆盖，保留为课堂与项目主题。</td></tr>
+              <tr><td>D6 · 7/20</td><td>扩展机制 · 全局收尾</td><td>Chapter 0 不覆盖，后续由预留的 Chapter 3-7 承接。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Five-hour Route</p>
+            <h2>Chapter 0 的 5 个抓手</h2>
+          </div>
+          <p>顺序沿着讲义的概念依赖展开：先分离纯计算与 IO，再理解 monad 的接口，接着看列表与证明，最后用 State / Identity 连接到提高班的元编程 monad。</p>
+        </div>
+
+        <div class="module" id="a1">
+          <aside class="module-aside"><span class="hour">A1</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>失败是值，副作用有边界 <span class="english">Option · Result · IO · termination</span></h3>
+            <p>从 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#the-number-guessing-game" target="_blank" rel="noopener">The number guessing game</a> 开始。`Option` 和自定义 `Result` 把失败写进类型；纯函数 `checkLine` 负责判断，只有 `play` 触碰 stdin、stdout。燃料参数还让递归终止变成可检查的事实。</p>
+            <pre><code>inductive GuessError where
+  | notANumber | tooSmall | tooLarge | outOfFuel
+
+def checkLine (secret : Nat) (line : String) :
+    Result GuessError Unit := do
+  let guess &lt;- parseGuess line
+  judge secret guess
+
+#guard checkLine 42 "41" == .error .tooSmall
+#guard checkLine 42 "42" == .ok ()</code></pre>
+            <div class="task"><p>预习动作：在讲义中追踪 `"41"`、`"42"`、`"forty-two"` 三条路径，并写下为什么 `judge` 不需要 `IO`。再说明 `play secret fuel` 为什么能通过终止检查。</p></div>
+            <details class="answer">
+              <summary>答案代码 · A1</summary>
+              <pre><code>-- 纯层只决定结果，不读取或打印任何东西。
+#guard checkLine 42 "100" == .error .tooLarge
+#guard checkLine 42 "forty-two" == .error .notANumber
+
+-- IO 层才负责交互；fuel 递减保证递归有界。</code></pre>
+            </details>
+            <label class="checkline"><input id="adv-c0-1" data-progress type="checkbox"><span>我能解释 `Option` / `Result` / `IO` 分别把哪类信息放进了类型。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="a2">
+          <aside class="module-aside"><span class="hour">A2</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>Monad 的接口和 do-notation <span class="english">pure · map · join · bind</span></h3>
+            <p>读 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#monads-pure-map-join" target="_blank" rel="noopener">Monads: pure, map, join</a> 与 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#do-notation" target="_blank" rel="noopener">Do-notation</a>。重点不是背“容器”比喻，而是看 `m : Type → Type` 如何统一 `Option`、`Result`、`List` 和 `IO`，以及 `bind` 如何把下一步依赖当前结果。</p>
+            <pre><code>structure MonadOps (m : Type -&gt; Type) where
+  pure : {a : Type} -&gt; a -&gt; m a
+  map  : {a b : Type} -&gt; (a -&gt; b) -&gt; m a -&gt; m b
+  join : {a : Type} -&gt; m (m a) -&gt; m a
+
+-- do-notation 的心智展开：
+-- let x &lt;- step; rest  ≈  bind step (fun x =&gt; rest)</code></pre>
+            <div class="note"><p>讲义还强调箭头右结合、应用优先级和隐式类型参数。这些语法细节会在预留的 Parser / Syntax 章节再次出现。</p></div>
+            <div class="task"><p>预习动作：把 A1 的 `checkLine` 改写成显式 `bind`，再解释失败时为什么后续 `judge` 不会运行。最后用 `#check @List.map` 观察隐式参数。</p></div>
+            <details class="answer">
+              <summary>答案代码 · A2</summary>
+              <pre><code>def checkLineExplicit (secret : Nat) (line : String) :=
+  Result.bind (parseGuess line) (judge secret)
+
+#guard checkLineExplicit 42 "42" == .ok ()</code></pre>
+            </details>
+            <label class="checkline"><input id="adv-c0-2" data-progress type="checkbox"><span>我能把一段 do-notation 改读成 `bind`，并指出失败在哪一步短路。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="a3">
+          <aside class="module-aside"><span class="hour">A3</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>列表、fold 与自定义语法 <span class="english">foldl · comprehension · macro</span></h3>
+            <p>沿着 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#lists-and-the-left-fold" target="_blank" rel="noopener">Lists and the left fold</a> 观察递归和迭代的差别，再浏览 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#comprehending-monads-literally" target="_blank" rel="noopener">Comprehending monads, literally</a>。列表推导不是魔法，它可以展开成 `bind` 和 `pure`；语法扩展则留给后面的 Syntax 章节深入。</p>
+            <pre><code>def revFold (xs : List a) : List a :=
+  foldl (fun acc x =&gt; x :: acc) [] xs
+
+def filterFold (p : a -&gt; Bool) (xs : List a) : List a :=
+  revFold (foldl (fun acc x =&gt;
+    if p x then x :: acc else acc) [] xs)
+
+#guard revFold [1, 2, 3] == [3, 2, 1]</code></pre>
+            <div class="task"><p>预习动作：对照讲义中的 `rev` 与 `revFold`，说出各自的遍历形状；再把 `[x * y | x in [1, 2], y in [10, 20]]` 口头展开成两次 `bind`。</p></div>
+            <details class="answer">
+              <summary>答案代码 · A3</summary>
+              <pre><code>-- 左折叠从左到右更新 accumulator。
+#guard foldl (fun n x =&gt; n + x) 0 [1, 2, 3, 4] == 10
+
+-- comprehension 的核心是“先选一个值，再继续下一层”。</code></pre>
+            </details>
+            <label class="checkline"><input id="adv-c0-3" data-progress type="checkbox"><span>我能解释 `foldl` 的 accumulator 顺序，并把列表推导和 `bind` 联系起来。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="a4">
+          <aside class="module-aside"><span class="hour">A4</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>从 monad laws 到 proofs as programs <span class="english">LawfulMonad · propositions as types</span></h3>
+            <p><a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#lawful-monads" target="_blank" rel="noopener">Lawful monads</a> 和 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#propositions-as-types" target="_blank" rel="noopener">Propositions as types</a> 把“接口”和“定律”分开。接着读 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#list-theorems" target="_blank" rel="noopener">List theorems</a>：递归函数就是证明程序，`Vec a n` 更把长度不变量搬进类型。</p>
+            <pre><code>def concat_assoc : (xs ys zs : List a) -&gt;
+    concat (concat xs ys) zs = concat xs (concat ys zs)
+  | [], _, _ =&gt; rfl
+  | x :: xs, ys, zs =&gt;
+    congrArg (x :: ·) (concat_assoc xs ys zs)
+
+-- Vec.append 的结果类型直接携带长度约束：
+-- Vec.append : Vec a m -&gt; Vec a n -&gt; Vec a (n + m)</code></pre>
+            <div class="warning"><p>不要把 `#guard` 通过当成定理证明：它是在求值检查布尔结果；真正的命题证明仍要构造一个属于该命题类型的 term。</p></div>
+            <div class="task"><p>预习动作：读 `concat_assoc` 的两个分支，指出归纳假设在哪里被使用；再解释为什么 `Vec.append` 的索引写成 `n + m` 更容易让定义约简。</p></div>
+            <details class="answer">
+              <summary>答案代码 · A4</summary>
+              <pre><code>def swapPair : Int × Int -&gt; Int × Int := by
+  intro p
+  exact (p.2, p.1)
+
+-- 程序和证明都只是“构造一个满足类型的值”。</code></pre>
+            </details>
+            <label class="checkline"><input id="adv-c0-4" data-progress type="checkbox"><span>我能区分 `#guard` 的求值检查和命题类型中的证明 term。</span></label>
+          </div>
+        </div>
+
+        <div class="module" id="a5">
+          <aside class="module-aside"><span class="hour">A5</span><span class="mins">60 min</span></aside>
+          <div class="module-main">
+            <h3>State、Identity，以及通往元编程的桥 <span class="english">interpreter · state threading · MetaM</span></h3>
+            <p>最后读 <a href="https://initial-algebra.net/zju-26-07/0-functional-programming/#more-monads" target="_blank" rel="noopener">More monads</a>。State 的关键是“语法树 + interpreter”：`get`、`put` 和 `bind` 描述程序，解释器才真正运行它。Identity 则把效果拿掉，提醒你 monad 是可组合的接口。讲义主页的 monad map 可作为提高班 `MetaM` / `TacticM` 的预览。</p>
+            <pre><code>def fresh : StateM Nat Nat := do
+  let n &lt;- get
+  set (n + 1)
+  pure n
+
+#eval (do
+  let x &lt;- fresh
+  let y &lt;- fresh
+  pure (x, y) : StateM Nat (Nat × Nat)).run 0
+-- ((0, 1), 2)</code></pre>
+            <div class="split">
+              <div class="note"><h3>现在能说清</h3><p>状态不是隐形变量，而是由 monad 接口显式传递；一个 action 是对未来计算的描述。</p></div>
+              <div class="task"><h3>继续进入元编程</h3><p>从<a href="tutorial-module.html?id=syntax-objects">源码到 Syntax 与 Expr</a>开始，再读 elaboration、MetaM 与 tactic state。</p></div>
+            </div>
+            <div class="task"><p>预习动作：用一张图画出 `fresh` 的状态流，再打开下方 Chapter 3–4 链接，只记录术语，不开始写插件。</p></div>
+            <details class="answer">
+              <summary>答案代码 · A5</summary>
+              <pre><code>-- 运行结果的两个数字来自同一个状态线程：
+-- 第一次读 0 并写回 1，第二次读 1 并写回 2。
+-- MetaM / TacticM 也是类似的“带上下文的计算”，只是效果更多。</code></pre>
+            </details>
+            <label class="checkline"><input id="adv-c0-5" data-progress type="checkbox"><span>我能解释 State 的 interpreter 如何传递状态，并知道它与 `MetaM` 的联系只是桥接而非等同。</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reserved-chapters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Reserved Roadmap</p>
+            <h2>Chapter 1–7：先留位置</h2>
+          </div>
+          <p>Initial Algebra 的外部章节仍可能变化；本地已用第二天讲义补齐 Syntax、Expr、Elaboration 与 tactic 主线，其余章节继续作为后续阅读索引。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>章节</th><th>主题</th><th>与提高班的关系</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/1-parser-combinators/" target="_blank" rel="noopener">Chapter 1</a></td><td>Parser Combinators</td><td>从字符串到语法树；连接 D3 Parser / Elab。</td><td>预留</td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/2-normalization-by-evaluation/" target="_blank" rel="noopener">Chapter 2</a></td><td>Normalization by Evaluation &amp; Bidirectional Typing</td><td>理解类型检查、定义相等和 kernel 边界。</td><td>预留</td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/3-metaprogramming-syntax/" target="_blank" rel="noopener">Chapter 3</a></td><td>Metaprogramming I: Syntax</td><td>对应 notation、macro、syntax tree。</td><td><a href="tutorial-module.html?id=syntax-objects">本地模块</a></td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/4-metaprogramming-elaboration/" target="_blank" rel="noopener">Chapter 4</a></td><td>Metaprogramming II: Elaboration / Expr Backend</td><td>对应 MetaM、transformer、Expr 和 tactic 上下文。</td><td><a href="tutorial-module.html?id=elaboration">本地模块</a></td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/5-embedded-domain-specific-language/" target="_blank" rel="noopener">Chapter 5</a></td><td>Embedded Domain-Specific Language</td><td>把解析器和 Lean 内部语法接起来。</td><td>预留</td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/6-progress-and-preservation/" target="_blank" rel="noopener">Chapter 6</a></td><td>Progress and Preservation</td><td>把“证明是程序”推进到对象语言的类型安全。</td><td>预留</td></tr>
+              <tr><td><a href="https://initial-algebra.net/zju-26-07/7-from-evaluator-to-machine/" target="_blank" rel="noopener">Chapter 7</a></td><td>From Evaluator to Abstract Machine</td><td>连接 evaluator、continuation 与编译器后端。</td><td>预留</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Reading Pack</p>
+            <h2>下一步只开这几页</h2>
+          </div>
+          <p>Chapter 0 仍保留逐节精读；Syntax、Expr、Elaboration、MetaM 与 tactic 已进入统一教程，其余外部章节继续用于查术语和后续扩展。</p>
+        </div>
+        <div class="grid three">
+          <article class="resource"><h3>Chapter 0 · 中文精读</h3><p>9 个核心单元，含中文译读、定制注解、自测和逐节笔记。</p><div class="resource-links"><a href="chapter0-reader.html">进入精读</a><a href="lean-lab.html">打开代码实验室</a></div></article>
+          <article class="resource"><h3>Lean Language Reference</h3><p>Chapter 0 之后查 syntax、macro、elaboration 和 tactic 的精确定义。</p><div class="resource-links"><a href="https://lean-lang.org/doc/reference/latest/" target="_blank" rel="noopener">打开 Reference</a></div></article>
+          <article class="resource"><h3>Mathematics in Lean</h3><p>补 mathlib 风格、API 搜索和证明工作流；与基础班 D3/D4 相互参照。</p><div class="resource-links"><a href="https://leanprover-community.github.io/mathematics_in_lean/" target="_blank" rel="noopener">打开 MIL</a></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>5 小时提高班预习 · Chapter 0 主线</span>
+      <span><a href="resources.html">查看资源索引</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

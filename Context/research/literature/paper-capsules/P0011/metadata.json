@@ -1,0 +1,53 @@
+{
+  "paper_id": "P0011",
+  "queue_title": "Surface Sensitivity in Lean 4 Autoformalization",
+  "title": "Characterizing Paraphrase-Induced Failures in Lean 4 Autoformalization",
+  "authors": ["William Feng", "Ethan Lou", "Aryan Sharma"],
+  "arxiv_id": "2604.23135",
+  "arxiv_version": "v2",
+  "first_version_date": "2026-04-25",
+  "latest_version_date": "2026-05-17",
+  "publication_status": "preprint",
+  "venue": "arXiv preprint",
+  "primary_url": "https://arxiv.org/abs/2604.23135",
+  "pdf_url": "https://arxiv.org/pdf/2604.23135",
+  "pdf_sha256": "65521b7511d8c9daff6500ccf28ae4c62a81c99b7f510a98d0dfdd4a6eef6a44",
+  "pdf_pages": 8,
+  "accessed_at": "2026-07-16",
+  "task": "measure autoformalization stability under meaning-preserving natural-language paraphrases",
+  "formalization_granularity": "paired theorem statement generation",
+  "input_representation": "canonical natural-language theorem and deterministic rule-based paraphrase",
+  "output_representation": "Lean 4 signature per baseline/perturbed input and pair equivalence label",
+  "lean_version": "not explicitly pinned in PDF",
+  "mathlib_version": "pinned evaluator version implied but exact commit not reported",
+  "datasets": ["ProofNet# (185 theorems)", "miniF2F (244 problems)"],
+  "split": "no train/dev split; 60 rules, 14 active on ProofNet# and 37 on miniF2F",
+  "contamination_control": "deterministic paraphrase rules and repeated-request determinism; open-weight ProofNet overlap acknowledged",
+  "perturbation_suite": "60 named regex/context-guarded rules in 11 linguistic categories",
+  "models": ["GPT-5.4", "o3", "o1", "o4-mini", "Kimina", "Herald", "DeepSeek-Prover-V2"],
+  "semantic_metrics": ["BEq+ bidirectional proof search", "GTED structural cross-check"],
+  "verifier_feedback": ["Lean compilation/elaboration", "BEq+ proof search", "GTED LSP tree extraction"],
+  "primary_metrics": ["surface consistency", "compile rate", "compile-both rate", "error taxonomy", "GTED median/mean", "bootstrap CIs"],
+  "main_results": {
+    "frontier_surface_consistency_ProofNet_range": [0.191, 0.495],
+    "frontier_surface_consistency_miniF2F_range": [0.445, 0.555],
+    "compile_both_GTed_median_pooled": 1.0,
+    "ProofNet_unknown_identifier_share": [0.344, 0.503],
+    "miniF2F_syntax_share": [0.219, 0.484],
+    "miniF2F_elaboration_share": [0.247, 0.392]
+  },
+  "code_data": {
+    "url": "https://anonymous.4open.science/r/F232/",
+    "accessed_at": "2026-07-16",
+    "verified": false,
+    "access_result": "HTTP 401",
+    "license": "unknown"
+  },
+  "supplement": {
+    "status": "appendices embedded in PDF; anonymous code link inaccessible during audit",
+    "separate_artifact": "unknown"
+  },
+  "reproduction_difficulty": "high",
+  "relevant_projects": ["P01", "P02", "P03", "P07", "P10"],
+  "visual_audit_pages": [1, 2, 3, 4, 6, 7, 8]
+}

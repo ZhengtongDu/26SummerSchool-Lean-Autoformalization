@@ -1,0 +1,570 @@
+Opening WARC file ‘/tmp/ai4math-course-crawl.PNohW5/raw/course-site-2026-07-18.warc.gz’.
+
+--2026-07-18 15:39:18--  https://files-permissions-thomas-island.trycloudflare.com/
+Resolving files-permissions-thomas-island.trycloudflare.com (files-permissions-thomas-island.trycloudflare.com)... 2606:4700::6810:e684, 2606:4700::6810:e784, 104.16.230.132, ...
+Connecting to files-permissions-thomas-island.trycloudflare.com (files-permissions-thomas-island.trycloudflare.com)|2606:4700::6810:e684|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/index.html’
+
+     0K .......... .......... ..                               1.29M=0.02s
+
+2026-07-18 15:39:20 (1.29 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/index.html’ saved [22980]
+
+Loading robots.txt; please ignore errors.
+--2026-07-18 15:39:20--  https://files-permissions-thomas-island.trycloudflare.com/robots.txt
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 404 Not Found
+
+     0K                                                       100% 8.58M=0s
+
+2026-07-18 15:39:21 ERROR 404: Not Found.
+
+--2026-07-18 15:39:21--  https://files-permissions-thomas-island.trycloudflare.com/app/globals.css
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 14851 (15K) [text/javascript]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/app/globals.css’
+
+     0K .......... ....                                       100% 15.0K=1.0s
+
+2026-07-18 15:39:23 (15.0 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/app/globals.css’ saved [14851/14851]
+
+--2026-07-18 15:39:23--  https://files-permissions-thomas-island.trycloudflare.com/favicon.svg
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 712 [image/svg+xml]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/favicon.svg’
+
+     0K                                                       100% 39.9M=0s
+
+2026-07-18 15:39:23 (39.9 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/favicon.svg’ saved [712/712]
+
+--2026-07-18 15:39:23--  https://files-permissions-thomas-island.trycloudflare.com/@id/__x00__virtual:vite-rsc/entry-browser
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 5348 (5.2K) [text/javascript]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/@id/__x00__virtual:vite-rsc/entry-browser’
+
+     0K .....                                                 100% 21.0K=0.2s
+
+2026-07-18 15:39:24 (21.0 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/@id/__x00__virtual:vite-rsc/entry-browser’ saved [5348/5348]
+
+--2026-07-18 15:39:24--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2’
+
+     0K .......                                                 147K=0.05s
+
+2026-07-18 15:39:25 (147 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-ff2310f5.woff2’ saved [7252]
+
+--2026-07-18 15:39:25--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2’
+
+     0K .......... ....                                         125K=0.1s
+
+2026-07-18 15:39:26 (125 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-875ccdd4.woff2’ saved [14900]
+
+--2026-07-18 15:39:26--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2’
+
+     0K .......                                                1.52M=0.005s
+
+2026-07-18 15:39:27 (1.52 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-52306abf.woff2’ saved [7968]
+
+--2026-07-18 15:39:27--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2’
+
+     0K .......... ......                                      35.2K=0.5s
+
+2026-07-18 15:39:28 (35.2 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-001175b1.woff2’ saved [16540]
+
+--2026-07-18 15:39:28--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2’
+
+     0K .......... .......... ........                         47.9K=0.6s
+
+2026-07-18 15:39:29 (47.9 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-8ac0455e797f/geist-98bbbccb.woff2’ saved [29288]
+
+--2026-07-18 15:39:29--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2’
+
+     0K ......                                                 55.0K=0.1s
+
+2026-07-18 15:39:30 (55.0 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-f6b33328.woff2’ saved [6204]
+
+--2026-07-18 15:39:30--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2’
+
+     0K .......... ..                                          38.4K=0.3s
+
+2026-07-18 15:39:31 (38.4 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44e03052.woff2’ saved [12872]
+
+--2026-07-18 15:39:31--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2’
+
+     0K .....                                                  51.2K=0.1s
+
+2026-07-18 15:39:32 (51.2 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-0638449e.woff2’ saved [5892]
+
+--2026-07-18 15:39:32--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2’
+
+     0K .......                                                43.8K=0.2s
+
+2026-07-18 15:39:33 (43.8 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-971fb274.woff2’ saved [7728]
+
+--2026-07-18 15:39:33--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2’
+
+     0K .......... ....                                        51.6K=0.3s
+
+2026-07-18 15:39:34 (51.6 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-44745446.woff2’ saved [14712]
+
+--2026-07-18 15:39:34--  https://files-permissions-thomas-island.trycloudflare.com/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [font/woff2]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2’
+
+     0K .......... .......... ..                               67.8K=0.3s
+
+2026-07-18 15:39:35 (67.8 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/assets/_vinext_fonts/geist-mono-00e989178794/geist-mono-013b2f2f.woff2’ saved [23108]
+
+--2026-07-18 15:39:35--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline.html’
+
+     0K .......... .......... .......... .......... .......... 46.6K
+    50K ...                                                    79.3K=1.1s
+
+2026-07-18 15:39:37 (50.3 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline.html’ saved [55259]
+
+--2026-07-18 15:39:37--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming.html’
+
+     0K .......... .......... .......... .......... .......... 68.9K
+    50K .....                                                   116K=0.7s
+
+2026-07-18 15:39:38 (76.9 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming.html’ saved [57134]
+
+--2026-07-18 15:39:38--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/01-monad-transformers
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/01-monad-transformers.html’
+
+     0K .......... .......... .......... .......... .......... 76.6K
+    50K .......... .......... .......... .......... .......... 81.9K
+   100K .......... .......... .......... .......... ..........  132K
+   150K .......... .......... .......... .......... ......      132K=2.0s
+
+2026-07-18 15:39:42 (98.5 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/01-monad-transformers.html’ saved [201157]
+
+--2026-07-18 15:39:42--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/02-core-objects
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/02-core-objects.html’
+
+     0K .......... .......... .......... .......... ..........  102K
+    50K .......... .......... .......... .......... ..........  161K
+   100K .......... .......... ....                             56.5K=1.2s
+
+2026-07-18 15:39:44 (101 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/02-core-objects.html’ saved [126979]
+
+--2026-07-18 15:39:44--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/03-source-journey
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/03-source-journey.html’
+
+     0K .......... .......... .......... .......... ..........  211K
+    50K .......... ......                                       187K=0.3s
+
+2026-07-18 15:39:45 (204 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/03-source-journey.html’ saved [68430]
+
+--2026-07-18 15:39:45--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/04-local-probes
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/04-local-probes.html’
+
+     0K .......... .......... .......... .......... ..........  194K
+    50K .........                                               191K=0.3s
+
+2026-07-18 15:39:46 (231 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/04-local-probes.html’ saved [60979]
+
+--2026-07-18 15:39:46--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/05-parsing
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/05-parsing.html’
+
+     0K .......... .......... .......... .......... ..........  230K
+    50K .......... .......... .......... .......... ..........  200K
+   100K .......                                                 494K=0.5s
+
+2026-07-18 15:39:48 (222 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/05-parsing.html’ saved [109613]
+
+--2026-07-18 15:39:48--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/06-command-elaboration
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/06-command-elaboration.html’
+
+     0K .......... .......... .......... .......... ..........  259K
+    50K .......... .......... .......... .......... .....       225K=0.4s
+
+2026-07-18 15:39:49 (242 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/06-command-elaboration.html’ saved [98014]
+
+--2026-07-18 15:39:49--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/07-term-elaboration
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/07-term-elaboration.html’
+
+     0K .......... .......... .......... .......... ..........  206K
+    50K .......... .......... .......... .......... ..........  235K
+   100K ....                                                   40.7M=0.5s
+
+2026-07-18 15:39:50 (229 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/07-term-elaboration.html’ saved [106970]
+
+--2026-07-18 15:39:50--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/08-meta-core
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/08-meta-core.html’
+
+     0K .......... .......... .......... .......... ..........  439K
+    50K .......... .......... .......... .......... ..........  274K
+   100K .......... .......... .......... .......... ..........  234K
+   150K .......... .......... .......... .......... .......     231K=0.7s
+
+2026-07-18 15:39:52 (276 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/08-meta-core.html’ saved [201968]
+
+--2026-07-18 15:39:52--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/09-tactic
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/09-tactic.html’
+
+     0K .......... .......... .......... .......... ..........  237K
+    50K .......... .......... .......... ......                 339K=0.3s
+
+2026-07-18 15:39:53 (271 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/09-tactic.html’ saved [88119]
+
+--2026-07-18 15:39:53--  https://files-permissions-thomas-island.trycloudflare.com/lean-elaboration-pipeline/chapters/10-wrapping-up
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/10-wrapping-up.html’
+
+     0K .......... .......... .......... .......... ..........  290K
+    50K .......... .......... .......... .......... ..........  269K
+   100K .......... .....                                        395K=0.4s
+
+2026-07-18 15:39:55 (290 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/10-wrapping-up.html’ saved [118372]
+
+--2026-07-18 15:39:55--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/01-typed-registration
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/01-typed-registration.html’
+
+     0K .......... .......... .......... .......... ...         425K=0.1s
+
+2026-07-18 15:39:55 (425 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/01-typed-registration.html’ saved [44611]
+
+--2026-07-18 15:39:56--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/02-fixed-registration
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/02-fixed-registration.html’
+
+     0K .......... .......... .......... .......... .........   402K=0.1s
+
+2026-07-18 15:39:56 (402 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/02-fixed-registration.html’ saved [50793]
+
+--2026-07-18 15:39:56--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/03-verification-monad
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/03-verification-monad.html’
+
+     0K .......... .......... .......... .......... ........    526K=0.09s
+
+2026-07-18 15:39:57 (526 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/03-verification-monad.html’ saved [49617]
+
+--2026-07-18 15:39:57--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/04-schema-language
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/04-schema-language.html’
+
+     0K .......... .......... .......... .......... ....        430K=0.1s
+
+2026-07-18 15:39:58 (430 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/04-schema-language.html’ saved [45114]
+
+--2026-07-18 15:39:58--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/05-records
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/05-records.html’
+
+     0K .......... .......... .......... .......... ......      333K=0.1s
+
+2026-07-18 15:39:59 (333 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/05-records.html’ saved [47299]
+
+--2026-07-18 15:39:59--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/06-tagged-unions
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/06-tagged-unions.html’
+
+     0K .......... .......... .......... .......... ......      417K=0.1s
+
+2026-07-18 15:40:00 (417 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/06-tagged-unions.html’ saved [47316]
+
+--2026-07-18 15:40:00--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/07-primitive-properties
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/07-primitive-properties.html’
+
+     0K .......... .......... .......... .......... ...         309K=0.1s
+
+2026-07-18 15:40:01 (309 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/07-primitive-properties.html’ saved [44492]
+
+--2026-07-18 15:40:01--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/08-arrays
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/08-arrays.html’
+
+     0K .......... .......... .......... .......... .           443K=0.09s
+
+2026-07-18 15:40:02 (443 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/08-arrays.html’ saved [42192]
+
+--2026-07-18 15:40:02--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/09-meta-schema
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/09-meta-schema.html’
+
+     0K .......... .......... .......... .......... ...         919K=0.05s
+
+2026-07-18 15:40:03 (919 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/09-meta-schema.html’ saved [44510]
+
+--2026-07-18 15:40:03--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/10-nested-types
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/10-nested-types.html’
+
+     0K .......... .......... .......... .......... ....        440K=0.1s
+
+2026-07-18 15:40:04 (440 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/10-nested-types.html’ saved [45774]
+
+--2026-07-18 15:40:04--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/01-typed-registration/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 2025 (2.0K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/01-typed-registration/source’
+
+     0K .                                                     100%  215M=0s
+
+2026-07-18 15:40:04 (215 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/01-typed-registration/source’ saved [2025/2025]
+
+--2026-07-18 15:40:05--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/02-fixed-registration/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 6743 (6.6K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/02-fixed-registration/source’
+
+     0K ......                                                100% 3.42M=0.002s
+
+2026-07-18 15:40:05 (3.42 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/02-fixed-registration/source’ saved [6743/6743]
+
+--2026-07-18 15:40:05--  https://files-permissions-thomas-island.trycloudflare.com/cdn-cgi/l/email-protection
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 404 Not Found
+
+     0K ....                                                   1.47G=0s
+
+2026-07-18 15:40:06 ERROR 404: Not Found.
+
+--2026-07-18 15:40:06--  https://files-permissions-thomas-island.trycloudflare.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 1239 (1.2K) [application/javascript]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js’
+
+     0K .                                                     100% 24.2K=0s
+
+2026-07-18 15:40:06 (24.2 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js’ saved [1239/1239]
+
+--2026-07-18 15:40:06--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/03-verification-monad/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 6995 (6.8K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/03-verification-monad/source’
+
+     0K ......                                                100% 3.06M=0.002s
+
+2026-07-18 15:40:07 (3.06 MB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/03-verification-monad/source’ saved [6995/6995]
+
+--2026-07-18 15:40:07--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/04-schema-language/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 971 [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/04-schema-language/source’
+
+     0K                                                       100%  511K=0.002s
+
+2026-07-18 15:40:07 (511 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/04-schema-language/source’ saved [971/971]
+
+--2026-07-18 15:40:07--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/05-records/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 4335 (4.2K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/05-records/source’
+
+     0K ....                                                  100%  406K=0.01s
+
+2026-07-18 15:40:08 (406 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/05-records/source’ saved [4335/4335]
+
+--2026-07-18 15:40:08--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/06-tagged-unions/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 5668 (5.5K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/06-tagged-unions/source’
+
+     0K .....                                                 100%  333K=0.02s
+
+2026-07-18 15:40:09 (333 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/06-tagged-unions/source’ saved [5668/5668]
+
+--2026-07-18 15:40:09--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/07-primitive-properties/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 6492 (6.3K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/07-primitive-properties/source’
+
+     0K ......                                                100%  303K=0.02s
+
+2026-07-18 15:40:10 (303 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/07-primitive-properties/source’ saved [6492/6492]
+
+--2026-07-18 15:40:10--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/08-arrays/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 6774 (6.6K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/08-arrays/source’
+
+     0K ......                                                100% 79.3K=0.08s
+
+2026-07-18 15:40:10 (79.3 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/08-arrays/source’ saved [6774/6774]
+
+--2026-07-18 15:40:10--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/09-meta-schema/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 8288 (8.1K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/09-meta-schema/source’
+
+     0K ........                                              100%  305K=0.03s
+
+2026-07-18 15:40:11 (305 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/09-meta-schema/source’ saved [8288/8288]
+
+--2026-07-18 15:40:11--  https://files-permissions-thomas-island.trycloudflare.com/specification-oriented-programming/chapters/10-nested-types/source
+Reusing existing connection to [files-permissions-thomas-island.trycloudflare.com]:443.
+HTTP request sent, awaiting response... 200 OK
+Length: 11488 (11K) [text/plain]
+Saving to: ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/10-nested-types/source’
+
+     0K .......... .                                          100%  302K=0.04s
+
+2026-07-18 15:40:12 (302 KB/s) - ‘/tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/10-nested-types/source’ saved [11488/11488]
+
+FINISHED --2026-07-18 15:40:12--
+Total wall clock time: 54s
+Downloaded: 48 files, 1.9M in 13s (146 KB/s)
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/05-parsing.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/07-primitive-properties.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/01-monad-transformers.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline.html... 49.
+49-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/10-nested-types.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/02-fixed-registration.html... 43.
+42-1
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/02-core-objects.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/10-wrapping-up.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming.html... 49.
+49-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/06-tagged-unions.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/04-schema-language.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/08-arrays.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/09-meta-schema.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/03-verification-monad.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/07-term-elaboration.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/05-records.html... 44.
+42-2
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/06-command-elaboration.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/08-meta-core.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/04-local-probes.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/03-source-journey.html... 40.
+40-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/index.html... 29.
+29-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/specification-oriented-programming/chapters/01-typed-registration.html... 41.
+41-0
+Converting links in /tmp/ai4math-course-crawl.PNohW5/site/lean-elaboration-pipeline/chapters/09-tactic.html... 40.
+40-0
+Converted links in 23 files in 0.02 seconds.

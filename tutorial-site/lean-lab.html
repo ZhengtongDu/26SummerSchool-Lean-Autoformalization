@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean 本地代码实验室 · AI4Math 学习站</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="lab-page" data-no-timer>
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">总览</a></li>
+          <li><a href="tutorial.html">完整教程</a></li>
+          <li><a href="basic-10h.html">10 小时基础班</a></li>
+          <li><a href="advanced-5h.html">提高班速览</a></li>
+          <li><a href="chapter0-reader.html">Chapter 0 精读</a></li>
+          <li><a class="active" href="lean-lab.html">Lean 实验室</a></li>
+          <li><a href="resources.html">资源索引</a></li>
+          <li><a href="study-log.html">学习日志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="lab-main" data-lean-lab>
+    <header class="lab-toolbar">
+      <div class="lab-title">
+        <p class="eyebrow">Local Lean 4</p>
+        <h1>代码实验室</h1>
+      </div>
+      <label class="lab-example-field">
+        <span>示例</span>
+        <select data-lab-example aria-label="选择 Lean 教程示例"></select>
+      </label>
+      <div class="lab-compiler-state" data-compiler-state>
+        <span class="compiler-dot" aria-hidden="true"></span>
+        <span data-compiler-label>正在连接 Lean</span>
+      </div>
+      <div class="lab-commands">
+        <button type="button" class="lab-button secondary" data-lab-reset>恢复示例</button>
+        <button type="button" class="lab-button" data-lab-check>检查</button>
+        <button type="button" class="lab-button primary" data-lab-run>运行</button>
+      </div>
+    </header>
+
+    <section class="lab-workbench">
+      <div class="lab-editor-pane">
+        <div class="pane-heading">
+          <div>
+            <span class="pane-kicker">Main.lean</span>
+            <strong data-editor-state>示例源码</strong>
+          </div>
+          <a data-module-link href="lean-playground/Chapter0/NumberGuessing.lean">查看本地模块</a>
+        </div>
+        <div class="lean-editor-shell">
+          <pre class="editor-lines" data-editor-lines aria-hidden="true">1</pre>
+          <textarea data-lean-editor aria-label="Lean 源代码" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="editor-statusbar">
+          <span data-cursor-position>Ln 1, Col 1</span>
+          <span>Lean 4 · UTF-8</span>
+          <span data-source-size>0 chars</span>
+        </div>
+      </div>
+
+      <div class="lab-side-pane">
+        <section class="lab-stdin">
+          <div class="pane-heading compact">
+            <div><span class="pane-kicker">stdin</span><strong>程序输入</strong></div>
+            <span>每行一次输入</span>
+          </div>
+          <textarea data-lab-stdin rows="5" aria-label="程序标准输入" spellcheck="false"></textarea>
+        </section>
+
+        <section class="lab-output">
+          <div class="pane-heading compact">
+            <div><span class="pane-kicker">Lean output</span><strong data-output-title>等待编译</strong></div>
+            <div class="output-meta"><span data-output-duration>-- ms</span><button type="button" data-jump-error hidden>跳到首个错误</button></div>
+          </div>
+          <pre data-lab-output>选择示例后可以直接检查；带 main 的示例可以运行。输出来自本机 Lean 编译器。</pre>
+        </section>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <span>源码：<a href="lean-playground/Chapter0.lean">lean-playground/Chapter0.lean</a></span>
+      <span>编译接口仅接受本机连接，单次运行最长 12 秒。</span>
+    </footer>
+  </main>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/lean-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+name = "chapter0_playground"
+version = "0.1.0"
+defaultTargets = ["Chapter0"]
+
+[[lean_lib]]
+name = "Chapter0"

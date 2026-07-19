@@ -1,0 +1,446 @@
+{
+  "generated_at": "2026-07-16T01:20:00Z",
+  "pdf_path": "/private/var/folders/0h/yhprl7xj6jj2gp_287l4tp5w0000gn/T/read-paper-p0014-lean-refactor/paper.pdf",
+  "output_dir": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor",
+  "page_count": 33,
+  "figures": [
+    {
+      "index": 1,
+      "label": "Figure 1",
+      "number": "1",
+      "page": 2,
+      "caption": "Figure 1: Our Lean Refactor can be controlled to refac-tor Lean proofs for multiple objectives: proof length,compilation time cost, and compatibility across Leanversions.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        298.0,
+        37.8,
+        514.775,
+        162.008
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-1-p002.png",
+      "relative_path": "figures/figure-1-p002.png",
+      "markdown_path": "figures/figure-1-p002.png",
+      "markdown": "![Figure 1: Our Lean Refactor can be controlled to refac-tor Lean proofs for multiple objectives: proof length,compilat...](figures/figure-1-p002.png)\n\n*Figure 1: Our Lean Refactor can be controlled to refac-tor Lean proofs for multiple objectives: proof length,compilation time cost, and compatibility across Leanversions.*"
+    },
+    {
+      "index": 2,
+      "label": "Figure 2",
+      "number": "2",
+      "page": 2,
+      "caption": "Figure 2: Weak correlation between prooflength and compilation time. Token lengthfails to predict compilation cost because ofshort, heavy tactics, a factor often overlookedin previous Lean refactoring research.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        99.641,
+        13.417,
+        551.365,
+        631.051
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-2-p002.png",
+      "relative_path": "figures/figure-2-p002.png",
+      "markdown_path": "figures/figure-2-p002.png",
+      "markdown": "![Figure 2: Weak correlation between prooflength and compilation time. Token lengthfails to predict compilation cost be...](figures/figure-2-p002.png)\n\n*Figure 2: Weak correlation between prooflength and compilation time. Token lengthfails to predict compilation cost because ofshort, heavy tactics, a factor often overlookedin previous Lean refactoring research.*"
+    },
+    {
+      "index": 3,
+      "label": "Figure 3",
+      "number": "3",
+      "page": 3,
+      "caption": "Figure 3: Knowledge cutoff lag in LLMs: Most LLMsmisalign with Lean/Mathlib versions due to static knowl-edge cutoff.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        298.0,
+        47.761,
+        512.003,
+        166.671
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-3-p003.png",
+      "relative_path": "figures/figure-3-p003.png",
+      "markdown_path": "figures/figure-3-p003.png",
+      "markdown": "![Figure 3: Knowledge cutoff lag in LLMs: Most LLMsmisalign with Lean/Mathlib versions due to static knowl-edge cutoff.](figures/figure-3-p003.png)\n\n*Figure 3: Knowledge cutoff lag in LLMs: Most LLMsmisalign with Lean/Mathlib versions due to static knowl-edge cutoff.*"
+    },
+    {
+      "index": 4,
+      "label": "Figure 4",
+      "number": "4",
+      "page": 4,
+      "caption": "Figure 4: Overview of Lean Refactor framework. 1. We first summarize raw long-short proof pairs sourcedfrom diverse Lean code sources into well-structured reusable strategies, and more importantly, we annotate eachstrategy with code refactoring metadata, including compilation time cost and version compatibility (Section 3.1).2. We then train a strategy retrieval model that maps Lean code (that can be potentially optimized) to one or morerefactoring strategies, with multi-objective re-rank and filtering (Section 3.2). 3. Finally, we design an agentworkflow that intelligently plans refactoring, generates shortened proofs, and debugs (Section 3.3). Componentsin our agent workflow (planner, refactor, debugger) are frontier LLMs.• Version compatibility. For all non-Mathlib pairs (Mathlib is locked to its toolchain), we recompileeach shortened proof under three additional Lean toolchains beyond the original v4.24.0: v4.14.0,v4.16.0, and v4.22.0. A strategy’s compatibility set is the intersection of toolchains under whichall of its shortened proofs continue to compile, certifying that the transformation is robust acrossthe interval rather than merely syntactically plausible in a single snapshot. This metadata is whatmakes the bank version-aware at inference time (Section 3.2) and is the primary lever by which wemitigate the misalignment between the LLM’s training cutoff and Lean/Mathlib release cycles.",
+      "placement_hint": "method",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.81,
+        63.84,
+        517.65,
+        245.598
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-4-p004.png",
+      "relative_path": "figures/figure-4-p004.png",
+      "markdown_path": "figures/figure-4-p004.png",
+      "markdown": "![Figure 4: Overview of Lean Refactor framework. 1. We first summarize raw long-short proof pairs sourcedfrom diverse L...](figures/figure-4-p004.png)\n\n*Figure 4: Overview of Lean Refactor framework. 1. We first summarize raw long-short proof pairs sourcedfrom diverse Lean code sources into well-structured reusable strategies, and more importantly, we annotate eachstrategy with code refactoring metadata, including compilation time cost and version compatibility (Section 3.1).2. We then train a strategy retrieval model that maps Lean code (that can be potentially optimized) to one or morerefactoring strategies, with multi-objective re-rank and filtering (Section 3.2). 3. Finally, we design an agentworkflow that intelligently plans refactoring, generates shortened proofs, and debugs (Section 3.3). Componentsin our agent workflow (planner, refactor, debugger) are frontier LLMs.• Version compatibility. For all non-Mathlib pairs (Mathlib is locked to its toolchain), we recompileeach shortened proof under three additional Lean toolchains beyond the original v4.24.0: v4.14.0,v4.16.0, and v4.22.0. A strategy’s compatibility set is the intersection of toolchains under whichall of its shortened proofs continue to compile, certifying that the transformation is robust acrossthe interval rather than merely syntactically plausible in a single snapshot. This metadata is whatmakes the bank version-aware at inference time (Section 3.2) and is the primary lever by which wemitigate the misalignment between the LLM’s training cutoff and Lean/Mathlib release cycles.*"
+    },
+    {
+      "index": 5,
+      "label": "Figure 5",
+      "number": "5",
+      "page": 5,
+      "caption": "Figure 5: Multi-objective Lean proof refactoring. A single strategy bank adapts to diverse user objectives atinference without retraining. Top: for shortest proofs, top-K strategies by cosine similarity are used directly.Middle: to balance faster compilation, candidates are reranked by annotated compile-cost reduction. Bottom: fora target toolchain (e.g., v4.16.0), incompatible strategies are filtered out. The agent outputs (right) reflect thesedistinct trade-offs. Metadata-driven objectives are fully composable and easily extensible to new criteria.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        0.0,
+        0.0,
+        612.0,
+        226.043
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-5-p005.png",
+      "relative_path": "figures/figure-5-p005.png",
+      "markdown_path": "figures/figure-5-p005.png",
+      "markdown": "![Figure 5: Multi-objective Lean proof refactoring. A single strategy bank adapts to diverse user objectives atinferenc...](figures/figure-5-p005.png)\n\n*Figure 5: Multi-objective Lean proof refactoring. A single strategy bank adapts to diverse user objectives atinference without retraining. Top: for shortest proofs, top-K strategies by cosine similarity are used directly.Middle: to balance faster compilation, candidates are reranked by annotated compile-cost reduction. Bottom: fora target toolchain (e.g., v4.16.0), incompatible strategies are filtered out. The agent outputs (right) reflect thesedistinct trade-offs. Metadata-driven objectives are fully composable and easily extensible to new criteria.*"
+    },
+    {
+      "index": 6,
+      "label": "Figure 6",
+      "number": "6",
+      "page": 22,
+      "caption": "Figure 6: Distribution of original proof lengths across three competition style evaluation sets (miniF2F,PutnamBench, Putnam 2025).",
+      "placement_hint": "experiments",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.0,
+        317.023,
+        511.995,
+        563.054
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-6-p022.png",
+      "relative_path": "figures/figure-6-p022.png",
+      "markdown_path": "figures/figure-6-p022.png",
+      "markdown": "![Figure 6: Distribution of original proof lengths across three competition style evaluation sets (miniF2F,PutnamBench,...](figures/figure-6-p022.png)\n\n*Figure 6: Distribution of original proof lengths across three competition style evaluation sets (miniF2F,PutnamBench, Putnam 2025).*"
+    },
+    {
+      "index": 7,
+      "label": "Figure 7",
+      "number": "7",
+      "page": 22,
+      "caption": "Figure 7: Distribution of original proof lengths across four research-level evaluation sets (Analysis, FLT, PFR,PhysLean).",
+      "placement_hint": "experiments",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.0,
+        63.998,
+        511.995,
+        561.07
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-7-p022.png",
+      "relative_path": "figures/figure-7-p022.png",
+      "markdown_path": "figures/figure-7-p022.png",
+      "markdown": "![Figure 7: Distribution of original proof lengths across four research-level evaluation sets (Analysis, FLT, PFR,PhysL...](figures/figure-7-p022.png)\n\n*Figure 7: Distribution of original proof lengths across four research-level evaluation sets (Analysis, FLT, PFR,PhysLean).*"
+    },
+    {
+      "index": 8,
+      "label": "Figure 8",
+      "number": "8",
+      "page": 33,
+      "caption": "Figure 8: Average relative length reduction across research-level datasets over successive API calls. Wecompare the base agent against our proposed Lean Refactor agent, alongside ablation variants (without retrievaland with random sampling). The Lean Refactor agent converges to a higher relative reduction compared to allother variants.",
+      "placement_hint": "experiments",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.0,
+        96.068,
+        511.994,
+        415.042
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-8-p033.png",
+      "relative_path": "figures/figure-8-p033.png",
+      "markdown_path": "figures/figure-8-p033.png",
+      "markdown": "![Figure 8: Average relative length reduction across research-level datasets over successive API calls. Wecompare the b...](figures/figure-8-p033.png)\n\n*Figure 8: Average relative length reduction across research-level datasets over successive API calls. Wecompare the base agent against our proposed Lean Refactor agent, alongside ablation variants (without retrievaland with random sampling). The Lean Refactor agent converges to a higher relative reduction compared to allother variants.*"
+    },
+    {
+      "index": 9,
+      "label": "Figure 9",
+      "number": "9",
+      "page": 33,
+      "caption": "Figure 9: Average relative length reduction across competition-style datasets over successive API calls. Wecompare the base agent against our proposed Lean Refactor agent, alongside ablation variants (without retrievaland with random sampling). The Lean Refactor agent converges to a higher relative reduction compared to allother variants.",
+      "placement_hint": "experiments",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.0,
+        96.068,
+        511.997,
+        590.361
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/figures/figure-9-p033.png",
+      "relative_path": "figures/figure-9-p033.png",
+      "markdown_path": "figures/figure-9-p033.png",
+      "markdown": "![Figure 9: Average relative length reduction across competition-style datasets over successive API calls. Wecompare th...](figures/figure-9-p033.png)\n\n*Figure 9: Average relative length reduction across competition-style datasets over successive API calls. Wecompare the base agent against our proposed Lean Refactor agent, alongside ablation variants (without retrievaland with random sampling). The Lean Refactor agent converges to a higher relative reduction compared to allother variants.*"
+    }
+  ],
+  "embedded_images": [
+    {
+      "page": 2,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img01.png",
+      "relative_path": "embedded/page002-img01.png"
+    },
+    {
+      "page": 2,
+      "image_index": 2,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img02.png",
+      "relative_path": "embedded/page002-img02.png"
+    },
+    {
+      "page": 2,
+      "image_index": 3,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img03.png",
+      "relative_path": "embedded/page002-img03.png"
+    },
+    {
+      "page": 2,
+      "image_index": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img04.png",
+      "relative_path": "embedded/page002-img04.png"
+    },
+    {
+      "page": 2,
+      "image_index": 5,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img05.png",
+      "relative_path": "embedded/page002-img05.png"
+    },
+    {
+      "page": 2,
+      "image_index": 6,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img06.png",
+      "relative_path": "embedded/page002-img06.png"
+    },
+    {
+      "page": 2,
+      "image_index": 7,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page002-img07.png",
+      "relative_path": "embedded/page002-img07.png"
+    },
+    {
+      "page": 3,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page003-img01.png",
+      "relative_path": "embedded/page003-img01.png"
+    },
+    {
+      "page": 4,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page004-img01.png",
+      "relative_path": "embedded/page004-img01.png"
+    },
+    {
+      "page": 4,
+      "image_index": 2,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page004-img02.png",
+      "relative_path": "embedded/page004-img02.png"
+    },
+    {
+      "page": 4,
+      "image_index": 3,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page004-img03.png",
+      "relative_path": "embedded/page004-img03.png"
+    },
+    {
+      "page": 4,
+      "image_index": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page004-img04.png",
+      "relative_path": "embedded/page004-img04.png"
+    },
+    {
+      "page": 5,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img01.png",
+      "relative_path": "embedded/page005-img01.png"
+    },
+    {
+      "page": 5,
+      "image_index": 2,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img02.png",
+      "relative_path": "embedded/page005-img02.png"
+    },
+    {
+      "page": 5,
+      "image_index": 3,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img03.png",
+      "relative_path": "embedded/page005-img03.png"
+    },
+    {
+      "page": 5,
+      "image_index": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img04.png",
+      "relative_path": "embedded/page005-img04.png"
+    },
+    {
+      "page": 5,
+      "image_index": 5,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img05.png",
+      "relative_path": "embedded/page005-img05.png"
+    },
+    {
+      "page": 5,
+      "image_index": 6,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img06.png",
+      "relative_path": "embedded/page005-img06.png"
+    },
+    {
+      "page": 5,
+      "image_index": 7,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img07.png",
+      "relative_path": "embedded/page005-img07.png"
+    },
+    {
+      "page": 5,
+      "image_index": 8,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img08.png",
+      "relative_path": "embedded/page005-img08.png"
+    },
+    {
+      "page": 5,
+      "image_index": 9,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img09.png",
+      "relative_path": "embedded/page005-img09.png"
+    },
+    {
+      "page": 5,
+      "image_index": 10,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img10.png",
+      "relative_path": "embedded/page005-img10.png"
+    },
+    {
+      "page": 5,
+      "image_index": 11,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img11.png",
+      "relative_path": "embedded/page005-img11.png"
+    },
+    {
+      "page": 5,
+      "image_index": 12,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img12.png",
+      "relative_path": "embedded/page005-img12.png"
+    },
+    {
+      "page": 5,
+      "image_index": 13,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img13.png",
+      "relative_path": "embedded/page005-img13.png"
+    },
+    {
+      "page": 5,
+      "image_index": 14,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img14.png",
+      "relative_path": "embedded/page005-img14.png"
+    },
+    {
+      "page": 5,
+      "image_index": 15,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img15.png",
+      "relative_path": "embedded/page005-img15.png"
+    },
+    {
+      "page": 5,
+      "image_index": 16,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img16.png",
+      "relative_path": "embedded/page005-img16.png"
+    },
+    {
+      "page": 5,
+      "image_index": 17,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img17.png",
+      "relative_path": "embedded/page005-img17.png"
+    },
+    {
+      "page": 5,
+      "image_index": 18,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img18.png",
+      "relative_path": "embedded/page005-img18.png"
+    },
+    {
+      "page": 5,
+      "image_index": 19,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img19.png",
+      "relative_path": "embedded/page005-img19.png"
+    },
+    {
+      "page": 5,
+      "image_index": 20,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img20.png",
+      "relative_path": "embedded/page005-img20.png"
+    },
+    {
+      "page": 5,
+      "image_index": 21,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/embedded/page005-img21.png",
+      "relative_path": "embedded/page005-img21.png"
+    }
+  ],
+  "fullpage_renders": [
+    {
+      "page": 2,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p002.png",
+      "relative_path": "fullpages/fullpage-p002.png"
+    },
+    {
+      "page": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p004.png",
+      "relative_path": "fullpages/fullpage-p004.png"
+    },
+    {
+      "page": 6,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p006.png",
+      "relative_path": "fullpages/fullpage-p006.png"
+    },
+    {
+      "page": 7,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p007.png",
+      "relative_path": "fullpages/fullpage-p007.png"
+    },
+    {
+      "page": 8,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p008.png",
+      "relative_path": "fullpages/fullpage-p008.png"
+    },
+    {
+      "page": 9,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p009.png",
+      "relative_path": "fullpages/fullpage-p009.png"
+    },
+    {
+      "page": 20,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p020.png",
+      "relative_path": "fullpages/fullpage-p020.png"
+    },
+    {
+      "page": 21,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p021.png",
+      "relative_path": "fullpages/fullpage-p021.png"
+    },
+    {
+      "page": 22,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p022.png",
+      "relative_path": "fullpages/fullpage-p022.png"
+    },
+    {
+      "page": 24,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/fullpages/fullpage-p024.png",
+      "relative_path": "fullpages/fullpage-p024.png"
+    }
+  ],
+  "markdown_snippets": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0014-lean-refactor/markdown_snippets.md",
+  "notes": [
+    "figures 是按 Figure/Fig. caption 裁剪的论文图，优先用于 Markdown 插图。",
+    "embedded_images 是 PDF 内部位图，常包含碎片或低语义小图，必要时再人工筛选。",
+    "confidence=low 时应打开图片或整页渲染复核；复杂表格建议用 --pages 渲染整页。"
+  ]
+}

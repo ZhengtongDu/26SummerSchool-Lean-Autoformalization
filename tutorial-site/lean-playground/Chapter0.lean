@@ -1,0 +1,8 @@
+import Chapter0.NumberGuessing
+import Chapter0.MonadsAndDo
+import Chapter0.ListsAndFold
+import Chapter0.Comprehension
+import Chapter0.LawfulMonad
+import Chapter0.ProofsAndVec
+import Chapter0.StateAndIdentity
+import Chapter0.TutorialModules

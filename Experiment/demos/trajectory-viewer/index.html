@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P00 Trajectory Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>P00 Trajectory Viewer</h1>
+      <p>NO REAL MODEL CALLS · NO EMPIRICAL CLAIMS</p>
+    </div>
+    <div class="status" id="run-status">loading</div>
+  </header>
+  <main class="workspace">
+    <aside class="task-pane">
+      <label for="condition">Condition</label>
+      <select id="condition">
+        <option value="compiler_feedback">compiler_feedback</option>
+        <option value="one_shot">one_shot</option>
+      </select>
+      <nav id="task-list" aria-label="Tasks"></nav>
+    </aside>
+    <section class="timeline-pane">
+      <div class="pane-heading">
+        <h2 id="task-title">Task</h2>
+        <span id="task-result"></span>
+      </div>
+      <ol id="timeline"></ol>
+    </section>
+    <section class="detail-pane">
+      <div class="pane-heading"><h2>Event</h2><span id="event-kind">-</span></div>
+      <pre id="event-detail"></pre>
+    </section>
+  </main>
+  <script src="trajectory-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

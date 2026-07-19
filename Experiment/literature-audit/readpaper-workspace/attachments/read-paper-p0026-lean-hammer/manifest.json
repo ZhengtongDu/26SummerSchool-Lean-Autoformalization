@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-07-16T01:19:56Z",
+  "pdf_path": "/private/var/folders/0h/yhprl7xj6jj2gp_287l4tp5w0000gn/T/read-paper-p0026-lean-hammer/paper.pdf",
+  "output_dir": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer",
+  "page_count": 20,
+  "figures": [
+    {
+      "index": 1,
+      "label": "Figure 1",
+      "number": "1",
+      "page": 3,
+      "caption": "Figure 1 gives an overview of the LEANHAMMER pipeline. In addition to LEANPREMISE itself,LEANHAMMER is built upon Aesop, Lean-auto, and Duper. Aesop is a highly extensible proofsearch tool that can be augmented with new proof search rules and procedures. Lean-auto is atranslation tool that does not search for proofs itself, but instead translates dependently typed Leangoals into higher-order logic problems which can be solved by external automatic theorem proverssuch as Zipperposition. Finally, Duper is a less powerful but proof-producing proof search toolwhich implements many of the techniques found in automatic theorem provers, and is therefore wellsuited to rediscovering and verifying proofs found by external automatic theorem provers.",
+      "placement_hint": "method",
+      "confidence": "low",
+      "crop_reason": "no-visual-objects",
+      "bbox": [
+        4.0,
+        279.058,
+        608.0,
+        615.698
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/figures/figure-1-p003.png",
+      "relative_path": "figures/figure-1-p003.png",
+      "markdown_path": "figures/figure-1-p003.png",
+      "markdown": "![Figure 1 gives an overview of the LEANHAMMER pipeline. In addition to LEANPREMISE itself,LEANHAMMER is built upon Aes...](figures/figure-1-p003.png)\n\n*Figure 1 gives an overview of the LEANHAMMER pipeline. In addition to LEANPREMISE itself,LEANHAMMER is built upon Aesop, Lean-auto, and Duper. Aesop is a highly extensible proofsearch tool that can be augmented with new proof search rules and procedures. Lean-auto is atranslation tool that does not search for proofs itself, but instead translates dependently typed Leangoals into higher-order logic problems which can be solved by external automatic theorem proverssuch as Zipperposition. Finally, Duper is a less powerful but proof-producing proof search toolwhich implements many of the techniques found in automatic theorem provers, and is therefore wellsuited to rediscovering and verifying proofs found by external automatic theorem provers.*"
+    },
+    {
+      "index": 2,
+      "label": "Figure 1",
+      "number": "1",
+      "page": 4,
+      "caption": "Figure 1: Overview of the LEANHAMMER pipeline. Phases that can neither fail nor produce aterminal proof are green, phases that can fail but cannot produce a terminal proof are yellow, andphases that can produce a terminal proof are blue. Black solid arrows indicate control flow, whilered dashed arrows indicate the transfer of information between phases.",
+      "placement_hint": "method",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        119.801,
+        73.861,
+        492.198,
+        171.074
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/figures/figure-1-p004.png",
+      "relative_path": "figures/figure-1-p004.png",
+      "markdown_path": "figures/figure-1-p004.png",
+      "markdown": "![Figure 1: Overview of the LEANHAMMER pipeline. Phases that can neither fail nor produce aterminal proof are green, ph...](figures/figure-1-p004.png)\n\n*Figure 1: Overview of the LEANHAMMER pipeline. Phases that can neither fail nor produce aterminal proof are green, phases that can fail but cannot produce a terminal proof are yellow, andphases that can produce a terminal proof are blue. Black solid arrows indicate control flow, whilered dashed arrows indicate the transfer of information between phases.*"
+    },
+    {
+      "index": 3,
+      "label": "Figure 2",
+      "number": "2",
+      "page": 18,
+      "caption": "Figure 2: Analysis of proof rate and execution speed in different settings.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        100.0,
+        435.155,
+        512.008,
+        611.689
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/figures/figure-2-p018.png",
+      "relative_path": "figures/figure-2-p018.png",
+      "markdown_path": "figures/figure-2-p018.png",
+      "markdown": "![Figure 2: Analysis of proof rate and execution speed in different settings.](figures/figure-2-p018.png)\n\n*Figure 2: Analysis of proof rate and execution speed in different settings.*"
+    },
+    {
+      "index": 4,
+      "label": "Figure 3",
+      "number": "3",
+      "page": 19,
+      "caption": "Figure 3: Proof rate on Mathlib-valid by number of retrieved premises under full setting.",
+      "placement_hint": "near-related-section",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        137.622,
+        428.99,
+        474.386,
+        705.158
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/figures/figure-3-p019.png",
+      "relative_path": "figures/figure-3-p019.png",
+      "markdown_path": "figures/figure-3-p019.png",
+      "markdown": "![Figure 3: Proof rate on Mathlib-valid by number of retrieved premises under full setting.](figures/figure-3-p019.png)\n\n*Figure 3: Proof rate on Mathlib-valid by number of retrieved premises under full setting.*"
+    },
+    {
+      "index": 5,
+      "label": "Figure 4",
+      "number": "4",
+      "page": 19,
+      "caption": "Figure 4: Analysis of theorem statistics by difficulty, on Mathlib-test with the full setting, depend-ing on if the theorem was proven.",
+      "placement_hint": "background",
+      "confidence": "high",
+      "crop_reason": "visual-objects",
+      "bbox": [
+        137.622,
+        428.99,
+        474.386,
+        705.158
+      ],
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/figures/figure-4-p019.png",
+      "relative_path": "figures/figure-4-p019.png",
+      "markdown_path": "figures/figure-4-p019.png",
+      "markdown": "![Figure 4: Analysis of theorem statistics by difficulty, on Mathlib-test with the full setting, depend-ing on if the t...](figures/figure-4-p019.png)\n\n*Figure 4: Analysis of theorem statistics by difficulty, on Mathlib-test with the full setting, depend-ing on if the theorem was proven.*"
+    }
+  ],
+  "embedded_images": [
+    {
+      "page": 4,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/embedded/page004-img01.png",
+      "relative_path": "embedded/page004-img01.png"
+    },
+    {
+      "page": 19,
+      "image_index": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/embedded/page019-img01.png",
+      "relative_path": "embedded/page019-img01.png"
+    }
+  ],
+  "fullpage_renders": [
+    {
+      "page": 1,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p001.png",
+      "relative_path": "fullpages/fullpage-p001.png"
+    },
+    {
+      "page": 3,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p003.png",
+      "relative_path": "fullpages/fullpage-p003.png"
+    },
+    {
+      "page": 4,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p004.png",
+      "relative_path": "fullpages/fullpage-p004.png"
+    },
+    {
+      "page": 7,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p007.png",
+      "relative_path": "fullpages/fullpage-p007.png"
+    },
+    {
+      "page": 8,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p008.png",
+      "relative_path": "fullpages/fullpage-p008.png"
+    },
+    {
+      "page": 9,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p009.png",
+      "relative_path": "fullpages/fullpage-p009.png"
+    },
+    {
+      "page": 19,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p019.png",
+      "relative_path": "fullpages/fullpage-p019.png"
+    },
+    {
+      "page": 20,
+      "path": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/fullpages/fullpage-p020.png",
+      "relative_path": "fullpages/fullpage-p020.png"
+    }
+  ],
+  "markdown_snippets": "/Users/duzhengtong/Documents/mini-sync/Obsidian-Vault/AI4Math-Summer-School/Experiment/literature-audit/readpaper-workspace/attachments/read-paper-p0026-lean-hammer/markdown_snippets.md",
+  "notes": [
+    "figures 是按 Figure/Fig. caption 裁剪的论文图，优先用于 Markdown 插图。",
+    "embedded_images 是 PDF 内部位图，常包含碎片或低语义小图，必要时再人工筛选。",
+    "confidence=low 时应打开图片或整页渲染复核；复杂表格建议用 --pages 渲染整页。"
+  ]
+}

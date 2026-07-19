@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4Math ZJU 2026 · 本地学习站</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav">
+      <a class="brand" href="index.html"><span class="brand-mark">λ</span><span>AI4Math 学习站</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a class="active" href="index.html">总览</a></li>
+          <li><a href="tutorial.html">完整教程</a></li>
+          <li><a href="basic-10h.html">10 小时基础班</a></li>
+          <li><a href="advanced-5h.html">提高班速览</a></li>
+          <li><a href="chapter0-reader.html">Chapter 0 精读</a></li>
+          <li><a href="lean-lab.html">Lean 实验室</a></li>
+          <li><a href="resources.html">资源索引</a></li>
+          <li><a href="study-log.html">学习日志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">2026 / 07 / 15 更新 · 暑校进行中</p>
+          <h1>先把 Lean4 读懂，再去听提高班。</h1>
+          <p class="lead">这套本地教程按你的背景来排：你已经懂类型论和函数式编程，也熟悉 formal/informal retrieval 的研究问题；真正需要补的是 Lean4 的语法手感、目标状态、常用关键字、mathlib 检索和 AI 草稿修复。</p>
+        </div>
+        <div class="hero-panel proof-window" aria-label="Lean proof workflow">
+          <div class="window-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="window-title">Lean / Infoview</span>
+          </div>
+          <div class="proof-body">
+            <div class="proof-col">
+<pre><code>import Mathlib
+
+example (P Q : Prop)
+    (h : P → Q) (hp : P) : Q := by
+  apply h
+  exact hp</code></pre>
+            </div>
+            <div class="proof-col">
+              <div class="goal-line"><strong>goal</strong> Q</div>
+              <div class="type-line"><strong>h</strong> : P → Q</div>
+              <div class="type-line"><strong>hp</strong> : P</div>
+              <div class="goal-line"><strong>after apply h</strong> P</div>
+              <div class="goal-line"><strong>after exact hp</strong> no goals</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stat-row">
+          <div class="stat"><span class="num">10h</span><span class="label">基础班：D1-D6 讲义与本地镜像</span></div>
+          <div class="stat"><span class="num">5h</span><span class="label">提高班：Chapter 0 当前主线</span></div>
+          <div class="stat"><span class="num">Ch0</span><span class="label">Initial Algebra 维护较完整的专题讲义</span></div>
+          <div class="stat"><span class="num">15</span><span class="label">可独立进入的统一能力模块</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Official Site Digest</p>
+            <h2>官网内容整理</h2>
+          </div>
+          <p>官网入口分成暑期学校和数学智能研讨会。基础班 D1-D6、提高班 Chapter 0 与元编程讲义现在统一进入模块化教程；原来的按日程页面仍保留作材料索引。</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>暑期学校 · Lean 形式化数学</h3>
+            <p>时间：2026 / 7 / 15 - 7 / 21。地点：浙江大学紫金港校区东 1B 教学楼 210 / 211 / 212 教室。</p>
+            <ul class="tag-list">
+              <li>入门班：类型论与 Lean4 入门</li>
+              <li>提高班：Lean4 的元编程</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>AI4MATH Workshop</h3>
+            <p>时间：2026 / 7 / 22 - 7 / 24。地点：浙大紫金港启真酒店。最后一天上午有 AI tools for mathematicians practical tutorial，包含 Lean4 形式化相关工具。</p>
+            <ul class="tag-list">
+              <li>大模型与 Agent 工作流</li>
+              <li>Lean 4 形式化工具</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Learning Route</p>
+            <h2>建议你按这条线走</h2>
+          </div>
+          <p>不要把 Lean 当成“又一门语法要背”。它更像一个会暴露类型、目标和缺失假设的实验环境。你熟悉 embedding 和 formal grounding，可以把每个 Lean 片段都看成一条可检查的 semantic view。</p>
+        </div>
+        <div class="path">
+          <div class="step"><span class="time">0-2h</span><p>用 `#check`、`#eval`、Infoview 和 `example ... := by` 建立基本循环：看类型，看目标，写一步，确认目标变化。</p></div>
+          <div class="step"><span class="time">2-4h</span><p>把命题 `Prop` 当成类型，把证明当成 term。`intro`、`exact`、`apply`、`constructor`、`cases` 不是口令，是构造对象的动作。</p></div>
+          <div class="step"><span class="time">4-7h</span><p>读 `inductive`、`structure`、`class`、`instance`。重点不是背定义，而是预测 pattern matching、recursion、induction 和 instance search 的形状。</p></div>
+          <div class="step"><span class="time">7-10h</span><p>进入 mathlib：`Group`、`Ring`、`Field`、`Module`、`Finset`、`SimpleGraph`、`Tendsto`、`HasDerivAt`。你要学会查 API、补假设、修 AI 的草稿。</p></div>
+          <div class="step"><span class="time">10-15h</span><p>进入完整教程的元编程路线：`Syntax`、`Expr`、command/term elaboration、`MetaM`、`CoreM`、`TacticM` 和错误诊断；也可以直接从任意模块开始。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid three">
+          <article class="resource">
+            <h3>现在开始基础班</h3>
+            <p>10 个 1 小时模块，每个模块都有关键术语、Lean 片段、练习和检查点。</p>
+            <div class="resource-links"><a href="tutorial.html">进入完整教程</a><a href="basic-10h.html">按日程浏览</a><a href="official-materials/basic/D1/D1_lean_intro.pdf">D1 PDF</a></div>
+          </article>
+          <article class="resource">
+            <h3>提前进入提高班</h3>
+            <p>先读 Chapter 0 的函数式编程主线，再把 Chapter 1-7 当作元编程路线预览。</p>
+            <div class="resource-links"><a href="tutorial.html">模块地图</a><a href="chapter0-reader.html">中文精读与笔记</a><a href="lean-lab.html?example=number-guessing">运行配套代码</a></div>
+          </article>
+          <article class="resource">
+            <h3>查官方材料</h3>
+            <p>本地镜像、官网外链、Lean 官方教材和 Workshop 日程放在同一页。</p>
+            <div class="resource-links"><a href="resources.html">打开资源索引</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Local tutorial for AI4Math @ ZJU 2026</span>
+      <span>Built from official course pages and mirrored local materials.</span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "paper_id": "P0030",
+  "title": "Beyond the Library: An Agentic Framework for Autoformalizing Research Mathematics",
+  "authors": "Arshia Soltani Moakhar et al.",
+  "version": "arXiv:2606.31134v2",
+  "date": "2026-07-01",
+  "status": "preprint; metadata_triage_only",
+  "url": "https://arxiv.org/abs/2606.31134",
+  "task": "research mathematics autoformalization",
+  "relevance": ["P08", "P09"],
+  "triage_decision": "hold; upgrade if P08 is revived",
+  "read_status": "metadata_only",
+  "lean_version": "Lean 4 (exact revision not verified)",
+  "mathlib_version": "unknown",
+  "data_status": "PutnamBench and research-paper corpus advertised; release not fully audited",
+  "code_status": "not audited",
+  "notes": "Only relevance is recorded. Auxiliary-lemma and library-growth claims remain unverified."
+}

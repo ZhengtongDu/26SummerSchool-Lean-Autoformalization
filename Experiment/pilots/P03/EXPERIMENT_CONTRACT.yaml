@@ -1,0 +1,122 @@
+contract_version: "1.0"
+pilot_id: P03
+title: "Semantic benchmark contract: type, faithfulness and proofability cells"
+status: deferred_not_started
+owner: research_team
+hypothesis: >-
+  A benchmark that exposes TS/SO/TO/BF cells, judge disagreement and source
+  audits will change conclusions drawn from elaboration-only rankings and will
+  identify whether structured feedback creates semantic turnover.
+research_question: >-
+  Can a small content-addressed benchmark distinguish type success, semantic
+  faithfulness and downstream proofability with reproducible labels and costs?
+dataset:
+  name: "Lean-GAP reviewed subset plus held-out controlled candidate outputs"
+  source_url: https://www.kaggle.com/formalmath/lean-gap
+  exact_source_revision: "Kaggle dataset formalmath/lean-gap version 7; dateModified 2026-05-07"
+  source_manifest: "Formal/manifest.jsonl and checksums from version 7"
+  reviewed_population: 430
+  benchmark_population: 200
+  item_unit: "reviewed statement plus one or more model-generated Lean signatures"
+  license_access: "Kaggle access required; archive checksum recorded"
+  artifact_path: Experiment/pilots/P03/results/semantic_benchmark_v0_1.jsonl
+environment:
+  lean_version: "leanprover/lean4:v4.29.1"
+  mathlib_commit: "5e932f9"
+  compiler_timeout_seconds: 60
+  proofability_probe: "fixed deterministic tactic portfolio; no unrestricted search"
+split:
+  construction: "source-chapter split; no model output or paraphrase descendant crosses calibration/test; pilot items are disjoint from P01"
+  calibration: 40
+  held_out_test: 160
+  expert_audit: 60
+  train: 0
+  split_manifest: Experiment/pilots/P03/results/split.json
+contamination_audit:
+  prompt_visibility: "candidate generator sees statement only; gold signature, reviewer labels and chapter metadata hidden"
+  source_group_control: "chapter/source hash split and candidate-output hash deduplication"
+  external_judges: "no web; judge prompts and model outputs stored; calibration is disjoint"
+  gold_audit: "two Lean experts audit 60 test items; disagreements adjudicated and preserved"
+  audit_artifact: Experiment/pilots/P03/results/contamination_audit.json
+base_model:
+  id: "gpt-4.1-mini-2025-04-14"
+  provider: api
+  endpoint_snapshot: "fixed model ID; save provider request metadata before first call"
+  temperature: 0.0
+  top_p: 1.0
+  seed: 17
+  same_model_across_conditions: true
+conditions:
+  - id: RAW_ONE_SHOT
+    description: "raw statement to Lean signature"
+  - id: COMPILER_RETRY
+    description: "raw signature with up to three elaborator feedback retries"
+  - id: TYPED_SKETCH
+    description: "typed JSON/TSyntax sketch and deterministic translation"
+  - id: STRUCTURED_FEEDBACK
+    description: "diagnostic category/location/correction feedback, no extra model capacity"
+baselines:
+  non_agent:
+    - RAW_ONE_SHOT
+    - "deterministic parser/translator validity checks"
+  agent:
+    - COMPILER_RETRY
+    - STRUCTURED_FEEDBACK
+  strongest_public: "P0036 SAF; P0041 FormalRx structured feedback; P0035 BPF is a discovery comparator, not an executable dependency"
+budgets:
+  max_output_tokens_per_item: 8192
+  max_generation_calls_per_item: 4
+  max_compile_calls_per_item: 20
+  max_retrieval_calls_per_item: 0
+  wall_clock_hours: 72
+  retry_policy: "fixed three retries for COMPILER_RETRY and STRUCTURED_FEEDBACK; no hidden retries"
+  parallelism: "fixed at 4 workers; record active and queue time"
+primary_metric:
+  name: expert_calibrated_TS_SO_TO_BF_report
+  definition: "per-condition cell table plus expert agreement and calibration error; no scalar-only ranking"
+  paired_analysis: "per-item transition matrices, McNemar tests and paired bootstrap"
+secondary_metrics:
+  - elaboration_rate
+  - semantic_faithfulness_rate
+  - proofability_rate
+  - judge_disagreement
+  - calibration_error
+  - tokens
+  - compiler_calls
+  - cost
+semantic_evaluation:
+  automatic: "canonical AST/normalization, bounded BEq+ probes and fixed tactic proofability probe"
+  expert_sample: 60
+  expert_protocol: "two blind Lean experts label source faithfulness and error category; adjudicate disagreements"
+  unknown_policy: "incomplete proof probe or judge disagreement is an explicit UNKNOWN cell"
+  required_output: "TS/SO/TO/BF plus UNKNOWN and per-item transition records"
+failure_taxonomy:
+  - syntax_or_parser
+  - unknown_identifier_or_import
+  - elaboration_or_typeclass
+  - semantic_quantifier_domain_polarity_drift
+  - proofability_only_failure
+  - gold_specification_issue
+  - judge_disagreement_or_unknown
+  - timeout_or_budget_exhaustion
+analysis_plan:
+  primary_comparison: "COMPILER_RETRY and STRUCTURED_FEEDBACK transitions versus RAW_ONE_SHOT"
+  required_controls: "same model, prompt budget, compiler cap, split and seed"
+  report: "benchmark manifest, raw trajectories, cell transition matrices, expert adjudication and cost curves"
+go_no_go:
+  go: "expert agreement >=0.80 on audited labels, UNKNOWN/disagreement explicitly reported, and at least one reproducible ranking or semantic-turnover finding"
+  no_go: "agreement <0.70, source/license checksum unresolved, or benchmark cannot distinguish type from semantic outcomes"
+expected_artifacts:
+  - Experiment/pilots/P03/results/semantic_benchmark_v0_1.jsonl
+  - Experiment/pilots/P03/results/split.json
+  - Experiment/pilots/P03/results/contamination_audit.json
+  - Experiment/pilots/P03/results/trajectories.jsonl
+  - Experiment/pilots/P03/results/cell_transitions.csv
+  - Experiment/pilots/P03/results/expert_adjudication.jsonl
+  - Experiment/pilots/P03/results/benchmark_report.md
+preflight_gate:
+  contract_complete: true
+  dataset_checksum_required: true
+  environment_build_required: true
+  expert_label_protocol_approved: false
+  dry_run_items: 5

@@ -1,0 +1,46 @@
+contract_version: "1.0"
+pilot_id: P00
+title: "Offline compiler-feedback harness acceptance"
+status: active_offline_only
+task: theorem_statement_autoformalization
+dataset:
+  name: p00_local_core_lean_12
+  population: 12
+  source: author_written_fixture
+  path: Experiment/pilots/P00-compiler-feedback-micro-pilot/data/tasks.jsonl
+  dependencies: Lean_core_only
+environment:
+  lean_version: leanprover/lean4:v4.28.0-rc1
+  mathlib: none
+  compiler_timeout_seconds: 10
+conditions:
+  - id: one_shot
+    max_generation_calls: 1
+    max_compile_calls: 1
+  - id: compiler_feedback
+    max_generation_calls: 4
+    max_compile_calls: 4
+model:
+  provider: fixture
+  network: disabled
+  real_model_calls: 0
+metrics:
+  - compile_validity
+  - diagnostic_category
+  - V+F_V-F_notV+F_notV-F_UNKNOWN
+  - generation_calls
+  - compiler_calls
+  - stop_reason
+claims:
+  allowed: "The harness executes, classifies and replays the authored fixtures."
+  forbidden: "Any empirical claim about LLMs, compiler feedback effectiveness or SOTA."
+expected_artifacts:
+  - Experiment/pilots/P00-compiler-feedback-micro-pilot/runs/offline-fixture/trajectories.jsonl
+  - Experiment/pilots/P00-compiler-feedback-micro-pilot/runs/offline-fixture/item_metrics.jsonl
+  - Experiment/pilots/P00-compiler-feedback-micro-pilot/runs/offline-fixture/summary.json
+  - Experiment/pilots/P00-compiler-feedback-micro-pilot/runs/offline-fixture/failure_taxonomy.csv
+acceptance:
+  tasks_compile_gold: 12
+  initial_candidate_shared_across_conditions: true
+  offline_replay_required: true
+  semantic_annotation_source: fixture_author

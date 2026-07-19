@@ -1,0 +1,18 @@
+{
+  "paper_id": "P0013",
+  "title": "Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics",
+  "authors": "Moritz Firsching et al.",
+  "version": "arXiv:2605.13171v1",
+  "date": "2026-05-13",
+  "status": "preprint; metadata_triage_only",
+  "url": "https://arxiv.org/abs/2605.13171",
+  "task": "formal conjecture/discovery benchmark",
+  "relevance": ["P08", "P09"],
+  "triage_decision": "hold; upgrade only if P08 enters top five",
+  "read_status": "metadata_only",
+  "lean_version": "Lean 4 (exact revision not verified)",
+  "mathlib_version": "unknown",
+  "data_status": "benchmark advertised in abstract; release/version not fully audited",
+  "code_status": "not audited",
+  "notes": "No paper-level conclusions are used in project scoring beyond metadata and relevance."
+}

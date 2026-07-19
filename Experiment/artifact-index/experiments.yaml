@@ -1,0 +1,27 @@
+top5_projects:
+  - P10_AgentEvalLean
+  - P07_DynAlignBench
+  - P05_AdaRetrieve
+  - P01_BoundaryPatch
+  - P06_PatchMem
+note: "Detailed contracts are in the Top-5 YAML section above and should be copied verbatim into project configs."
+
+# Current execution order. P00 is an offline engineering gate; P01-P03 are deferred.
+active_pilot:
+  pilot_id: P00
+  project: compiler_feedback_offline_harness
+  contract: Experiment/pilots/P00-compiler-feedback-micro-pilot/EXPERIMENT_CONTRACT.yaml
+  real_model_calls: 0
+deferred_pilots:
+  - pilot_id: P01
+    project: P02_Sketch2Lean_IR_representation_factor
+    contract: Experiment/pilots/P01/EXPERIMENT_CONTRACT.yaml
+  - pilot_id: P02
+    project: P05_AdaRetrieve_verifier_aware_retrieval_repair
+    contract: Experiment/pilots/P02/EXPERIMENT_CONTRACT.yaml
+  - pilot_id: P03
+    project: P07_DynAlignBench_semantic_contract
+    contract: Experiment/pilots/P03/EXPERIMENT_CONTRACT.yaml
+recommended_main_project: P10_AgentEvalLean
+audited_score_file: Archive/research-legacy/project-selection/project_scores.csv
+status: p00_offline_complete_p01_p03_deferred

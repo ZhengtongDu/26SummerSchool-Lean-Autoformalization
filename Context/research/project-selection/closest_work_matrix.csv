@@ -1,0 +1,11 @@
+project_id,top_closest_count,closest_paper_ids,closest_work_basis,verified_primary_count,remaining_uncertainty
+P10,7,"P0017;P0022;P0032;P0038;P0018;P0033;P0016","agent topology, verifier loop, memory, planning or component ablation","7","trace-attribution concurrent work is existing-note/PDF evidence but API blocked"
+P05,7,"P0001;P0025;P0037;P0012;P0026;P0027;P0014","local/global/graph/symbolic/objective-aware retrieval and routing","7","P0014 bank artifact unavailable"
+P07,8,"P0011;P0015;P0016;P0028;P0035;P0036;P0039;P0041","semantic cells, source review, real holes, repository and drift benchmarks","8","BPF/DRIFTBench manifest and licenses unresolved"
+P02,5,"P0011;P0036;P0033;P0019;P0037;Editable-Proof-Sketch","statement/typed IR, subgoal/edit representations and structured context","5","Editable-Proof-Sketch is discovery-level in this pass"
+P04,6,"P0010;P0035;P0037;P0025;P0041;P0028","faithfulness gate, retrieval context and downstream proofability","6","AMBER remains metadata-only"
+P06,6,"P0017;P0018;P0038;P0033;P0016;P0014","within-task and persistent memory, verified artifacts, version-aware strategy bank","6","cross-task replay benchmark does not yet exist"
+P01,7,"P0031;P0032;P0019;P0016;P0033;P0017;Compile-to-Compress","compiler feedback, local edits, decomposition and repair","6","Compile-to-Compress is concurrent-note evidence"
+P08,5,"P0012;P0013;P0030;P0016;MathlibLemma","graph/dependency and missing-lemma/discovery precedents","2","P0013/P0030/MathlibLemma not all full-read in this pass"
+P09,6,"P0015;P0033;P0018;P0039;P0014;P0016","library governance, project coherence and version evolution","6","broad project endpoint remains ill-defined"
+P03,6,"P0010;P0011;P0035;P0036;P0041;P0028","alignment, drift, semantic cells, diagnosis and reviewed statements","6","none material; project stopped"

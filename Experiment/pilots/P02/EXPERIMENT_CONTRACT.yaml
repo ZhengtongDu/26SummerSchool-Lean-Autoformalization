@@ -1,0 +1,130 @@
+contract_version: "1.0"
+pilot_id: P02
+title: "Verifier-aware retrieval and repair on version-pinned real Lean holes"
+status: deferred_not_started
+owner: research_team
+hypothesis: >-
+  A router that selects no retrieval, local premise retrieval, or patch replay
+  from compiler/goal state can reduce repair cost or improve exact one-hole
+  completion relative to fixed retrieval and a single-agent iterative baseline.
+research_question: >-
+  Is retrieval policy, rather than another retriever encoder, the bottleneck for
+  real repository proof holes under a fixed model and compiler budget?
+dataset:
+  name: SorryDB-2601
+  source_url: https://github.com/SorryDB/SorryDB
+  tooling_revision: "83bd1976b2c0891dfd6dc997cd61956df7005a7f"
+  exact_source_revision: "released SorryDB-2601 snapshot and 1000-task split; each item retains repository commit/file/position"
+  pilot_population: 100
+  item_unit: "one target sorry in its original repository checkout"
+  subset_selection: "stratified by repository family, Lean version, task category and blame date from the released 1000-task split"
+  license: Apache-2.0
+  artifact_path: Experiment/pilots/P02/results/sorrydb_2601_pilot_manifest.jsonl
+environment:
+  lean_version: "per-task manifest; accepted versions are Lean 4.22, 4.24, 4.26 and 4.27.0-rc1"
+  mathlib_commit: "per-task exact repository/dependency SHA from manifest; no cross-version pooling without stratum labels"
+  compiler_timeout_seconds: 300
+  verifier: "compile modified file; exactly one sorry removed; all other holes and target coordinates unchanged"
+split:
+  construction: "released split only; no repository or exact goal hash crosses development and test"
+  development: 20
+  held_out_test: 60
+  semantic_audit: 20
+  train: 0
+  split_manifest: Experiment/pilots/P02/results/split.json
+contamination_audit:
+  temporal_policy: "use released blame-date metadata; flag any item whose source appears after model cutoff"
+  goal_hashing: "hash target goal and repository file against local prompt/index caches"
+  network: disabled
+  retrieval_index: "content-addressed local declaration index built only from the pinned task checkout"
+  hidden_answer_control: "target proof body and later lemmas withheld; no proof text in index"
+  audit_artifact: Experiment/pilots/P02/results/contamination_audit.json
+base_model:
+  id: "gpt-4.1-mini-2025-04-14"
+  provider: api
+  endpoint_snapshot: "fixed model ID; save provider request metadata before first call"
+  temperature: 0.0
+  top_p: 1.0
+  seed: 17
+  same_model_across_conditions: true
+conditions:
+  - id: CHEAP_TACTICS
+    description: "exact?, aesop/omega/simp portfolio without language-model retrieval"
+  - id: NO_RETRIEVAL_ITERATIVE
+    description: "single-agent iterative repair with compiler/goal feedback only"
+  - id: FIXED_LOCAL
+    description: "same iterative agent with fixed top-8 local premise retrieval"
+  - id: ADAPTIVE_ROUTER
+    description: "router chooses abstain/local/patched-memory action from goal and error state"
+baselines:
+  non_agent:
+    - CHEAP_TACTICS
+    - "deterministic LeanHammer-style premise selection where environment permits"
+  agent:
+    - NO_RETRIEVAL_ITERATIVE
+    - FIXED_LOCAL
+  strongest_public: "P0016 SorryDB agentic Gemini+LeanSearch, P0026 LeanHammer, P0027 graph/text retriever"
+retrieval_policy:
+  actions:
+    - abstain
+    - local_premise_top8
+    - global_declaration_top16
+    - verified_patch_replay
+  index_revision: "pilot-generated index hash recorded in results/index_manifest.json"
+  max_candidates_per_call: 16
+budgets:
+  total_output_tokens_per_item: 32000
+  max_iterations_per_item: 16
+  max_compile_calls_per_item: 48
+  max_retrieval_calls_per_item: 16
+  wall_clock_hours: 72
+  retry_policy: "no hidden retries; fixed stop after 16 iterations or verified success"
+  parallelism: "fixed at 4 workers; compiler and model active time logged"
+primary_metric:
+  name: exact_one_hole_pass_rate
+  definition: "modified pinned file compiles, exactly one target sorry is removed, and all other holes/coordinates are unchanged"
+  paired_analysis: "McNemar plus paired bootstrap by task ID and Lean-version stratum"
+secondary_metrics:
+  - tokens_to_success
+  - compiler_calls_to_success
+  - retrieval_calls
+  - latency
+  - api_cost
+  - candidate_recall
+  - success_set_overlap
+semantic_evaluation:
+  automatic: "kernel/build verifier, sorryAx/added-axiom scan, target-coordinate and remaining-hole diff"
+  expert_sample: 20
+  expert_protocol: "blind review of successful patches for intent preservation, minimality and accidental API changes"
+  acceptance: "formal pass is necessary; expert semantic/minimality label is reported separately"
+failure_taxonomy:
+  - syntax_or_parser
+  - unknown_identifier_or_import
+  - typeclass_or_elaboration
+  - wrong_premise_or_wrong_strategy
+  - missing_library
+  - version_drift
+  - context_loss
+  - repeated_query_or_invalid_tool_call
+  - error_loop
+  - stopping_failure
+  - timeout_or_budget_exhaustion
+analysis_plan:
+  primary_comparison: "ADAPTIVE_ROUTER versus NO_RETRIEVAL_ITERATIVE and FIXED_LOCAL"
+  required_controls: "same model, prompt, temperature, total tokens, compile calls, retrieval cap and wall-clock"
+  report: "trajectory JSONL including every query, result, compiler observation, memory read/write and stop reason"
+go_no_go:
+  go: "+5 percentage points pass rate at equal total cost, or 25 percent fewer compiler calls at equal pass rate, with no expert intent regression"
+  no_go: "gain below 3 points, negative transfer on at least 20 percent of retrieved cases, or any budget mismatch"
+expected_artifacts:
+  - Experiment/pilots/P02/results/sorrydb_2601_pilot_manifest.jsonl
+  - Experiment/pilots/P02/results/index_manifest.json
+  - Experiment/pilots/P02/results/trajectories.jsonl
+  - Experiment/pilots/P02/results/item_metrics.jsonl
+  - Experiment/pilots/P02/results/paired_analysis.json
+  - Experiment/pilots/P02/results/failure_taxonomy.csv
+preflight_gate:
+  contract_complete: true
+  dataset_checksum_required: true
+  every_task_environment_build_required: true
+  dry_run_items: 3
