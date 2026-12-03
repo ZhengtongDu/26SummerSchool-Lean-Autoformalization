@@ -13,17 +13,50 @@ def content_hash(text: str) -> str:
 
 
 @dataclass(frozen=True)
+class PromptTask:
+    """The complete task surface that a model client is allowed to observe."""
+
+    task_id: str
+    track: str
+    nl_statement: str
+    nl_proof: str | None = None
+    imports: list[str] = field(default_factory=list)
+    context_id: str | None = None
+    output_contract: str = "Return Lean code only."
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class TaskRecord:
+    """Internal task record. Never pass this object to a model client."""
+
     task_id: str
     natural_language: str
     gold_statement: str
     imports: list[str] = field(default_factory=list)
     risk_tags: list[str] = field(default_factory=list)
     notes: str = ""
+    track: str = "statement_theorem"
+    nl_proof: str | None = None
+    context_id: str | None = None
+    output_contract: str = "Return Lean code only."
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "TaskRecord":
         return cls(**value)
+
+    def to_prompt_task(self) -> PromptTask:
+        return PromptTask(
+            task_id=self.task_id,
+            track=self.track,
+            nl_statement=self.natural_language,
+            nl_proof=self.nl_proof,
+            imports=list(self.imports),
+            context_id=self.context_id,
+            output_contract=self.output_contract,
+        )
 
 
 @dataclass(frozen=True)

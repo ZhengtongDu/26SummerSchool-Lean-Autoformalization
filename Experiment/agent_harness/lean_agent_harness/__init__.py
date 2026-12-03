@@ -4,7 +4,7 @@ from .clients import FixtureModelClient, ReplayModelClient
 from .diagnostics import classify_message, parse_lean_diagnostics
 from .evaluator import semantic_cell
 from .lean_runner import LeanRunner
-from .models import Budget, Candidate, Diagnostic, LeanObservation, TaskRecord
+from .models import Budget, Candidate, Diagnostic, LeanObservation, PromptTask, TaskRecord
 from .runner import run_suite, run_task
 
 __all__ = [
@@ -14,6 +14,7 @@ __all__ = [
     "FixtureModelClient",
     "LeanObservation",
     "LeanRunner",
+    "PromptTask",
     "ReplayModelClient",
     "TaskRecord",
     "classify_message",

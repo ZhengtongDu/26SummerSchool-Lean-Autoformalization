@@ -7,9 +7,11 @@ from pathlib import Path
 
 from lean_agent_harness.clients import FixtureModelClient, ReplayModelClient
 from lean_agent_harness.diagnostics import classify_message, parse_lean_diagnostics
+from lean_agent_harness.conditions import NLLEAN50_FOUR_CONDITIONS, get_condition
+from lean_agent_harness.nllean50 import require_frozen_references
 from lean_agent_harness.evaluator import semantic_cell
 from lean_agent_harness.lean_runner import LeanRunner
-from lean_agent_harness.models import LeanObservation, TaskRecord
+from lean_agent_harness.models import LeanObservation, ModelResponse, PromptTask, TaskRecord
 from lean_agent_harness.runner import run_suite, run_task
 from lean_agent_harness.trajectory import TrajectoryStore
 
@@ -49,9 +51,39 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(diagnostics[0].line, 2)
         self.assertEqual(diagnostics[0].column, 8)
         self.assertEqual(diagnostics[0].category, "unknown_identifier_or_import")
+    def test_nllean50_four_conditions_are_distinct(self) -> None:
+        self.assertEqual(len(NLLEAN50_FOUR_CONDITIONS), 4)
+        bare = get_condition("bare_llm")
+        no_mcp = get_condition("codex_5_6_without_lean_mcp")
+        with_mcp = get_condition("codex_5_6_with_lean_mcp")
+        m2f = get_condition("m2f_adapter")
+        self.assertFalse(bare.lean_mcp_enabled)
+        self.assertFalse(no_mcp.lean_mcp_enabled)
+        self.assertTrue(with_mcp.lean_mcp_enabled)
+        self.assertFalse(m2f.lean_mcp_enabled)
+        self.assertTrue(m2f.m2f_orchestration)
+        self.assertEqual(
+            (bare.max_rounds, no_mcp.max_rounds, with_mcp.max_rounds, m2f.max_rounds),
+            (1, 1, 4, 4),
+        )
+
+    def test_nllean50_score_gate_fails_closed_before_references_exist(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "not score-ready"):
+            require_frozen_references()
+
 
 
 class FailurePathTests(unittest.TestCase):
+    class BoundaryClient:
+        def __init__(self) -> None:
+            self.seen: PromptTask | None = None
+
+        def generate(
+            self, task: PromptTask, observation: LeanObservation | None
+        ) -> ModelResponse:
+            self.seen = task
+            return ModelResponse("invalid fixture")
+
     class FakeLean:
         def __init__(self, category: str = "parser_error", timed_out: bool = False) -> None:
             self.category = category
@@ -112,6 +144,31 @@ class FailurePathTests(unittest.TestCase):
         )
         self.assertEqual(result.primary_error, "timeout")
         self.assertEqual(result.semantic_cell, "UNKNOWN")
+
+    def test_model_client_receives_only_prompt_task(self) -> None:
+        client = self.BoundaryClient()
+        run_task(
+            self.task,
+            "one_shot",
+            client,
+            self.FakeLean(),  # type: ignore[arg-type]
+            TrajectoryStore(),
+        )
+        self.assertIsInstance(client.seen, PromptTask)
+        visible = client.seen.to_dict()  # type: ignore[union-attr]
+        self.assertEqual(
+            set(visible),
+            {
+                "task_id",
+                "track",
+                "nl_statement",
+                "nl_proof",
+                "imports",
+                "context_id",
+                "output_contract",
+            },
+        )
+        self.assertFalse({"gold_statement", "risk_tags", "notes"} & set(visible))
 
 
 class IntegrationTests(unittest.TestCase):

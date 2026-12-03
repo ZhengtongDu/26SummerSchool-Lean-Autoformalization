@@ -21,3 +21,4 @@ build/
 *.tmp
 Experiment/**/scratch/
 Experiment/**/runs/.latest
+Experiment/benchmarks/NLLEAN50/environment/.lake/

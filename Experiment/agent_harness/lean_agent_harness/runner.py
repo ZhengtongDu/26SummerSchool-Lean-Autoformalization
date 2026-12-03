@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .clients import FixtureModelClient, ModelClient
+from .conditions import NLLEAN50_FOUR_CONDITIONS, get_condition
 from .evaluator import aggregate, semantic_cell
 from .lean_runner import LeanRunner
 from .models import Budget, Candidate, RunResult, TaskRecord
@@ -20,7 +21,8 @@ def run_task(
     lean: LeanRunner,
     store: TrajectoryStore,
 ) -> RunResult:
-    max_rounds = 1 if condition == "one_shot" else 4
+    spec = get_condition(condition)
+    max_rounds = spec.max_rounds
     budget = Budget(max_rounds, max_rounds, max_rounds)
     policy = CompilerFeedbackPolicy()
     observation = None
@@ -29,12 +31,14 @@ def run_task(
     final_annotation: dict[str, Any] = {"faithful": "unknown"}
     stop_reason = "budget_exhausted"
     seen_failures: set[tuple[str, str]] = set()
+    store.append(task.task_id, condition, 0, "condition", spec.to_dict())
+    prompt_task = task.to_prompt_task()
 
     for round_number in range(max_rounds):
         if not budget.can_generate() or not budget.can_compile():
             break
         try:
-            response = client.generate(task, observation)
+            response = client.generate(prompt_task, observation)
         except IndexError:
             stop_reason = "fixture_exhausted"
             break
@@ -82,8 +86,8 @@ def run_task(
             stop_reason = "repeated_loop"
             break
         seen_failures.add(failure_state)
-        if condition == "one_shot":
-            stop_reason = "one_shot_complete"
+        if not spec.compiler_feedback_visible:
+            stop_reason = "tool_free_complete"
             break
         if not policy.should_repair(observation, budget):
             stop_reason = "budget_exhausted"
@@ -160,4 +164,45 @@ def run_suite(
         writer.writeheader()
         for result in results:
             writer.writerow({key: getattr(result, key) for key in writer.fieldnames})
+    return summary
+
+def run_four_condition_fixture_suite(
+    tasks_path: Path,
+    fixtures_path: Path,
+    output_dir: Path,
+    lean: LeanRunner | None = None,
+) -> dict[str, object]:
+    """Offline replay only. Never calls a provider or accesses a Lean MCP server."""
+    tasks = [TaskRecord.from_dict(row) for row in _load_jsonl(tasks_path)]
+    fixtures = {row["task_id"]: row["responses"] for row in _load_jsonl(fixtures_path)}
+    lean = lean or LeanRunner()
+    store = TrajectoryStore()
+    results: list[RunResult] = []
+    for task in tasks:
+        responses = fixtures[task.task_id]
+        for condition in NLLEAN50_FOUR_CONDITIONS:
+            results.append(
+                run_task(task, condition, FixtureModelClient(responses), lean, store)
+            )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    store.write_jsonl(output_dir / "trajectories.jsonl")
+    with (output_dir / "item_metrics.jsonl").open("w", encoding="utf-8") as handle:
+        for result in results:
+            handle.write(json.dumps(result.to_dict(), ensure_ascii=False) + "\n")
+    summary = aggregate(results)
+    summary["environment"] = {
+        "lean": lean.version(),
+        "network": "unused",
+        "providers": "fixtures_only",
+    }
+    summary["conditions"] = {
+        condition: {
+            **summary["conditions"][condition],
+            "spec": get_condition(condition).to_dict(),
+        }
+        for condition in NLLEAN50_FOUR_CONDITIONS
+    }
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return summary

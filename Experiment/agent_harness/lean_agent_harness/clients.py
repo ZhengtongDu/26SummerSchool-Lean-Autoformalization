@@ -3,12 +3,12 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Protocol
 
-from .models import LeanObservation, ModelResponse, TaskRecord
+from .models import LeanObservation, ModelResponse, PromptTask
 
 
 class ModelClient(Protocol):
     def generate(
-        self, task: TaskRecord, observation: LeanObservation | None
+        self, task: PromptTask, observation: LeanObservation | None
     ) -> ModelResponse: ...
 
 
@@ -24,7 +24,7 @@ class FixtureModelClient:
         return self._cursor >= len(self._responses)
 
     def generate(
-        self, task: TaskRecord, observation: LeanObservation | None
+        self, task: PromptTask, observation: LeanObservation | None
     ) -> ModelResponse:
         if self.exhausted:
             raise IndexError(f"fixture exhausted for {task.task_id}")
@@ -53,7 +53,7 @@ class ReplayModelClient:
         self._cursor = 0
 
     def generate(
-        self, task: TaskRecord, observation: LeanObservation | None
+        self, task: PromptTask, observation: LeanObservation | None
     ) -> ModelResponse:
         if self._cursor >= len(self._responses):
             raise IndexError(f"replay exhausted for {task.task_id}")

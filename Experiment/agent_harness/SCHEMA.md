@@ -2,7 +2,15 @@
 
 ## TaskRecord
 
-`task_id`、`natural_language`、`gold_statement`、`imports`、`risk_tags`、`notes`。
+内部记录，可包含 `gold_statement`、`risk_tags` 和 `notes`。`TaskRecord` 只能由 runner/evaluator
+读取，不得传给 model client。
+
+## PromptTask
+
+model client 唯一允许接收的任务类型，字段固定为 `task_id`、`track`、`nl_statement`、
+`nl_proof`、`imports`、`context_id`、`output_contract`。它不包含 gold、真实 source identifier、
+review notes 或 contamination annotation。runner 必须通过 `TaskRecord.to_prompt_task()` 建立
+此边界。
 
 ## AgentEvent
 
